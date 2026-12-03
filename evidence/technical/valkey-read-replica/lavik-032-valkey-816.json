@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "startedAt": "2026-12-03T14:11:08Z",
+  "scope": "Protocol/data correctness only; 10 Valkey primaries, no Valkey replicas, one standalone Lavik process, small local data, no TLS. Not a capacity, throughput, HA or failover benchmark.",
+  "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.39",
+  "fixtureDirectory": "/tmp/lavik-valkey-read-replica-oiulq2vn",
+  "checks": [
+    {
+      "name": "ten-primary-cluster",
+      "status": "passed",
+      "clusterInfo": "cluster_state:ok\r\ncluster_slots_assigned:16384\r\ncluster_slots_ok:16384\r\ncluster_slots_pfail:0\r\ncluster_slots_fail:0\r\ncluster_known_nodes:10\r\ncluster_size:10\r\ncluster_current_epoch:9\r\ncluster_my_epoch:3\r\ncluster_stats_messages_ping_sent:26\r\ncluster_stats_messages_pong_sent:37\r\ncluster_stats_messages_sent:63\r\ncluster_stats_messages_ping_received:19\r\ncluster_stats_messages_pong_received:45\r\ncluster_stats_messages_meet_received:9\r\ncluster_stats_messages_received:73\r\ntotal_cluster_links_buffer_limit_exceeded:0\r\n",
+      "slots": [
+        [
+          0,
+          1637,
+          [
+            "127.0.0.1",
+            7300,
+            "7f0551cc2bb09951fc56913dbcab5a5809a9f9b5",
+            []
+          ]
+        ],
+        [
+          1638,
+          3275,
+          [
+            "127.0.0.1",
+            7301,
+            "30fb0b791a5cbb1c071526c3626333facd468882",
+            []
+          ]
+        ],
+        [
+          3276,
+          4914,
+          [
+            "127.0.0.1",
+            7302,
+            "88716be7b4d3c3e460ec42f368c4977590c07bea",
+            []
+          ]
+        ],
+        [
+          4915,
+          6552,
+          [
+            "127.0.0.1",
+            7303,
+            "05e13991041cd3a218a10bb6e902df0fe0b6a2ae",
+            []
+          ]
+        ],
+        [
+          6553,
+          8191,
+          [
+            "127.0.0.1",
+            7304,
+            "182a5762014b62631135d0334e305e49ffda4a89",
+            []
+          ]
+        ],
+        [
+          8192,
+          9829,
+          [
+            "127.0.0.1",
+            7305,
+            "31b27b2a6e814e4efeac4e611e82daea5613004d",
+            []
+          ]
+        ],
+        [
+          9830,
+          11467,
+          [
+            "127.0.0.1",
+            7306,
+            "c9bc24bddc777e4e62b34332c30ff1b31837a516",
+            []
+          ]
+        ],
+        [
+          11468,
+          13106,
+          [
+            "127.0.0.1",
+            7307,
+            "30e288484fb2d7fa3b46fed3b725962d1fddbe21",
+            []
+          ]
+        ],
+        [
+          13107,
+          14744,
+          [
+            "127.0.0.1",
+            7308,
+            "66536eba1487f775dd4baf1013c863945376f222",
+            []
+          ]
+        ],
+        [
+          14745,
+          16383,
+          [
+            "127.0.0.1",
+            7309,
+            "0819ec7651bc5ee4cd3bc82705bb60d96181c64c",
+            []
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "full-sync-every-primary",
+      "status": "passed",
+      "keys": {
+        "9": "replica-check-0",
+        "6": "replica-check-1",
+        "4": "replica-check-2",
+        "1": "replica-check-3",
+        "7": "replica-check-9",
+        "2": "replica-check-10",
+        "8": "replica-check-35",
+        "3": "replica-check-37",
+        "5": "replica-check-41",
+        "0": "replica-check-43"
+      },
+      "keyCount": 10
+    },
+    {
+      "name": "incremental-updates-every-primary",
+      "status": "passed"
+    },
+    {
+      "name": "hash-updates-every-primary",
+      "status": "passed"
+    },
+    {
+      "name": "deletes-every-primary",
+      "status": "passed"
+    },
+    {
+      "name": "ttl-every-primary",
+      "status": "passed"
+    },
+    {
+      "name": "read-only-policy",
+      "status": "passed"
+    }
+  ],
+  "lavikVersion": "lavik 0.3.2",
+  "valkeyVersion": "Valkey server v=8.1.6 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=13fa5334d91c5605",
+  "replicationInfo": "# Replication\r\nrole:slave\r\nlavik_replication_observation_available:1\r\nlavik_replication_native_following:0\r\nlavik_replication_population_ready:0\r\nlavik_replication_catalog_ready:1\r\nlavik_replication_loading:0\r\nlavik_replication_waiting:0\r\nlavik_replication_wait_reason:none\r\nlavik_replication_full_promotion_complete:unavailable\r\nlavik_replication_loading_no_progress_seconds:0\r\nlavik_replication_failure_reason:\r\nlavik_replication_progress_flows:0\r\nlavik_replication_last_full_available:0\r\nlavik_replication_state:online\r\nlavik_replication_failed_stopped:0\r\nlavik_replication_role_epoch:1\r\nlavik_replication_group_id:24f372b2484b2528afbd9b5e2d28eda076062b09\r\nlavik_replication_boot_id:e20ddb59ad16aa6db641c6d6cc68efa1c870cf4b\r\nlavik_replica_incarnation:31920741f0f9b8c366d696036dc66232cf49d8d2\r\nlavik_function_catalog_generation:10\r\nlavik_function_catalog_crc64:0\r\nmaster_replid:4d03006a702082037268aaa0a7ae81c5e863d717\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nredis_export_active:0\r\nredis_export_session_id:0\r\nredis_export_group_id:\r\nredis_export_node_id:\r\nredis_export_boot_id:\r\nredis_export_term:0\r\nredis_export_generation:0\r\nredis_export_disk_capacity:0\r\nredis_export_history_id:\r\nredis_export_phase:inactive\r\nredis_export_offset:1\r\nredis_export_source_next_lsns:\r\nredis_export_sent_next_lsns:\r\nmaster_repl_offset:2689\r\nsecond_repl_offset:-1\r\nlavik_full_sync_sessions:0\r\nmaster_host:127.0.0.1\r\nmaster_port:7300\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_link_down_since_seconds:0\r\nslave_repl_offset:2689\r\nslave_priority:100\r\nreplica_announced:1\r\nlavik_source_workers:10\r\nlavik_connected_flows:10\r\nlavik_redis_cluster:1\r\nlavik_redis_topology_fault:0\r\nlavik_redis_sources:10\r\nlavik_redis_source0:node=7f0551cc2bb09951fc56913dbcab5a5809a9f9b5,host=127.0.0.1,port=7300,link=up,offset=307,slots=0-1637\r\nlavik_redis_source1:node=30fb0b791a5cbb1c071526c3626333facd468882,host=127.0.0.1,port=7301,link=up,offset=302,slots=1638-3275\r\nlavik_redis_source2:node=88716be7b4d3c3e460ec42f368c4977590c07bea,host=127.0.0.1,port=7302,link=up,offset=262,slots=3276-4914\r\nlavik_redis_source3:node=05e13991041cd3a218a10bb6e902df0fe0b6a2ae,host=127.0.0.1,port=7303,link=up,offset=262,slots=4915-6552\r\nlavik_redis_source4:node=182a5762014b62631135d0334e305e49ffda4a89,host=127.0.0.1,port=7304,link=up,offset=258,slots=6553-8191\r\nlavik_redis_source5:node=31b27b2a6e814e4efeac4e611e82daea5613004d,host=127.0.0.1,port=7305,link=up,offset=262,slots=8192-9829\r\nlavik_redis_source6:node=c9bc24bddc777e4e62b34332c30ff1b31837a516,host=127.0.0.1,port=7306,link=up,offset=258,slots=9830-11467\r\nlavik_redis_source7:node=30e288484fb2d7fa3b46fed3b725962d1fddbe21,host=127.0.0.1,port=7307,link=up,offset=258,slots=11468-13106\r\nlavik_redis_source8:node=66536eba1487f775dd4baf1013c863945376f222,host=127.0.0.1,port=7308,link=up,offset=262,slots=13107-14744\r\nlavik_redis_source9:node=0819ec7651bc5ee4cd3bc82705bb60d96181c64c,host=127.0.0.1,port=7309,link=up,offset=258,slots=14745-16383\r\nslave_read_only:1\r\nmaster_sync_in_progress:0\r\n\r\n",
+  "completedAt": "2026-12-03T14:11:15Z"
+}

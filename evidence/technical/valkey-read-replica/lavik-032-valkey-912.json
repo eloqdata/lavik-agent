@@ -1,0 +1,120 @@
+{
+  "status": "failed",
+  "startedAt": "2026-12-03T14:07:28Z",
+  "scope": "Protocol/data correctness only; 10 Valkey primaries, no Valkey replicas, one standalone Lavik process, small local data, no TLS. Not a capacity, throughput, HA or failover benchmark.",
+  "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.39",
+  "fixtureDirectory": "/tmp/lavik-valkey-read-replica-n3ldfql7",
+  "checks": [
+    {
+      "name": "ten-primary-cluster",
+      "status": "passed",
+      "clusterInfo": "cluster_state:ok\r\ncluster_slots_assigned:16384\r\ncluster_slots_ok:16384\r\ncluster_slots_pfail:0\r\ncluster_slots_fail:0\r\ncluster_nodes_pfail:0\r\ncluster_nodes_fail:0\r\ncluster_voting_nodes_pfail:0\r\ncluster_voting_nodes_fail:0\r\ncluster_known_nodes:10\r\ncluster_size:10\r\ncluster_current_epoch:9\r\ncluster_my_epoch:3\r\ncluster_stats_messages_ping_sent:20\r\ncluster_stats_messages_pong_sent:33\r\ncluster_stats_messages_sent:53\r\ncluster_stats_messages_ping_received:15\r\ncluster_stats_messages_pong_received:31\r\ncluster_stats_messages_meet_received:9\r\ncluster_stats_messages_received:55\r\ncluster_stats_bytes_sent:134280\r\ncluster_stats_bytes_received:135960\r\ncluster_stats_pubsub_bytes_sent:0\r\ncluster_stats_pubsub_bytes_received:0\r\ncluster_stats_module_bytes_sent:0\r\ncluster_stats_module_bytes_received:0\r\ntotal_cluster_links_buffer_limit_exceeded:0\r\n",
+      "slots": [
+        [
+          0,
+          1637,
+          [
+            "127.0.0.1",
+            7300,
+            "72e8fa342ce1ab488fbf1c76cf4d6194c7b4f1da",
+            []
+          ]
+        ],
+        [
+          1638,
+          3275,
+          [
+            "127.0.0.1",
+            7301,
+            "a1c5c0211815f7fbf467775b1193c73e10b5ffae",
+            []
+          ]
+        ],
+        [
+          3276,
+          4914,
+          [
+            "127.0.0.1",
+            7302,
+            "d44d6137d022f6859bccaaeabf985761010614cb",
+            []
+          ]
+        ],
+        [
+          4915,
+          6552,
+          [
+            "127.0.0.1",
+            7303,
+            "394f95ca7ea8e537ce74fd85dea06377d8b9afcf",
+            []
+          ]
+        ],
+        [
+          6553,
+          8191,
+          [
+            "127.0.0.1",
+            7304,
+            "b84239ab10d6973c02471de648c204280d611fcc",
+            []
+          ]
+        ],
+        [
+          8192,
+          9829,
+          [
+            "127.0.0.1",
+            7305,
+            "550c78a6466c5b7bdee4185386074721c90749b7",
+            []
+          ]
+        ],
+        [
+          9830,
+          11467,
+          [
+            "127.0.0.1",
+            7306,
+            "d3953327b6a18ed43562b980df32bec6f7b6be89",
+            []
+          ]
+        ],
+        [
+          11468,
+          13106,
+          [
+            "127.0.0.1",
+            7307,
+            "e85cd7123b8f06353179e30ca1b9af21281e10f1",
+            []
+          ]
+        ],
+        [
+          13107,
+          14744,
+          [
+            "127.0.0.1",
+            7308,
+            "c4b126580ee8e5070e41d7cd46c70cd0af64e3c0",
+            []
+          ]
+        ],
+        [
+          14745,
+          16383,
+          [
+            "127.0.0.1",
+            7309,
+            "d714a2afe023b5de8a7570011f10be54b730dab8",
+            []
+          ]
+        ]
+      ]
+    }
+  ],
+  "lavikVersion": "lavik 0.3.2",
+  "valkeyVersion": "Valkey server v=9.1.2 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d56443322a2ea9e5",
+  "error": "TimeoutError('Condition did not pass: LOADING Lavik is loading the dataset from the primary')",
+  "completedAt": "2026-12-03T14:10:32Z"
+}

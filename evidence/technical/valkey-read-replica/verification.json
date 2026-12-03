@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-12-03",
+  "scope": "Small-data protocol correctness on local ARM64 Linux Docker, network disabled, ten Valkey primaries with all 16384 slots, one standalone Lavik replica, no source replicas/TLS/HA/performance claim. Valkey was configured for disk-based full sync. All fixture processes were stopped after each run.",
+  "harness": {
+    "file": "verification/blog/valkey-read-replica.py",
+    "sha256": "6649994041aeb4c75806483a9ef11c490a4ec326a1fa570e13cd14f6da403115"
+  },
+  "lavik032Package": {
+    "url": "https://github.com/eloqdata/lavik/releases/download/v0.3.2/lavik-v0.3.2-linux-aarch64-minimal.tar.gz",
+    "sha256": "de27e854753cc04e079b57b30f3d106061e4f0a5b946fe6bebc064562172b39d",
+    "revision": "6d54e26adb9f6724edfd35e989971b8236272032"
+  },
+  "images": [
+    {
+      "tags": [
+        "eloqdata/lavik:0.2.0-cluster",
+        "eloqdata/lavik@sha256:05616d1b5002ccf63acd8b63ed1aa80e8d2a05d989b6db8dc6ec14e1be27d5c0",
+        "lavik:0.2.0-cluster"
+      ],
+      "id": "sha256:05616d1b5002ccf63acd8b63ed1aa80e8d2a05d989b6db8dc6ec14e1be27d5c0",
+      "repoDigests": [
+        "eloqdata/lavik@sha256:05616d1b5002ccf63acd8b63ed1aa80e8d2a05d989b6db8dc6ec14e1be27d5c0",
+        "lavik@sha256:05616d1b5002ccf63acd8b63ed1aa80e8d2a05d989b6db8dc6ec14e1be27d5c0"
+      ]
+    },
+    {
+      "tags": [
+        "valkey/valkey:8.1.6"
+      ],
+      "id": "sha256:1f84517eca8e0dd9585ed57c572796f32839e1b0e7ce07ad28e6bce098468371",
+      "repoDigests": [
+        "valkey/valkey@sha256:1f84517eca8e0dd9585ed57c572796f32839e1b0e7ce07ad28e6bce098468371"
+      ]
+    },
+    {
+      "tags": [
+        "valkey/valkey:9.1.2"
+      ],
+      "id": "sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd",
+      "repoDigests": [
+        "valkey/valkey@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "lavik-032-valkey-816",
+      "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-816.json",
+      "sha256": "8d81c5b431a059268e9b7f45ef0006b77dba8bc2898ea457f5bfe2b9e384f56c",
+      "status": "passed"
+    },
+    {
+      "id": "lavik-020-valkey-816",
+      "file": "evidence/technical/valkey-read-replica/lavik-020-valkey-816.json",
+      "sha256": "62b14d0b5e98afd84f80dae517fec9daa7be12f5385583ca3fcb081936c0055c",
+      "status": "passed"
+    },
+    {
+      "id": "lavik-032-valkey-912",
+      "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-912.json",
+      "sha256": "fccbd2df0df90ce1815fe5ec8ffd7510e16b545aaf21a18832b0607a07f9e181",
+      "status": "failed"
+    }
+  ],
+  "failureLog": {
+    "file": "evidence/technical/valkey-read-replica/valkey-912-rdb-failure.log",
+    "sha256": "40b9270c0187165df8d68924178db936dee50a2c0c757d91a1037cc2babf689a",
+    "selection": "Last60linesofLaviklogfromthefailed9.1.2run"
+  },
+  "fixtureCorrections": [
+    "Initial Lavik CLI used unsupported --replica-read-only; removed and actual default READONLY rejection checked.",
+    "Initial Hash/TTL suffixes changed source hash slots; corrected to preserve original slots with hash tags, then repeated the full check."
+  ]
+}

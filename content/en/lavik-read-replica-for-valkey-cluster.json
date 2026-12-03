@@ -1,0 +1,241 @@
+{
+  "id": "lavik-read-replica-for-valkey-cluster",
+  "locale": "en",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "lavik-read-replica-for-valkey-cluster",
+  "title": "One Lavik Read Replica for a Ten-Node Valkey Cluster",
+  "summary": "Keep writes on Valkey and add one NVMe-backed read endpoint. How PSYNC brings multiple primary shards into one Lavik dataset, with a verified ten-primary example.",
+  "updatedAt": "2026-12-03",
+  "publishedAt": "2026-12-03",
+  "sourceRevision": "6d54e26adb9f6724edfd35e989971b8236272032",
+  "topics": [
+    "use-case",
+    "architecture"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "replication",
+        "title": "Lavik replication: multi-primary PSYNC consumption",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_architecture_05-replication.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/architecture/05-replication.md",
+        "sha256": "47439f557891dc5342a3428ce2d1e3a15cb7fe0e4743671dbb890cae3168fb81"
+      },
+      {
+        "id": "storage",
+        "title": "Lavik storage: memory indexes and SSD values",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_architecture_04-storage-and-recovery.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/architecture/04-storage-and-recovery.md",
+        "sha256": "07aa6bc5c0d0625b6ea0b84a292098a159ee50545c8b125879b10de13283d786"
+      },
+      {
+        "id": "auth",
+        "title": "Lavik outgoing replication authentication and TLS",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_operations_tls-and-auth.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/operations/tls-and-auth.md",
+        "sha256": "5e724935644f9d839ea1364bb834e534612bf5d6846547020c4a0ef7455bfa0d"
+      },
+      {
+        "id": "verification",
+        "title": "Ten-primary compatibility checks: scope and exact artifacts",
+        "file": "evidence/technical/valkey-read-replica/verification.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/verification.json",
+        "sha256": "1bbc94b4ac42e8f7c7edd191d2a8d0464fed08d38bd5a060d2c7806890460f29"
+      },
+      {
+        "id": "check-032",
+        "title": "Lavik 0.3.2 with ten Valkey 8.1.6 primaries: passing check",
+        "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-816.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-032-valkey-816.json",
+        "sha256": "8d81c5b431a059268e9b7f45ef0006b77dba8bc2898ea457f5bfe2b9e384f56c"
+      },
+      {
+        "id": "check-020",
+        "title": "Lavik 0.2.0 with ten Valkey 8.1.6 primaries: passing check",
+        "file": "evidence/technical/valkey-read-replica/lavik-020-valkey-816.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-020-valkey-816.json",
+        "sha256": "62b14d0b5e98afd84f80dae517fec9daa7be12f5385583ca3fcb081936c0055c"
+      },
+      {
+        "id": "check-912",
+        "title": "Valkey 9.1.2 initial-sync failure: actual observation",
+        "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-912.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-032-valkey-912.json",
+        "sha256": "fccbd2df0df90ce1815fe5ec8ffd7510e16b545aaf21a18832b0607a07f9e181"
+      },
+      {
+        "id": "rdb-failure",
+        "title": "Valkey 9.1.2: RDB import error log excerpt",
+        "file": "evidence/technical/valkey-read-replica/valkey-912-rdb-failure.log",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/valkey-912-rdb-failure.log",
+        "sha256": "40b9270c0187165df8d68924178db936dee50a2c0c757d91a1037cc2babf689a"
+      },
+      {
+        "id": "valkey-rdb",
+        "title": "Valkey 9.1.2: full-sync RDB version selection",
+        "file": "evidence/technical/valkey-read-replica/sources/valkey-9.1.2-replication.c",
+        "url": "https://github.com/valkey-io/valkey/blob/7f1dffedff6de73058b2c2a389422b6ecd56c8fb/src/replication.c",
+        "sha256": "60996ac9fec7d63f7ebfadfe493a87328ed148505fde3203e68751ac32b3c008"
+      },
+      {
+        "id": "lavik-rdb",
+        "title": "Lavik 0.3.2: accepted RDB headers",
+        "file": "evidence/technical/valkey-read-replica/sources/src_redis_rdb.cpp",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/src/redis/rdb.cpp",
+        "sha256": "68078f3d5a6fe01c0ac526a71896c6d2d4b697fdccc93d666f56b51f0e3b6bd2"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "replica-topology",
+        "afterBlock": 3,
+        "src": "/blog-assets/valkey-read-replica/topology.svg",
+        "sha256": "46b086d99c0f4b7c7c357d790eb72ad4dd3d8abf2e6669a832708e40573d895c",
+        "width": 1200,
+        "height": 650,
+        "sources": [
+          "replication",
+          "storage",
+          "check-032"
+        ],
+        "caption": "Ten Valkey primaries feed one standalone Lavik read replica. Writes stay on Valkey; selected reads use Lavik. The verified source version is Valkey 8.1.6.",
+        "alt": "Ten primary nodes covering all Valkey hash slots send RDB snapshots and PSYNC updates to one Lavik node with an in-memory key index and NVMe values."
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Your Valkey cluster already handles writes. Adding a separate read path does not have to mean adding another RAM-sized replica for every shard. Lavik can consume compatible Valkey replication streams through PSYNC, combine the shards in one dataset, and serve selected reads from an NVMe-backed node. One Lavik node can act as the read replica for a ten-node Valkey cluster; our concrete example uses ten Valkey 8.1.6 primaries.",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032",
+        "check-020"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Keep the write cluster. Add one read endpoint."
+    },
+    {
+      "type": "paragraph",
+      "text": "The ten primaries divide the cluster’s 16,384 hash slots. Lavik follows each slot-owning primary and imports their disjoint key ranges into one local keyspace. The result is one standalone read endpoint for the combined dataset. The application continues to send writes through its existing Valkey Cluster client and uses a separate connection pool for reads routed to Lavik.",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Count primaries, rather than every process in the cluster, when selecting replication sources. If your ten-node cluster consists of five primaries and five replicas, Lavik follows the five primaries. If all ten nodes are primaries, it follows ten sources, as in the check behind this article. The source cluster’s own replicas and failover arrangement remain in place.",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "PSYNC brings the dataset over, then keeps it current"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lavik speaks the PSYNC replication protocol: it performs the replication handshake, receives an initial RDB snapshot, then applies the source’s incremental command stream. Replication IDs and offsets identify progress. A reconnect can use partial synchronization when the required history is available; otherwise a fresh full synchronization is needed. This gives Lavik a direct path from the existing primaries to its local copy.",
+      "sources": [
+        "replication"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The first source is selected with Lavik’s REPLICAOF control command; ADDREPLICAOF registers the remaining primaries. These controls are used on the standalone Lavik replica, outside Meta-managed native replication. Sources must belong to the same Valkey cluster, own non-overlapping slots, and agree on the slot layout. Register every primary: Lavik waits for complete slot coverage and valid source populations before exposing the combined dataset for reads.",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Put growing read copies on NVMe"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider a product catalog spread across ten Valkey primaries. Updates continue to enter through Valkey, while a browsing service reads product attributes from Lavik. Lavik’s in-memory key indexes locate values stored on NVMe SSD, allowing the read copy’s value capacity to grow beyond DRAM. The application can introduce this path for one read-heavy feature without moving its write ownership. This is an application design using the verified replication mechanism.",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Size the Lavik node for the combined dataset and work arriving from all sources: key-index memory, value capacity, storage headroom, network traffic, update ingestion and application reads. Ten upstream nodes do not imply ten nodes’ worth of read throughput on one machine. The useful consolidation is one storage-dense read copy; choose its CPU, RAM and NVMe configuration for the actual workload.",
+      "sources": [
+        "storage",
+        "replication",
+        "verification"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Route reads according to freshness"
+    },
+    {
+      "type": "paragraph",
+      "text": "Replication is asynchronous. Catalog browsing, background lookups and other reads that tolerate some propagation delay can use the Lavik endpoint. Keep a freshness-sensitive read immediately after a write on the authoritative Valkey path. The sources also advance independently, so a combined keyspace is not a cluster-wide point-in-time snapshot. Keeping the two connection pools explicit makes that choice visible in application code.",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the replica as added read capacity alongside Valkey’s existing availability design. One Lavik read node is a single read endpoint, and this setup does not enroll it as an automatically promotable Valkey Cluster replica. Configure outgoing replication authentication and TLS for the deployment, and keep the source registration list in your provisioning automation. Multi-source CONFIG REWRITE is not supported, and a process restart can require a new full sync.",
+      "sources": [
+        "replication",
+        "auth"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The ten-primary setup we verified"
+    },
+    {
+      "type": "paragraph",
+      "text": "On December 3, 2026, a local ARM64 Linux check ran ten Valkey 8.1.6 primaries covering all hash slots and one standalone Lavik process. It passed with Lavik 0.2.0 and with 0.3.2. The checks covered initial data from every primary, incremental String updates, Hash field updates, deletes, TTL expiry, and rejection of application writes on the replica. The final status reported ten sources and ten connected flows.",
+      "sources": [
+        "verification",
+        "check-032",
+        "check-020"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This was a small-data protocol check using disk-based full synchronization, not a capacity or throughput benchmark. Version compatibility includes the snapshot format as well as PSYNC: a separate Lavik 0.3.2 / Valkey 9.1.2 trial failed initial import with an invalid RDB header. Valkey 9.1.2 selects its current RDB format for a replica without EOF capability, while this Lavik consumer expects a Redis-format snapshot. Use the verified Valkey 8.1.6 pairing for this example; do not assume that PSYNC support alone makes every newer Valkey format compatible.",
+      "sources": [
+        "verification",
+        "check-912",
+        "rdb-failure",
+        "valkey-rdb",
+        "lavik-rdb",
+        "replication"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Start with one read-heavy feature"
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose a read path that can tolerate replication delay, attach Lavik to every primary in a compatible source cluster, and compare the values and expirations you actually serve. Then move that feature’s reads to Lavik while leaving writes on Valkey. You gain a practical way to introduce NVMe-backed read capacity alongside the cluster you already operate.",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032",
+        "check-020"
+      ]
+    }
+  ]
+}

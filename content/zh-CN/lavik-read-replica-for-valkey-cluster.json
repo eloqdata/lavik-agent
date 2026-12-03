@@ -1,0 +1,241 @@
+{
+  "id": "lavik-read-replica-for-valkey-cluster",
+  "locale": "zh-CN",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "lavik-read-replica-for-valkey-cluster",
+  "title": "用一台 Lavik 为十节点 Valkey 集群提供读取副本",
+  "summary": "写入继续留在 Valkey，新增一个使用 NVMe 的读取入口。了解 PSYNC 如何将多个主分片汇入 Lavik，并查看已验证的十主节点示例。",
+  "updatedAt": "2026-12-03",
+  "publishedAt": "2026-12-03",
+  "sourceRevision": "6d54e26adb9f6724edfd35e989971b8236272032",
+  "topics": [
+    "use-case",
+    "architecture"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "replication",
+        "title": "Lavik replication: multi-primary PSYNC consumption",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_architecture_05-replication.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/architecture/05-replication.md",
+        "sha256": "47439f557891dc5342a3428ce2d1e3a15cb7fe0e4743671dbb890cae3168fb81"
+      },
+      {
+        "id": "storage",
+        "title": "Lavik storage: memory indexes and SSD values",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_architecture_04-storage-and-recovery.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/architecture/04-storage-and-recovery.md",
+        "sha256": "07aa6bc5c0d0625b6ea0b84a292098a159ee50545c8b125879b10de13283d786"
+      },
+      {
+        "id": "auth",
+        "title": "Lavik outgoing replication authentication and TLS",
+        "file": "evidence/technical/valkey-read-replica/sources/docs_operations_tls-and-auth.md",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/docs/operations/tls-and-auth.md",
+        "sha256": "5e724935644f9d839ea1364bb834e534612bf5d6846547020c4a0ef7455bfa0d"
+      },
+      {
+        "id": "verification",
+        "title": "Ten-primary compatibility checks: scope and exact artifacts",
+        "file": "evidence/technical/valkey-read-replica/verification.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/verification.json",
+        "sha256": "1bbc94b4ac42e8f7c7edd191d2a8d0464fed08d38bd5a060d2c7806890460f29"
+      },
+      {
+        "id": "check-032",
+        "title": "Lavik 0.3.2 with ten Valkey 8.1.6 primaries: passing check",
+        "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-816.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-032-valkey-816.json",
+        "sha256": "8d81c5b431a059268e9b7f45ef0006b77dba8bc2898ea457f5bfe2b9e384f56c"
+      },
+      {
+        "id": "check-020",
+        "title": "Lavik 0.2.0 with ten Valkey 8.1.6 primaries: passing check",
+        "file": "evidence/technical/valkey-read-replica/lavik-020-valkey-816.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-020-valkey-816.json",
+        "sha256": "62b14d0b5e98afd84f80dae517fec9daa7be12f5385583ca3fcb081936c0055c"
+      },
+      {
+        "id": "check-912",
+        "title": "Valkey 9.1.2 initial-sync failure: actual observation",
+        "file": "evidence/technical/valkey-read-replica/lavik-032-valkey-912.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/lavik-032-valkey-912.json",
+        "sha256": "fccbd2df0df90ce1815fe5ec8ffd7510e16b545aaf21a18832b0607a07f9e181"
+      },
+      {
+        "id": "rdb-failure",
+        "title": "Valkey 9.1.2: RDB import error log excerpt",
+        "file": "evidence/technical/valkey-read-replica/valkey-912-rdb-failure.log",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/valkey-read-replica/valkey-912-rdb-failure.log",
+        "sha256": "40b9270c0187165df8d68924178db936dee50a2c0c757d91a1037cc2babf689a"
+      },
+      {
+        "id": "valkey-rdb",
+        "title": "Valkey 9.1.2: full-sync RDB version selection",
+        "file": "evidence/technical/valkey-read-replica/sources/valkey-9.1.2-replication.c",
+        "url": "https://github.com/valkey-io/valkey/blob/7f1dffedff6de73058b2c2a389422b6ecd56c8fb/src/replication.c",
+        "sha256": "60996ac9fec7d63f7ebfadfe493a87328ed148505fde3203e68751ac32b3c008"
+      },
+      {
+        "id": "lavik-rdb",
+        "title": "Lavik 0.3.2: accepted RDB headers",
+        "file": "evidence/technical/valkey-read-replica/sources/src_redis_rdb.cpp",
+        "url": "https://github.com/eloqdata/lavik/blob/6d54e26adb9f6724edfd35e989971b8236272032/src/redis/rdb.cpp",
+        "sha256": "68078f3d5a6fe01c0ac526a71896c6d2d4b697fdccc93d666f56b51f0e3b6bd2"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "replica-topology",
+        "afterBlock": 3,
+        "src": "/blog-assets/valkey-read-replica/topology.svg",
+        "sha256": "46b086d99c0f4b7c7c357d790eb72ad4dd3d8abf2e6669a832708e40573d895c",
+        "width": 1200,
+        "height": 650,
+        "sources": [
+          "replication",
+          "storage",
+          "check-032"
+        ],
+        "caption": "十个 Valkey 主节点汇入一个独立 Lavik 读取副本。写入保留在 Valkey，选定的读取使用 Lavik。已验证的源版本为 Valkey 8.1.6。",
+        "alt": "十个主节点覆盖 Valkey 全部哈希槽，通过 RDB 快照与 PSYNC 更新汇入一台 Lavik；键索引保留在内存，值使用 NVMe。"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Valkey 集群已经在处理写入。增加一条读取路径，不一定要为每个分片再配置一台按完整数据量购买 RAM 的副本。Lavik 可以通过 PSYNC 消费兼容的 Valkey 复制流，将各分片汇入一个数据集，再从使用 NVMe 的节点提供选定的读取服务。一台 Lavik 节点可以作为十节点 Valkey 集群的读取副本；本文的具体示例采用十个 Valkey 8.1.6 主节点。",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032",
+        "check-020"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "保留写入集群，增加一个读取入口"
+    },
+    {
+      "type": "paragraph",
+      "text": "十个主节点划分集群的 16,384 个哈希槽。Lavik 跟随每个持有槽的主节点，将彼此不重叠的键范围导入同一本地键空间，形成覆盖完整数据集的独立读取入口。应用继续通过现有 Valkey Cluster 客户端发送写入，再用单独的连接池将选定的读取请求发往 Lavik。",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "选择复制源时，应统计主节点，而不是集群中的全部进程。如果十节点集群由五个主节点和五个副本组成，Lavik 跟随五个主节点；如果十台均为主节点，就像本文的验证环境一样，跟随十个源。源集群自身的副本与故障切换安排继续保留。",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "PSYNC 先传入数据，再持续同步变更"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lavik 兼容 PSYNC 复制协议：完成复制握手，接收初始 RDB 快照，然后应用源端的增量命令流。复制 ID 和偏移量标识同步进度。连接中断后，如果所需历史仍然可用，可以采用部分同步；否则需要重新全量同步。这为现有主节点到 Lavik 本地副本提供了直接的数据通路。",
+      "sources": [
+        "replication"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "在 Lavik 上通过 REPLICAOF 控制命令选择第一个源，再用 ADDREPLICAOF 注册其余主节点。这些控制用于独立运行的 Lavik 读取副本，不属于 Meta 管理的原生复制。所有源必须来自同一个 Valkey 集群，持有互不重叠的槽，并对槽布局保持一致。必须注册全部主节点：只有槽覆盖完整、各源的数据集均有效后，Lavik 才会开放合并数据集的读取。",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "让增长中的读取副本使用 NVMe"
+    },
+    {
+      "type": "paragraph",
+      "text": "以分布在十个 Valkey 主节点上的商品目录为例：更新继续写入 Valkey，浏览服务从 Lavik 读取商品属性。Lavik 使用内存中的键索引定位 NVMe SSD 上的值，让读取副本的值容量可以超出 DRAM。应用可以先为一个读密集功能引入这条路径，同时保留原来的写入归属。这是基于已验证复制机制的应用设计。",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Lavik 节点应按全部数据和所有源汇总的负载进行规划，包括键索引内存、值容量、存储余量、网络流量、更新接收和应用读取。上游有十个节点，并不意味着一台机器自动具备十台节点的读取吞吐。整合价值在于一个存储密度更高的读取副本，其 CPU、RAM 和 NVMe 配置仍需匹配实际负载。",
+      "sources": [
+        "storage",
+        "replication",
+        "verification"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "按新鲜度要求路由读取"
+    },
+    {
+      "type": "paragraph",
+      "text": "复制是异步的。商品浏览、后台查询等能够容忍一定传播延迟的读取可以使用 Lavik；写入后立即需要最新值的读取继续走权威 Valkey 路径。各源也独立推进，因此合并后的键空间不是整个集群同一时间点的快照。明确保留两组连接池，能让应用代码清楚表达这一选择。",
+      "sources": [
+        "replication",
+        "check-032"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "将 Lavik 作为现有 Valkey 可用性方案旁的额外读取容量。一台 Lavik 读取节点仍是单一读取入口，这种部署不会将其注册为可自动提升的 Valkey Cluster 副本。按部署要求配置出站复制的认证与 TLS，并在自动化部署中保存源注册列表。多源 CONFIG REWRITE 不受支持，进程重启后也可能需要重新全量同步。",
+      "sources": [
+        "replication",
+        "auth"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "我们验证的十主节点配置"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 12 月 3 日，本地 ARM64 Linux 验证运行了十个覆盖全部哈希槽的 Valkey 8.1.6 主节点，以及一个独立 Lavik 进程。Lavik 0.2.0 和 0.3.2 均通过验证，覆盖每个主节点的初始数据、String 增量更新、Hash 字段更新、删除、TTL 到期，以及副本拒绝应用写入。最终状态显示十个源和十条已连接的数据流。",
+      "sources": [
+        "verification",
+        "check-032",
+        "check-020"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "这是采用磁盘式全量同步的小数据协议验证，不是容量或吞吐基准。版本兼容性还包括快照格式：另一次 Lavik 0.3.2 / Valkey 9.1.2 验证在初始导入时因 RDB 文件头无效而失败。Valkey 9.1.2 会向未声明 EOF 能力的副本发送当前 RDB 格式，而此 Lavik 消费端要求 Redis 格式快照。本文示例应使用已验证的 Valkey 8.1.6 组合；不能仅凭支持 PSYNC，就假定兼容所有较新的 Valkey 格式。",
+      "sources": [
+        "verification",
+        "check-912",
+        "rdb-failure",
+        "valkey-rdb",
+        "lavik-rdb",
+        "replication"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "从一个读密集功能开始"
+    },
+    {
+      "type": "paragraph",
+      "text": "选择一条能够容忍复制延迟的读取路径，让 Lavik 连接兼容源集群的所有主节点，并核对应用实际使用的值和过期行为。然后将该功能的读取转向 Lavik，写入继续留在 Valkey。这样就能在现有集群旁，以渐进方式引入使用 NVMe 的读取容量。",
+      "sources": [
+        "replication",
+        "storage",
+        "check-032",
+        "check-020"
+      ]
+    }
+  ]
+}
