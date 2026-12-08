@@ -1,0 +1,1 @@
+Three 60-second memtier windows per configuration on five disk-backed databases. Each window had a matched warmup. The Lavik baseline is from the v0.4.0 memory campaign at 1B keys. The CSV files retain individual windows and arithmetic means.
