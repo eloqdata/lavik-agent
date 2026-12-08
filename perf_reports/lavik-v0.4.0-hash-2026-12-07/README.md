@@ -1,1 +1,1 @@
-Three independent Aerospike loads and three 300-second YCSB windows per configuration. The reused Lavik nightly has one 300-second observation at the v0.4.0 source revision. The CSV files retain individual windows and arithmetic means.
+Both Aerospike and the official Lavik v0.4.0 release independently loaded 100M records three times and measured each point in three 300-second windows. The CSV files retain individual windows and arithmetic means.
