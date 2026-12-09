@@ -1,0 +1,355 @@
+{
+  "id": "inside-lavik-networking-and-spdk",
+  "locale": "zh-CN",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "inside-lavik-networking-and-spdk",
+  "title": "深入 Lavik 网络模块：TCP、协程与 SPDK",
+  "summary": "从 TCP 接收到 NVMe 完成轮询，追踪一条请求的完整路径。理解工作线程归属、批处理与 SPDK 如何减少 I/O 开销，以及排队为何决定吞吐与尾延迟。",
+  "updatedAt": "2026-12-09",
+  "publishedAt": "2026-12-09",
+  "sourceRevision": "2e801173430688d4298748d502c193f413556569",
+  "topics": [
+    "architecture",
+    "benchmark"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "overview",
+        "title": "Lavik: architecture and independent I/O backends",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_architecture_01-overview.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/architecture/01-overview.md",
+        "sha256": "0a336e200838cc0169d4d032e2a47e05c96bfb5d7ffd850660d8e8284b7e6ab0"
+      },
+      {
+        "id": "requests",
+        "title": "Lavik: RESP parsing, owner routing and replies",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_architecture_02-request-serving.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/architecture/02-request-serving.md",
+        "sha256": "79686a6733dbfb066202dd1ff6a3ba8127f7e681a5694bb71679166b451db3f6"
+      },
+      {
+        "id": "network",
+        "title": "Bycorf: TCP streams, worker ownership and DPDK",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_networking.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/networking.md",
+        "sha256": "87bcf36c79c099335e469f4e4ebf0d4a6c934694141f6baf79cbdca7fdb00f47"
+      },
+      {
+        "id": "io",
+        "title": "Bycorf: kernel I/O, DMA and SPDK completion ownership",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_io.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/io.md",
+        "sha256": "58cf8b9b92b063c1c0b37d0b37ee23a338c0f8cbcce934b6737f9f6eeace9e2a"
+      },
+      {
+        "id": "runtime",
+        "title": "Bycorf: coroutine scheduling and worker lifecycle",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_runtime.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/runtime.md",
+        "sha256": "96354a16823f0719d688fee8c2ca31d9f4dcbe57c62cd20d1da6425765f3656a"
+      },
+      {
+        "id": "worker",
+        "title": "Bycorf worker: polling and scheduling implementation",
+        "file": "evidence/technical/network-spdk/sources/bycorf-src_runtime_worker.cpp",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/src/runtime/worker.cpp",
+        "sha256": "343062c139e724aff8d4062513e3776c6b55eebf50b18fedea132dda0d85e5b9"
+      },
+      {
+        "id": "spdk",
+        "title": "Bycorf SPDK adapter: queue pairs, deferred requests and polling",
+        "file": "evidence/technical/network-spdk/sources/bycorf-src_io_spdk_storage.cpp",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/src/io/spdk_storage.cpp",
+        "sha256": "fa4d179c0c9b57f2c7057e569c240dfafeca7586bb7e2b3ed74aa0432ef0d73c"
+      },
+      {
+        "id": "build",
+        "title": "Lavik: optional DPDK/SPDK builds and network validation scope",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_operations_building-and-packaging.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/operations/building-and-packaging.md",
+        "sha256": "8e2f8268092b0493d7817ba63124d0c71d423be6b24f958e7a5347ea76a5d946"
+      },
+      {
+        "id": "setup",
+        "title": "Lavik: SPDK storage with kernel TCP",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_operations_spdk-storage.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/operations/spdk-storage.md",
+        "sha256": "18d2233857a38d1410afe96330a035f661dff07d837668709852f7d0ef4820e4"
+      },
+      {
+        "id": "measurements",
+        "title": "Lavik 0.4.0 GET results: verified derivation and full setup",
+        "file": "evidence/technical/network-spdk/measurements.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/network-spdk/measurements.json",
+        "sha256": "0381f53f1ea6ac2e9347d409fbbaf6d9580bfa390db8092611897cf6b54f993a"
+      },
+      {
+        "id": "selected",
+        "title": "Original complete-window GET aggregates and client commands",
+        "file": "evidence/technical/network-spdk/selected-windows.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/2a7ab7fae6b3d1c6dca73fc7bda3d856b9f73300/perf_reports/lavik-v0.4.0-memory-2026-12-07/formal-large.tgz",
+        "sha256": "16104f02010f556e90137a47b2c4dc1c7e8cf6b049e233d2e01ac657ff9891be"
+      },
+      {
+        "id": "windows",
+        "title": "All three measured windows at every connection count",
+        "file": "perf_reports/lavik-v0.4.0-memory-2026-12-07/windows.csv",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/2a7ab7fae6b3d1c6dca73fc7bda3d856b9f73300/perf_reports/lavik-v0.4.0-memory-2026-12-07/windows.csv",
+        "sha256": "0500f5ddcd85ed0420004b7f407696d2f027fdaa3bcd888e1371856198c84355"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "network-storage-path",
+        "afterBlock": 2,
+        "src": "/blog-assets/network-spdk/request-path.svg",
+        "sha256": "64483cd5d89b004ccd3b351991f42c789528777420365c0e145e8b227a63c3fc",
+        "width": 1200,
+        "height": 660,
+        "sources": [
+          "overview",
+          "network",
+          "io",
+          "runtime"
+        ],
+        "caption": "网络与存储后端独立选择。实线表示实测使用的内核 TCP/SPDK 组合；图中展示架构，不代表调度器的精确执行顺序。",
+        "alt": "内核 TCP 或实验性 DPDK TCP 接入按工作线程归属的 Bycorf 与 Lavik 运行时，再使用 SPDK NVMe 或内核 io_uring 存储。网络与存储推进共用工作线程。"
+      },
+      {
+        "type": "table",
+        "id": "spdk-load-sweep",
+        "afterBlock": 17,
+        "caption": "Lavik 0.4.0 · 十亿个 1 KiB 值 · 内核 TCP + SPDK · 每行三个 60 秒窗口 · QPS 均值与 p99.9 观测范围",
+        "columns": [
+          "连接数",
+          "GET QPS 均值",
+          "各窗口 p99.9 范围 / ms"
+        ],
+        "rows": [
+          [
+            "160",
+            "364,953",
+            "0.615–0.623"
+          ],
+          [
+            "320",
+            "661,470",
+            "0.719–0.735"
+          ],
+          [
+            "640",
+            "1,109,686",
+            "1.415–1.439"
+          ],
+          [
+            "1,280",
+            "1,141,903",
+            "5.311–5.695"
+          ]
+        ],
+        "sources": [
+          "measurements",
+          "selected",
+          "windows"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "对于使用 SSD 的数据库，快速网络模块只是起点。收到 GET 后，服务器还要解析 RESP、定位键、提交存储读取、处理完成事件，再发送回复。Lavik 通过归工作线程所有的 TCP 流与协程连接这些步骤，并由 SPDK 提供用户态 NVMe 通路。目标是减少每次 I/O 周围的 CPU 工作，并在 I/O 尚未完成时继续处理其他有用任务。",
+      "sources": [
+        "overview",
+        "requests",
+        "io",
+        "runtime"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "两种后端选择，一条请求路径"
+    },
+    {
+      "type": "paragraph",
+      "text": "网络与存储是独立选择。默认网络路径为 Linux TCP 与 io_uring，默认存储路径为 io_uring 文件或块 I/O。SPDK 替换存储提交与完成通路；可选 DPDK 后端则使用用户态 FreeBSD IPv4 TCP 协议栈处理网络包。具备旁路能力的标准构建包含这两项能力，但编译并不会自动启用：运行时在初始化前选择，并在进程生命周期内保持固定。因此，内核 TCP 加 SPDK 本身就是一种有价值的组合。",
+      "sources": [
+        "overview",
+        "io",
+        "build",
+        "setup"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "从 TCP 字节到可运行命令"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bycorf 管理传输边界。TcpService 接收连接并启动会话协程，TcpStream 提供异步字节流读写。默认后端由 Linux 管理 TCP 状态与网卡接收处理。已接受的套接字可以在会话启动前分配给工作线程，此后由该线程持有。每条连接允许一个待完成读取和一个待完成写入。RESP 解析位于流接口之上，因此命令边界不依赖 TCP 包边界。",
+      "sources": [
+        "network",
+        "requests"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "内核路径使用提供缓冲区的 multishot receive，并具有逐连接的 one-shot 回退。Lavik 在所属线程上直接解析已接收的普通明文字节范围。命令参数拥有其保留的字节；接收缓冲回收前，不完整分隔符或尚未解析的批次后缀会移入连接本地存储。较大的 bulk 输入可以直接接收到解析器拥有的参数存储。这些设计减少中间复制，并不意味着每一层都不复制。TLS 使用解密输入路径，复制特征也不同。",
+      "sources": [
+        "network",
+        "io",
+        "requests"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "批处理同样重要。ReadCommandBatch 按线路顺序保留最多 128 条已解析命令，符合条件的小型连续流水线回复可以合并到最多 64 KiB。批处理摊薄解析和传输工作，并不会让单条请求没有成本。大值、部分写入和慢接收端仍然需要明确的生命周期与背压处理。",
+      "sources": [
+        "requests",
+        "network"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "区分连接归属与键归属"
+    },
+    {
+      "type": "paragraph",
+      "text": "连接线程拥有套接字操作，但键可能属于另一个线程。Lavik 解析命令元数据和所选数据库，执行服务准入，再按哈希槽所属线程路由键操作。跨线程提交在目标所属线程执行，等待协程在原线程恢复。符合条件的独立模式磁盘 GET 可以在连接线程使用已准入的索引快照和物理读取；其他表示形式或争用情况回退到键所属线程。套接字归属不会随键移动。",
+      "sources": [
+        "requests",
+        "runtime",
+        "network"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "这正是协程对网络模块的价值。请求等待其他线程或 NVMe 完成时可以挂起，工作线程继续处理其他就绪请求。线程拥有协程队列、连接状态与 I/O 推进职责，不必将每个阶段都送往单独的线程池。收益来自独立任务的重叠执行与清晰的归属关系。长时间不挂起的处理函数仍会拖延该线程；协程调度是协作式的。",
+      "sources": [
+        "runtime",
+        "io",
+        "worker"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "SPDK 缩短 NVMe 提交与完成通路"
+    },
+    {
+      "type": "paragraph",
+      "text": "存储侧的 SPDK 适配器打开 NVMe 命名空间，使用工作线程拥有的队列对和可用于 DMA 的缓冲区。数据读写直接进入 SPDK NVMe 命令 API，绕过这些数据操作的内核块 I/O 提交通路。完成轮询在所属线程上返回调用方的完成标记，使挂起操作继续执行。整个过程中，TCP 连接仍然可以是普通 Linux 连接。",
+      "sources": [
+        "spdk",
+        "io",
+        "setup"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "已接受的工作也需要经过临时队列压力。当 SPDK 请求描述符暂时耗尽、且在途工作完成后能够释放资源时，Bycorf 会将已接受请求保留在该队列对的 FIFO 中，并在完成轮询时重试。其他队列对保留各自的容量。无法通过完成事件取得进展的错误会返回调用方。在操作终结之前，完成标记、DMA 缓冲区和被引用参数必须保持有效；仅仅发出取消请求并不代表可以回收它们。",
+      "sources": [
+        "spdk",
+        "io"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "轮询策略也是尾延迟的一部分"
+    },
+    {
+      "type": "paragraph",
+      "text": "工作循环推进网络 I/O、跨线程消息、就绪协程与存储完成。前台和后台执行有各自预算，SPDK 轮询器也可按配置限制每轮完成处理量。它轮换遍历队列对，避免一个活跃通道让其他通道一直得不到轮询。已接受或延后的 SPDK 工作会阻止线程在尚需推进时进入休眠。轮询用 CPU 换取及时观察完成事件；过大的完成处理或应用执行时间片，也可能延迟同一核心上的其他任务。",
+      "sources": [
+        "worker",
+        "spdk",
+        "io",
+        "runtime"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "一个有用的延迟模型可以分开观察网络与解析、键所属线程排队、SSD 排队与设备服务、完成观察等待，以及回复传输。SPDK 针对存储提交与完成周围的 CPU 开销，缓冲复用和批处理则针对其他部分。它们都不能消除线路延迟、设备饱和或应用排队。因此，整条路径的调优必须同时观察客户端尾延迟与总操作数。",
+      "sources": [
+        "network",
+        "requests",
+        "io",
+        "runtime",
+        "spdk"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "负载上升时，实测请求路径如何表现"
+    },
+    {
+      "type": "paragraph",
+      "text": "已归档的 Lavik 0.4.0 测试提供了一个具体例子：单服务器、16 个 Lavik 工作线程、内核 TCP、六个 NVMe 命名空间上的 SPDK 存储，以及十亿个值大小为 1 KiB 的键。独立 memtier 客户端使用 32 个线程、流水线深度一和随机 GET，每个连接数配置测量三个 60 秒窗口，没有副本。表中 QPS 为算术均值，p99.9 为三个完整窗口观测值的范围，并未将其合并成一个分位数。",
+      "sources": [
+        "measurements",
+        "selected",
+        "windows"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "320 个连接时，平均为 661,470 GET/秒，三个 p99.9 值在 0.719–0.735 ms 之间。640 个连接时，平均达到 1,109,686 GET/秒，p99.9 为 1.415–1.439 ms。再次将连接数翻倍，吞吐仅小幅增加到 1,141,903 GET/秒，而 p99.9 上升到 5.311–5.695 ms。这说明运行点很重要：应选择满足应用延迟预算的负载。这些数据测量的是内核 TCP 与 SPDK 的组合路径，没有隔离 SPDK 相比 io_uring 的收益，也不是 DPDK 网络加速的测量。",
+      "sources": [
+        "measurements",
+        "selected",
+        "windows"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "DPDK 改变网络模块的哪一部分"
+    },
+    {
+      "type": "paragraph",
+      "text": "启用可选 DPDK 网络后端后，拥有硬件队列的线程从以太网设备接收数据包。默认哈希导流可将某条流转交给另一个线程的有界软件环；该连接所属线程运行自己的 FreeBSD TCP 状态并生成出站包，再由 TX 队列所属线程发送。因此，拥有连接的线程数量可以多于硬件队列对。SPDK 与 DPDK 共用进程级 EAL，但运行时选择和轮询职责仍然独立。",
+      "sources": [
+        "network",
+        "io",
+        "overview"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "该网络配置属于实验性集成，验证范围为独立模式的明文 IPv4 TCP，TLS、复制交接和集群路径不在该范围内。集成会在 DPDK 与 TCP 栈之间复制帧，并使用软件校验和，因此内核旁路不等于端到端零复制。如果目标是在保留 Linux 网络的同时使用 SPDK 存储，已记录的内核 TCP/SPDK 配置不需要重新绑定网卡。",
+      "sources": [
+        "network",
+        "build",
+        "setup"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "为有用吞吐调优"
+    },
+    {
+      "type": "paragraph",
+      "text": "首先记录所选网络与存储后端、线程 CPU 亲和性、设备布局、DMA 内存预算和客户端配置。SPDK 部署需要专用 NVMe 命名空间、匹配的设备设置，以及足够的大页和锁定内存资源。在改变轮询上限或增加在途 I/O 前，应先用代表性的值大小与命令组合逐步增加负载。同时跟踪客户端 p99/p99.9、错误、线程 CPU、队列压力与存储完成。流水线深度一的结果不能直接等同于深流水线结果。",
+      "sources": [
+        "setup",
+        "io",
+        "worker",
+        "measurements"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "本文实现引用固定到 Lavik 0.4.0 及其 Bycorf 版本，数字示例来自单独归档的 0.4.0 测试，并非新跑的基准。整体设计是一条相互连接的请求路径：传输层保持连接归属，解析器减少不必要的字节移动，协程重叠等待，SPDK 将 NVMe 提交和完成放在工作线程附近。更高吞吐与更低延迟，来自减少整条路径的开销，同时避免让排队主导尾部。",
+      "sources": [
+        "overview",
+        "requests",
+        "network",
+        "runtime",
+        "io",
+        "measurements"
+      ]
+    }
+  ]
+}

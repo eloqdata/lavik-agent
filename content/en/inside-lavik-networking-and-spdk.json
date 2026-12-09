@@ -1,0 +1,355 @@
+{
+  "id": "inside-lavik-networking-and-spdk",
+  "locale": "en",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "inside-lavik-networking-and-spdk",
+  "title": "Inside Lavik’s Network Module: TCP, Coroutines and SPDK",
+  "summary": "Trace a request from TCP receive to polled NVMe completion. How worker ownership, batching and SPDK reduce I/O overhead—and why queueing decides throughput and tail latency.",
+  "updatedAt": "2026-12-09",
+  "publishedAt": "2026-12-09",
+  "sourceRevision": "2e801173430688d4298748d502c193f413556569",
+  "topics": [
+    "architecture",
+    "benchmark"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "overview",
+        "title": "Lavik: architecture and independent I/O backends",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_architecture_01-overview.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/architecture/01-overview.md",
+        "sha256": "0a336e200838cc0169d4d032e2a47e05c96bfb5d7ffd850660d8e8284b7e6ab0"
+      },
+      {
+        "id": "requests",
+        "title": "Lavik: RESP parsing, owner routing and replies",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_architecture_02-request-serving.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/architecture/02-request-serving.md",
+        "sha256": "79686a6733dbfb066202dd1ff6a3ba8127f7e681a5694bb71679166b451db3f6"
+      },
+      {
+        "id": "network",
+        "title": "Bycorf: TCP streams, worker ownership and DPDK",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_networking.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/networking.md",
+        "sha256": "87bcf36c79c099335e469f4e4ebf0d4a6c934694141f6baf79cbdca7fdb00f47"
+      },
+      {
+        "id": "io",
+        "title": "Bycorf: kernel I/O, DMA and SPDK completion ownership",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_io.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/io.md",
+        "sha256": "58cf8b9b92b063c1c0b37d0b37ee23a338c0f8cbcce934b6737f9f6eeace9e2a"
+      },
+      {
+        "id": "runtime",
+        "title": "Bycorf: coroutine scheduling and worker lifecycle",
+        "file": "evidence/technical/network-spdk/sources/bycorf-docs_architecture_runtime.md",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/docs/architecture/runtime.md",
+        "sha256": "96354a16823f0719d688fee8c2ca31d9f4dcbe57c62cd20d1da6425765f3656a"
+      },
+      {
+        "id": "worker",
+        "title": "Bycorf worker: polling and scheduling implementation",
+        "file": "evidence/technical/network-spdk/sources/bycorf-src_runtime_worker.cpp",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/src/runtime/worker.cpp",
+        "sha256": "343062c139e724aff8d4062513e3776c6b55eebf50b18fedea132dda0d85e5b9"
+      },
+      {
+        "id": "spdk",
+        "title": "Bycorf SPDK adapter: queue pairs, deferred requests and polling",
+        "file": "evidence/technical/network-spdk/sources/bycorf-src_io_spdk_storage.cpp",
+        "url": "https://github.com/eloqdata/bycorf/blob/b4be0c6951846217f3b00c14b8176bf4606e465d/src/io/spdk_storage.cpp",
+        "sha256": "fa4d179c0c9b57f2c7057e569c240dfafeca7586bb7e2b3ed74aa0432ef0d73c"
+      },
+      {
+        "id": "build",
+        "title": "Lavik: optional DPDK/SPDK builds and network validation scope",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_operations_building-and-packaging.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/operations/building-and-packaging.md",
+        "sha256": "8e2f8268092b0493d7817ba63124d0c71d423be6b24f958e7a5347ea76a5d946"
+      },
+      {
+        "id": "setup",
+        "title": "Lavik: SPDK storage with kernel TCP",
+        "file": "evidence/technical/network-spdk/sources/lavik-docs_operations_spdk-storage.md",
+        "url": "https://github.com/eloqdata/lavik/blob/2e801173430688d4298748d502c193f413556569/docs/operations/spdk-storage.md",
+        "sha256": "18d2233857a38d1410afe96330a035f661dff07d837668709852f7d0ef4820e4"
+      },
+      {
+        "id": "measurements",
+        "title": "Lavik 0.4.0 GET results: verified derivation and full setup",
+        "file": "evidence/technical/network-spdk/measurements.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/main/evidence/technical/network-spdk/measurements.json",
+        "sha256": "0381f53f1ea6ac2e9347d409fbbaf6d9580bfa390db8092611897cf6b54f993a"
+      },
+      {
+        "id": "selected",
+        "title": "Original complete-window GET aggregates and client commands",
+        "file": "evidence/technical/network-spdk/selected-windows.json",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/2a7ab7fae6b3d1c6dca73fc7bda3d856b9f73300/perf_reports/lavik-v0.4.0-memory-2026-12-07/formal-large.tgz",
+        "sha256": "16104f02010f556e90137a47b2c4dc1c7e8cf6b049e233d2e01ac657ff9891be"
+      },
+      {
+        "id": "windows",
+        "title": "All three measured windows at every connection count",
+        "file": "perf_reports/lavik-v0.4.0-memory-2026-12-07/windows.csv",
+        "url": "https://github.com/eloqdata/lavik-agent/blob/2a7ab7fae6b3d1c6dca73fc7bda3d856b9f73300/perf_reports/lavik-v0.4.0-memory-2026-12-07/windows.csv",
+        "sha256": "0500f5ddcd85ed0420004b7f407696d2f027fdaa3bcd888e1371856198c84355"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "network-storage-path",
+        "afterBlock": 2,
+        "src": "/blog-assets/network-spdk/request-path.svg",
+        "sha256": "64483cd5d89b004ccd3b351991f42c789528777420365c0e145e8b227a63c3fc",
+        "width": 1200,
+        "height": 660,
+        "sources": [
+          "overview",
+          "network",
+          "io",
+          "runtime"
+        ],
+        "caption": "The network and storage backends are selected independently. Solid arrows show the measured kernel-TCP/SPDK combination; the diagram describes architecture, not an exact scheduler order.",
+        "alt": "Kernel TCP or experimental DPDK TCP feeds a worker-affine Bycorf and Lavik runtime, which uses SPDK NVMe or kernel io_uring storage. Network and storage progress share workers."
+      },
+      {
+        "type": "table",
+        "id": "spdk-load-sweep",
+        "afterBlock": 17,
+        "caption": "Lavik 0.4.0 · 1B × 1 KiB · kernel TCP + SPDK · three 60-second windows per row · QPS mean and observed p99.9 range",
+        "columns": [
+          "Connections",
+          "Mean GET QPS",
+          "Window p99.9 range / ms"
+        ],
+        "rows": [
+          [
+            "160",
+            "364,953",
+            "0.615–0.623"
+          ],
+          [
+            "320",
+            "661,470",
+            "0.719–0.735"
+          ],
+          [
+            "640",
+            "1,109,686",
+            "1.415–1.439"
+          ],
+          [
+            "1,280",
+            "1,141,903",
+            "5.311–5.695"
+          ]
+        ],
+        "sources": [
+          "measurements",
+          "selected",
+          "windows"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "A fast network module is only the start of a fast SSD-backed database. After receiving a GET, the server still has to parse RESP, find the key, issue a storage read, observe its completion and send the reply. Lavik connects these steps through worker-owned TCP streams and coroutines, with SPDK providing a userspace NVMe path. The goal is less CPU work around each I/O and more useful work while that I/O is outstanding.",
+      "sources": [
+        "overview",
+        "requests",
+        "io",
+        "runtime"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Two backend choices, one request path"
+    },
+    {
+      "type": "paragraph",
+      "text": "Networking and storage are independent choices. Linux TCP with io_uring is the default network path; io_uring file or block I/O is the default storage path. SPDK replaces the storage submission and completion path. The optional DPDK backend replaces packet processing with a userspace FreeBSD IPv4 TCP stack. A standard bypass-capable build contains both capabilities, but compiling them does not activate them: runtime selection happens before initialization and stays fixed for the process lifetime. Kernel TCP plus SPDK is therefore a useful combination in its own right.",
+      "sources": [
+        "overview",
+        "io",
+        "build",
+        "setup"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "From TCP bytes to runnable commands"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bycorf owns the transport boundary. TcpService accepts connections and starts session coroutines; TcpStream provides asynchronous byte-stream reads and writes. Linux owns TCP state and NIC receive processing in the default backend. An accepted socket can be assigned to a worker before its session starts, then remains with that worker. Each connection permits one pending reader and one pending writer. RESP processing happens above this stream interface, so command parsing does not depend on TCP packet boundaries.",
+      "sources": [
+        "network",
+        "requests"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The kernel path uses provided-buffer multishot receives, with a per-connection one-shot fallback. Lavik parses ordinary plaintext directly from a received byte range on the owning worker. Arguments own the bytes they retain; an incomplete delimiter or unparsed suffix moves into connection-local storage before the receive buffer is recycled. Large bulk input can receive into parser-owned argument storage. These choices remove intermediate copies without pretending that every layer is copy-free. TLS uses its decrypted-input path and has a different copying profile.",
+      "sources": [
+        "network",
+        "io",
+        "requests"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Batching also matters. ReadCommandBatch retains up to 128 parsed commands in wire order, while eligible small contiguous pipeline replies coalesce up to 64 KiB. A batch amortizes parser and transport work; it does not make an individual request free. Large values, partial writes and slow receivers still need their own lifetime and backpressure handling.",
+      "sources": [
+        "requests",
+        "network"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Separate connection ownership from key ownership"
+    },
+    {
+      "type": "paragraph",
+      "text": "A connection worker owns socket operations, but a key may belong to another worker. Lavik resolves command metadata and the selected database, applies serving admission, and routes key work by its hash-slot owner. A cross-worker submission runs on that owner and resumes the waiting coroutine on its original worker. Eligible standalone disk GETs can instead use an admitted index snapshot and physical read on the connection worker; other representations or contention fall back to owner routing. Socket ownership does not move with the key.",
+      "sources": [
+        "requests",
+        "runtime",
+        "network"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This is why coroutines help the network module. A request waiting for another worker or an NVMe completion can suspend while the worker runs other ready requests. The worker owns its coroutine queues, connection state and I/O progress rather than passing every stage through a separate thread pool. The benefit comes from overlapping independent work and keeping ownership explicit. A long handler that never suspends can still delay its worker; coroutine scheduling is cooperative.",
+      "sources": [
+        "runtime",
+        "io",
+        "worker"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "SPDK shortens the NVMe submission and completion path"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the storage side, the SPDK adapter opens NVMe namespaces and uses worker-owned queue pairs with DMA-capable buffers. Reads and writes reach the SPDK NVMe command APIs directly, avoiding the kernel block-I/O submission path for those data operations. Completion polling delivers the caller’s completion tag on the owning worker, allowing the suspended operation to continue. The TCP connection can still be an ordinary Linux connection throughout.",
+      "sources": [
+        "spdk",
+        "io",
+        "setup"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Accepted work also needs a path through temporary queue pressure. When SPDK request descriptors are temporarily exhausted and in-flight work can free them, Bycorf retains the accepted request on that queue pair’s FIFO and retries it during completion polling. Requests on other queue pairs keep their own capacity. Errors that cannot make progress through a completion are returned to the caller. The completion tag, DMA buffer and referenced parameters must stay alive until the operation retires; cancellation alone is not permission to recycle them.",
+      "sources": [
+        "spdk",
+        "io"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Polling policy is part of tail latency"
+    },
+    {
+      "type": "paragraph",
+      "text": "The worker loop advances network I/O, cross-worker messages, ready coroutines and storage completions. Foreground and background execution have budgets, and the SPDK poller limits completion work when configured to do so. It rotates its queue-pair traversal so one active channel does not leave others unpolled. Accepted or deferred SPDK work prevents the worker from parking before it can make progress. Polling spends CPU to observe completions promptly; an oversized completion or application-work slice can delay other work on the same core.",
+      "sources": [
+        "worker",
+        "spdk",
+        "io",
+        "runtime"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful latency model separates network and parsing time, owner-queue wait, SSD queue and device time, completion-observation delay, and reply transmission. SPDK targets the CPU overhead around storage submission and completion. Buffer reuse and batching target other parts of the path. None removes wire latency, device saturation or application queueing. Tuning the whole path means checking client-observed tails as well as aggregate operations per second.",
+      "sources": [
+        "network",
+        "requests",
+        "io",
+        "runtime",
+        "spdk"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What the measured path looks like under load"
+    },
+    {
+      "type": "paragraph",
+      "text": "The archived Lavik 0.4.0 campaign provides a concrete example: one server with 16 Lavik workers, kernel TCP, SPDK storage on six NVMe namespaces, and one billion keys with 1 KiB values. A separate memtier client used 32 threads, pipeline depth one and random GETs, with three 60-second windows at each connection count. There were no replicas. The table reports arithmetic mean QPS and the range of the three complete-window p99.9 observations; it does not merge those observations into one percentile.",
+      "sources": [
+        "measurements",
+        "selected",
+        "windows"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "At 320 connections, the mean was 661,470 GET/s and the three p99.9 values lay between 0.719 and 0.735 ms. At 640 connections, the mean reached 1,109,686 GET/s with p99.9 between 1.415 and 1.439 ms. Doubling connections again produced only a modest throughput gain, to 1,141,903 GET/s, while p99.9 rose to 5.311–5.695 ms. This shows why the operating point matters: select the load that fits the application’s latency budget. These measurements exercise the combined kernel-TCP/SPDK path; they do not isolate SPDK’s gain over io_uring or measure a DPDK network speedup.",
+      "sources": [
+        "measurements",
+        "selected",
+        "windows"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Where DPDK changes the network module"
+    },
+    {
+      "type": "paragraph",
+      "text": "With the optional DPDK network backend, queue-owning workers receive packets from the Ethernet device. Default hash steering can forward a flow to another worker’s bounded software ring; that connection owner runs its private FreeBSD TCP state and produces outgoing packets. A TX queue owner sends those packets. This lets connection-owning workers outnumber hardware queue pairs. SPDK and DPDK share one process-wide EAL, but their runtime selections and polling responsibilities remain separate.",
+      "sources": [
+        "network",
+        "io",
+        "overview"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This network profile is experimental. Its validated scope is standalone plaintext IPv4 TCP; TLS, replication handoff and cluster paths are outside that scope. The integration copies frames between DPDK and the TCP stack and uses software checksums, so kernel bypass is not an end-to-end zero-copy claim. If the objective is to use SPDK for storage while retaining Linux networking, the documented kernel-TCP/SPDK profile requires no NIC rebinding.",
+      "sources": [
+        "network",
+        "build",
+        "setup"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tune for useful throughput"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start by recording the selected network and storage backends, worker CPU placement, device layout, DMA memory budget and client configuration. An SPDK deployment needs dedicated NVMe namespaces, the matching device setup and sufficient hugepage/locked-memory resources. Sweep offered load with a representative value size and command mix before changing poll limits or increasing outstanding I/O. Track client p99/p99.9, errors, worker CPU, queue pressure and storage completions together. A result at pipeline one is not interchangeable with a heavily pipelined result.",
+      "sources": [
+        "setup",
+        "io",
+        "worker",
+        "measurements"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Implementation references here are pinned to Lavik 0.4.0 and its Bycorf revision; the numeric example is the separately archived 0.4.0 campaign, not a new benchmark run. The design is one connected request path: the transport preserves connection ownership, the parser avoids unnecessary byte movement, coroutines overlap waits, and SPDK keeps NVMe submission and completion close to the worker. Higher throughput and lower latency come from reducing overhead across that path while staying below the queues that dominate the tail.",
+      "sources": [
+        "overview",
+        "requests",
+        "network",
+        "runtime",
+        "io",
+        "measurements"
+      ]
+    }
+  ]
+}

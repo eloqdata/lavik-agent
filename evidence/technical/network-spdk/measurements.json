@@ -1,0 +1,151 @@
+{
+  "release": "v0.4.0",
+  "sourceRevision": "2e801173430688d4298748d502c193f413556569",
+  "scope": "Archived measurements, not new execution. One server, 16 Lavik workers, kernel TCP default, SPDK storage, 1B keys, 1024-byte values, 32 memtier threads, pipeline1, randomGET, 3x60-second windows per connection count, no replicas. QPS is an arithmetic mean; tail values are the range of the three complete-window p99.9 observations, not a pooled percentile. Not an SPDK-vs-io_uring or DPDK-vs-kernel A/B test.",
+  "inputFiles": {
+    "perf_reports/lavik-v0.4.0-memory-2026-12-07/formal-large.tgz": "f63c75ed4d8f5cc045113285a408842276c1d283399453e249e82677333bb773",
+    "perf_reports/lavik-v0.4.0-memory-2026-12-07/windows.csv": "0500f5ddcd85ed0420004b7f407696d2f027fdaa3bcd888e1371856198c84355",
+    "perf_reports/lavik-v0.4.0-memory-2026-12-07/validation-large.json": "9f925d3c351547f94f33dff0b569ff6ba07f4e290b83593d25d0969dc232e05a",
+    "perf_reports/lavik-v0.4.0-memory-2026-12-07/SHA256SUMS": "4b7b6629cc96b0daad6a959fa035214ef0bd193a19a0d3488edc2abd799d7014"
+  },
+  "serverCommand": [
+    "taskset",
+    "-c",
+    "0-15",
+    "/opt/bench020/refresh/lavik-v040/lavik",
+    "--storage=spdk",
+    "--bind=10.96.0.4",
+    "--tomb-raider-interval-ms=0",
+    "--spdk-max-completions-per-poll=16",
+    "--log-dir=/opt/bench020/refresh/results/large/storage/lavik-v0.4.0-1000000000/logs",
+    "--data-file=spdk://8fac:00:00.0/1",
+    "--data-file=spdk://88cc:00:00.0/1",
+    "--data-file=spdk://0f84:00:00.0/1",
+    "--data-file=spdk://9025:00:00.0/1",
+    "--data-file=spdk://4a8f:00:00.0/1",
+    "--data-file=spdk://6ee4:00:00.0/1",
+    "--shutdown-checkpoint"
+  ],
+  "serverCommandSha256": "4723905638c7911a8519cd5dda1f2e8d8ad0c1fc6b67f6022753d8cfb3193a4d",
+  "ealEnvironment": {
+    "BYCORF_EAL_ARGS": "-a 8fac:00:00.0 -a 88cc:00:00.0 -a 0f84:00:00.0 -a 9025:00:00.0 -a 4a8f:00:00.0 -a 6ee4:00:00.0",
+    "BYCORF_DPDK_MEMORY_MB": "8192"
+  },
+  "ealEnvironmentSha256": "58bfc171026debdd565d3b3167ca812ca4f71b3edaf71a212498fd0736bb2014",
+  "validationBefore": {
+    "dbsize": "1000000000",
+    "lengths": {
+      "1": "1024",
+      "2": "1024",
+      "500000000": "1024",
+      "999999999": "1024",
+      "1000000000": "1024"
+    }
+  },
+  "validationBeforeSha256": "9e3094e4d86880204e804592952c34fb7ff1c8af369cb0a84483a35ea5d1d65b",
+  "validationAfter": {
+    "dbsize": "1000000000",
+    "lengths": {
+      "1": "1024",
+      "2": "1024",
+      "500000000": "1024",
+      "999999999": "1024",
+      "1000000000": "1024"
+    }
+  },
+  "validationAfterSha256": "9e3094e4d86880204e804592952c34fb7ff1c8af369cb0a84483a35ea5d1d65b",
+  "points": [
+    {
+      "connections": 160,
+      "windows": [
+        {
+          "run": 1,
+          "qps": 363708.33,
+          "p999Ms": 0.623
+        },
+        {
+          "run": 2,
+          "qps": 364277.71,
+          "p999Ms": 0.623
+        },
+        {
+          "run": 3,
+          "qps": 366871.64,
+          "p999Ms": 0.615
+        }
+      ],
+      "meanQps": 364952.56,
+      "p999MinMs": 0.615,
+      "p999MaxMs": 0.623
+    },
+    {
+      "connections": 320,
+      "windows": [
+        {
+          "run": 1,
+          "qps": 660730.94,
+          "p999Ms": 0.719
+        },
+        {
+          "run": 2,
+          "qps": 661238.19,
+          "p999Ms": 0.735
+        },
+        {
+          "run": 3,
+          "qps": 662439.66,
+          "p999Ms": 0.719
+        }
+      ],
+      "meanQps": 661469.5966666667,
+      "p999MinMs": 0.719,
+      "p999MaxMs": 0.735
+    },
+    {
+      "connections": 640,
+      "windows": [
+        {
+          "run": 1,
+          "qps": 1108684.43,
+          "p999Ms": 1.431
+        },
+        {
+          "run": 2,
+          "qps": 1112237.62,
+          "p999Ms": 1.439
+        },
+        {
+          "run": 3,
+          "qps": 1108134.94,
+          "p999Ms": 1.415
+        }
+      ],
+      "meanQps": 1109685.6633333333,
+      "p999MinMs": 1.415,
+      "p999MaxMs": 1.439
+    },
+    {
+      "connections": 1280,
+      "windows": [
+        {
+          "run": 1,
+          "qps": 1141004.83,
+          "p999Ms": 5.311
+        },
+        {
+          "run": 2,
+          "qps": 1139610.37,
+          "p999Ms": 5.695
+        },
+        {
+          "run": 3,
+          "qps": 1145094.82,
+          "p999Ms": 5.471
+        }
+      ],
+      "meanQps": 1141903.34,
+      "p999MinMs": 5.311,
+      "p999MaxMs": 5.695
+    }
+  ]
+}
