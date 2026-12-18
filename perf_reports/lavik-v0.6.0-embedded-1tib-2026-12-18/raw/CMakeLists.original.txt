@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.20)
+project(paramcheck LANGUAGES C CXX)
+enable_testing()
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../cppr" lavik)
+add_executable(paramtest paramtest.cpp)
+target_link_libraries(paramtest PRIVATE lavik::embedded rocksdb)
+
+add_executable(syncbench sync.cpp)
+target_link_libraries(syncbench PRIVATE lavik::embedded rocksdb)
