@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img">
+<rect width="1200" height="650" rx="18" fill="#f5f1e7"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="44" y="55" font-size="29" font-weight="700" fill="#233b39">Proposed architecture: public APIs, private data and secrets</text>
+<text x="44" y="88" font-size="18" font-weight="400" fill="#233b39">Business authorization at the API; database credentials remain private</text>
+<rect x="40" y="132" width="245" height="348" rx="14" fill="#ffffff" stroke="#b6bfac" stroke-width="2"/>
+<rect x="330" y="132" width="280" height="348" rx="14" fill="#e4eadb" stroke="#b6bfac" stroke-width="2"/>
+<rect x="690" y="132" width="465" height="348" rx="14" fill="#edf0e6" stroke="#3c7043" stroke-width="2"/>
+<text x="62" y="171" font-size="20" font-weight="700" fill="#233b39">Public clients / agents</text>
+<text x="62" y="212" font-size="19" font-weight="400" fill="#233b39">Task-scoped API token</text>
+<text x="62" y="246" font-size="19" font-weight="400" fill="#233b39">No database password</text>
+<text x="352" y="171" font-size="20" font-weight="700" fill="#233b39">Cloudflare API controls</text>
+<text x="352" y="212" font-size="19" font-weight="400" fill="#233b39">JWT · Schema · mTLS</text>
+<text x="352" y="246" font-size="19" font-weight="400" fill="#233b39">Rate limits · WAF</text>
+<text x="352" y="288" font-size="17" font-weight="400" fill="#233b39">Enforce configured policy</text>
+<text x="714" y="171" font-size="20" font-weight="700" fill="#233b39">Your private network / firewall</text>
+<rect x="714" y="192" width="416" height="92" rx="10" fill="#ffffff" stroke="#b6bfac"/>
+<text x="735" y="225" font-size="18" font-weight="700" fill="#233b39">Application API: identity + authorization</text>
+<text x="735" y="256" font-size="17" font-weight="400" fill="#233b39">Check tenant, object, action and response</text>
+<rect x="714" y="334" width="416" height="106" rx="10" fill="#e0e8d1" stroke="#b6bfac"/>
+<text x="735" y="371" font-size="20" font-weight="700" fill="#233b39">Lavik: privately reachable data store</text>
+<text x="735" y="407" font-size="17" font-weight="400" fill="#233b39">Direct access: trusted services / operators</text>
+<g fill="none" stroke="#a8552e" stroke-width="3"><path d="M285 238 H330 m-10 -7 10 7 -10 7"/><path d="M610 238 H714 m-10 -7 10 7 -10 7"/><path d="M922 284 V334 m-7 -10 7 10 7 -10"/></g>
+<text x="289" y="215" font-size="13" font-weight="400" fill="#233b39">HTTPS</text>
+<text x="627" y="210" font-size="13" font-weight="400" fill="#233b39">Approved</text>
+<text x="627" y="227" font-size="13" font-weight="400" fill="#233b39">ingress</text>
+<text x="937" y="315" font-size="16" font-weight="400" fill="#233b39">Private connection</text>
+<rect x="40" y="511" width="1115" height="103" rx="12" fill="#eae5d8"/>
+<text x="62" y="548" font-size="19" font-weight="700" fill="#233b39">Keep database passwords, TLS private keys, backups and decrypt authority under your control.</text>
+<text x="62" y="583" font-size="17" font-weight="400" fill="#233b39">Separate build and AI-tool access from production data; edge controls complement application authorization.</text>
+</g></svg>

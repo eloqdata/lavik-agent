@@ -1,0 +1,280 @@
+{
+  "id": "keep-data-private-in-the-ai-era",
+  "locale": "zh-CN",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "keep-data-private-in-the-ai-era",
+  "title": "AI 时代：API 放在边缘，数据留在私有网络",
+  "summary": "从 Redis 的安全披露与 Hacker News 讨论出发，思考凭据权限、Cloudflare API 防护，以及如何用完全开源、支持自行托管的 Lavik，把数据和数据库秘密留在自己的防火墙之后。",
+  "updatedAt": "2026-12-17",
+  "publishedAt": "2026-12-17",
+  "sourceRevision": "48ea695e59e8febf36d11f95eb4a30ae50798a7a",
+  "topics": [
+    "best-practise",
+    "architecture",
+    "news"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "redis-incident",
+        "title": "Redis security incident: December 17 update",
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "file": "evidence/technical/private-data-ai/sources/redis-incident.md",
+        "sha256": "ad78c96e3693235d533e37c07bb079bfb387d93d7fe6db81bb77ea08f5a6e05f"
+      },
+      {
+        "id": "hn-discussion",
+        "title": "Hacker News discussion: credential scope, quotas and self-hosting",
+        "url": "https://news.ycombinator.com/item?id=50923985",
+        "file": "evidence/technical/private-data-ai/sources/hn-discussion.md",
+        "sha256": "87ed0fe7578ac7354e1a41c5b1f43f494da0c30e37027969521116f6dd71c43f"
+      },
+      {
+        "id": "ai-threat",
+        "title": "Anthropic: observed AI-orchestrated cyber espionage",
+        "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+        "file": "evidence/technical/private-data-ai/sources/ai-threat.md",
+        "sha256": "23b8389a8e6969aebd1f3b1be10903250c1d8ef39ac01f4119336c6fa6442950"
+      },
+      {
+        "id": "cloudflare-security",
+        "title": "Cloudflare API Shield: security capabilities",
+        "url": "https://developers.cloudflare.com/api-shield/security/",
+        "file": "evidence/technical/private-data-ai/sources/cloudflare-security.md",
+        "sha256": "8d04abba3d110732cb034c4a348e6dbee61044edf756ab19bb6f8221d632ba24"
+      },
+      {
+        "id": "cloudflare-api",
+        "title": "Cloudflare: protect your APIs",
+        "url": "https://developers.cloudflare.com/use-cases/apis/protect-apis/",
+        "file": "evidence/technical/private-data-ai/sources/cloudflare-api.md",
+        "sha256": "b84e85b2f96137927c5fa2b02e2d818d36f5b0f9ac605252ca3aeeabeca39f3a"
+      },
+      {
+        "id": "object-authorization",
+        "title": "OWASP: object-level authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "file": "evidence/technical/private-data-ai/sources/object-authorization.md",
+        "sha256": "47f3137fae24aea08b6830d1d7fdd2514bf962774278fef411dfa1301afe43c9"
+      },
+      {
+        "id": "secrets",
+        "title": "OWASP: secrets management and CI/CD boundaries",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "file": "evidence/technical/private-data-ai/sources/secrets.md",
+        "sha256": "d7b5dac3b655e1b446fc9bca9e4c283d925748f016e194a91262c06ac5632cbf"
+      },
+      {
+        "id": "lavik-readme",
+        "title": "Lavik: open-source Redis-compatible self-hosted engine",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/README.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-readme.md",
+        "sha256": "8d52107f65bbc058a8850b1f038c4ee5a49b50016e406324a4cc8cd4522da498"
+      },
+      {
+        "id": "lavik-license",
+        "title": "Lavik Apache License 2.0",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/LICENSE",
+        "file": "evidence/technical/private-data-ai/sources/lavik-license.md",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "id": "lavik-security",
+        "title": "Lavik TLS and authentication",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/docs/operations/tls-and-auth.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-security.md",
+        "sha256": "5e724935644f9d839ea1364bb834e534612bf5d6846547020c4a0ef7455bfa0d"
+      },
+      {
+        "id": "lavik-deployment",
+        "title": "Lavik self-managed cluster deployment",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/docs/operations/cluster-deployment.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-deployment.md",
+        "sha256": "4a915dfa85f34c71ad273778d30ac6cc72ae9248266f15e82828f06d5ecc6c54"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "private-data-boundary",
+        "afterBlock": 7,
+        "src": "/blog-assets/private-data-ai/private-boundary-zh-cn.svg",
+        "sha256": "c926281bd3f20a82b130db704f7ead47f3de7b3a08618b84b9f566c265b3a929",
+        "width": 1200,
+        "height": 650,
+        "caption": "建议的访问边界：Cloudflare 保护对外 API；应用负责业务授权；Lavik 与数据库秘密保持私有。API 源站应限制为仅允许批准的入口路径。",
+        "alt": "公网客户端通过 Cloudflare API 防护访问私有网络内的应用 API，再由 API 通过私有连接访问 Lavik。客户端不持有数据库密码；构建与 AI 工具访问和生产数据分离。",
+        "sources": [
+          "cloudflare-security",
+          "cloudflare-api",
+          "object-authorization",
+          "secrets",
+          "lavik-security"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Redis 对安全事件的公开说明值得建设性的回应。对运行数据基础设施的团队来说，这是一次审视凭据流向及其权限范围的机会。我们的建议很直接：让权限明确的应用 API 成为对外边界，把数据存储放在私有网络中，并由自己掌握访问凭据与加密密钥。",
+      "sources": [
+        "redis-incident",
+        "secrets",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "先看 Redis 已确认的事实"
+    },
+    {
+      "type": "paragraph",
+      "text": "Redis 报告称，开发环境凭据失陷后，攻击者运行了未授权的工作流，并取得了通过第三方服务购买的 26 个入门级数据库的 8.4 MB 备份。12 月 17 日的更新表示，Redis 软件未被篡改，生产数据库未受影响。Redis 公布具体情况并持续更新调查进展，这种做法值得肯定。受影响的用户应以事件公告中的最新指引为准，包括软件包签名密钥的更新说明。",
+      "sources": [
+        "redis-incident"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "报告中的路径涉及开发系统与备份访问，并不是公开数据库端口遭到利用的案例。这一区别直接影响架构设计：数据库监听端口应保持私有，同时也要认真划定构建系统、备份存储及连接这些系统的凭据之间的边界。",
+      "sources": [
+        "redis-incident",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "AI 时代更需要明确凭据边界"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI 辅助攻击已经是被观察到的风险：Anthropic 在 2025 年 11 月披露过利用智能体 AI 的网络间谍活动。Redis 的公告并未将此次事件归因于 AI。展望未来，我们预计，随着自动化降低重复侦察以及串联零散权限的成本，凭据驱动的安全事件会更加常见。这是我们对整体趋势的判断，而不是对本次攻击者的调查结论。",
+      "sources": [
+        "ai-threat",
+        "redis-incident"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News 的讨论提出了一些有价值的问题：能否按任务限定凭据、限制数据读取量、控制出站访问，以及选择自行托管。这些建议可以用于设计系统，但不是新的事件证据。一个只需读取某位客户记录的支持工具，不应因此拥有读取整个数据库及其备份的权限。应把限制写进授权策略，而不是只依赖人工流程或智能体提示词。",
+      "sources": [
+        "hn-discussion",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "把 API 放在对外边界"
+    },
+    {
+      "type": "paragraph",
+      "text": "企业服务的公网入口应通过 HTTPS 提供业务操作。数据库协议端点、复制、管理及备份访问都应与公网隔离。由应用把经过授权的业务操作转换为私有网络内的数据库请求。调用方拿到的是用途明确的 API 身份，不需要持有数据库密码。",
+      "sources": [
+        "object-authorization",
+        "secrets",
+        "lavik-security",
+        "lavik-deployment"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare 已为这一边界提供了有力的基础能力：API Schema 校验、JWT 校验、双向 TLS、速率限制与 WAF 规则。为需要的检查配置阻断策略，让格式不符或未经授权的流量在到达应用前被拒绝。同时把 API 源站的访问限制在批准的入口路径，避免调用方绕过边缘防护。具体功能的可用性与配置取决于所选 Cloudflare 服务和套餐。",
+      "sources": [
+        "cloudflare-security",
+        "cloudflare-api"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "有效的 JWT 能证明关于调用方的声明，但本身并不代表调用方有权访问任意对象。API 仍需在每次操作时检查租户、记录、动作和响应字段。Cloudflare 边缘控制与应用授权负责同一边界的不同环节；两者都不应变成允许公网任意透传数据库命令的通道。",
+      "sources": [
+        "cloudflare-security",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "具体例子：AI 客服智能体"
+    },
+    {
+      "type": "paragraph",
+      "text": "设想一个回答客户订单状态问题的智能体。给它一个绑定该客户和该任务的短期应用令牌。API 验证调用方，从可信身份上下文确定租户，检查订单归属，并只返回回答问题所需的字段。在这一层实施请求与读取额度限制，并记录哪个身份访问了哪个对象。这是建议的应用设计，不是 Lavik 内置的智能体功能。",
+      "sources": [
+        "hn-discussion",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "API 服务持有私有网络中的 Lavik 连接。智能体既不持有数据库密码，也没有到数据库监听端口的网络路径。被盗的任务令牌仍可能被用于滥用其获准的 API 操作，因此应缩小它的权限范围、有效期和响应额度。目标是明确允许的操作，并限制单个凭据所携带的权限。",
+      "sources": [
+        "object-authorization",
+        "secrets",
+        "lavik-security"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "使用 Lavik，自主控制部署与密钥"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lavik 完全开源，并支持自行托管。项目代码采用 Apache-2.0 许可证，第三方组件保留各自的许可证。你可以在自己控制的基础设施中运行这个 Redis 协议兼容的数据存储，把它部署在私有 VPC 或本地防火墙之后。数据库密码和 TLS 私钥可以留在自己的凭据管理环境中，备份加密密钥也可以由自己的密钥管理系统掌握。外部 API 安全服务不需要这些数据库秘密。",
+      "sources": [
+        "lavik-readme",
+        "lavik-license",
+        "lavik-security",
+        "lavik-deployment",
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "应明确配置私有监听地址、防火墙规则、身份认证与 TLS。Lavik 文档中的密码模型使用单个 default 用户，而不是 Redis 的 ACL 模型；租户与操作级授权应放在应用 API 中。只允许可信服务和运维人员直接访问数据库协议。私有部署是一种配置与运维选择，开源许可证本身并不提供安全保证。",
+      "sources": [
+        "lavik-security",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "把备份和 CI 纳入同一设计"
+    },
+    {
+      "type": "paragraph",
+      "text": "这种控制还应覆盖运行中的数据库之外的系统。根据存储与密钥系统的能力，分别限制备份读取、写入、恢复及密钥管理权限。加密备份，并单独限制解密权限。CI 任务只应拿到构建或部署所需的凭据，不应日常拥有生产数据访问权或备份解密权。生产秘密应与源码仓库、智能体对话及构建产物隔离。",
+      "sources": [
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "除了入站访问，也要控制出站连接，并监控异常读取与数据传输。一个私有监听端口无法约束已经拥有过多读取权限的应用。自行托管让团队掌握这些边界，同时也承担补丁更新、凭据轮换、恢复测试与监控的责任。无论数据库使用 Lavik、Redis 还是其他系统，都应坚持同样的运维原则。",
+      "sources": [
+        "secrets",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "让边界可以被检查"
+    },
+    {
+      "type": "paragraph",
+      "text": "从一次应用请求和一次备份恢复开始，逐步确认调用方、凭据、可达端点以及每一步可能返回的数据。验证公网客户端无法访问数据库或管理监听端口，API 调用方也拿不到数据库凭据。Lavik 的公开源码与自行托管能力，让你能在自己的基础设施上审视并落实这一边界。在 AI 时代，我们认为这种明确的控制应成为数据服务对外提供能力的常规方式。",
+      "sources": [
+        "lavik-readme",
+        "lavik-security",
+        "lavik-deployment",
+        "secrets",
+        "object-authorization"
+      ]
+    }
+  ]
+}

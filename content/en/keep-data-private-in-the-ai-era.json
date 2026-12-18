@@ -1,0 +1,280 @@
+{
+  "id": "keep-data-private-in-the-ai-era",
+  "locale": "en",
+  "version": "0.2.0",
+  "kind": "blog",
+  "slug": "keep-data-private-in-the-ai-era",
+  "title": "In the AI Era, Put APIs at the Edge and Keep Data Private",
+  "summary": "Redis’s disclosure and the Hacker News discussion offer a constructive lesson in credential boundaries: protect the API edge and keep data and database secrets private with fully open-source, self-hosted Lavik.",
+  "updatedAt": "2026-12-17",
+  "publishedAt": "2026-12-17",
+  "sourceRevision": "48ea695e59e8febf36d11f95eb4a30ae50798a7a",
+  "topics": [
+    "best-practise",
+    "architecture",
+    "news"
+  ],
+  "featured": false,
+  "technical": {
+    "sources": [
+      {
+        "id": "redis-incident",
+        "title": "Redis security incident: December 17 update",
+        "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "file": "evidence/technical/private-data-ai/sources/redis-incident.md",
+        "sha256": "ad78c96e3693235d533e37c07bb079bfb387d93d7fe6db81bb77ea08f5a6e05f"
+      },
+      {
+        "id": "hn-discussion",
+        "title": "Hacker News discussion: credential scope, quotas and self-hosting",
+        "url": "https://news.ycombinator.com/item?id=50923985",
+        "file": "evidence/technical/private-data-ai/sources/hn-discussion.md",
+        "sha256": "87ed0fe7578ac7354e1a41c5b1f43f494da0c30e37027969521116f6dd71c43f"
+      },
+      {
+        "id": "ai-threat",
+        "title": "Anthropic: observed AI-orchestrated cyber espionage",
+        "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+        "file": "evidence/technical/private-data-ai/sources/ai-threat.md",
+        "sha256": "23b8389a8e6969aebd1f3b1be10903250c1d8ef39ac01f4119336c6fa6442950"
+      },
+      {
+        "id": "cloudflare-security",
+        "title": "Cloudflare API Shield: security capabilities",
+        "url": "https://developers.cloudflare.com/api-shield/security/",
+        "file": "evidence/technical/private-data-ai/sources/cloudflare-security.md",
+        "sha256": "8d04abba3d110732cb034c4a348e6dbee61044edf756ab19bb6f8221d632ba24"
+      },
+      {
+        "id": "cloudflare-api",
+        "title": "Cloudflare: protect your APIs",
+        "url": "https://developers.cloudflare.com/use-cases/apis/protect-apis/",
+        "file": "evidence/technical/private-data-ai/sources/cloudflare-api.md",
+        "sha256": "b84e85b2f96137927c5fa2b02e2d818d36f5b0f9ac605252ca3aeeabeca39f3a"
+      },
+      {
+        "id": "object-authorization",
+        "title": "OWASP: object-level authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "file": "evidence/technical/private-data-ai/sources/object-authorization.md",
+        "sha256": "47f3137fae24aea08b6830d1d7fdd2514bf962774278fef411dfa1301afe43c9"
+      },
+      {
+        "id": "secrets",
+        "title": "OWASP: secrets management and CI/CD boundaries",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "file": "evidence/technical/private-data-ai/sources/secrets.md",
+        "sha256": "d7b5dac3b655e1b446fc9bca9e4c283d925748f016e194a91262c06ac5632cbf"
+      },
+      {
+        "id": "lavik-readme",
+        "title": "Lavik: open-source Redis-compatible self-hosted engine",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/README.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-readme.md",
+        "sha256": "8d52107f65bbc058a8850b1f038c4ee5a49b50016e406324a4cc8cd4522da498"
+      },
+      {
+        "id": "lavik-license",
+        "title": "Lavik Apache License 2.0",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/LICENSE",
+        "file": "evidence/technical/private-data-ai/sources/lavik-license.md",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "id": "lavik-security",
+        "title": "Lavik TLS and authentication",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/docs/operations/tls-and-auth.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-security.md",
+        "sha256": "5e724935644f9d839ea1364bb834e534612bf5d6846547020c4a0ef7455bfa0d"
+      },
+      {
+        "id": "lavik-deployment",
+        "title": "Lavik self-managed cluster deployment",
+        "url": "https://github.com/eloqdata/lavik/blob/48ea695e59e8febf36d11f95eb4a30ae50798a7a/docs/operations/cluster-deployment.md",
+        "file": "evidence/technical/private-data-ai/sources/lavik-deployment.md",
+        "sha256": "4a915dfa85f34c71ad273778d30ac6cc72ae9248266f15e82828f06d5ecc6c54"
+      }
+    ],
+    "visuals": [
+      {
+        "type": "figure",
+        "id": "private-data-boundary",
+        "afterBlock": 7,
+        "src": "/blog-assets/private-data-ai/private-boundary-en.svg",
+        "sha256": "e360dbea16a5b8c552739c9e4a4f105835a4f80ebcc3a7b33043ae73837196c7",
+        "width": 1200,
+        "height": 650,
+        "caption": "Proposed access boundary: Cloudflare protects the public API, the application authorizes business operations, and Lavik and database secrets stay private. Restrict the API origin to approved ingress.",
+        "alt": "Public clients pass through Cloudflare API controls to an application API inside the private network. Only the application connects privately to Lavik. Clients receive no database password; build and AI-tool access stays separate from production data.",
+        "sources": [
+          "cloudflare-security",
+          "cloudflare-api",
+          "object-authorization",
+          "secrets",
+          "lavik-security"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Redis’s security disclosure deserves a constructive response. For teams running data infrastructure, it is an opportunity to examine where credentials travel and how much authority follows them. Our recommendation is straightforward: make a carefully scoped application API the public boundary, keep the data store on a private network, and retain control of its credentials and encryption keys.",
+      "sources": [
+        "redis-incident",
+        "secrets",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Start with what Redis actually reported"
+    },
+    {
+      "type": "paragraph",
+      "text": "Redis reported that compromised development credentials led to unauthorized workflows and the retrieval of 8.4 MB of backups from 26 entry-level databases purchased through third-party services. Its December 17 update says no Redis software was modified and no production database was affected. Redis deserves credit for publishing a specific account and updating it as the investigation progressed. Affected users should follow the incident notice’s current guidance, including its package-signing-key instructions.",
+      "sources": [
+        "redis-incident"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The reported path ran through development systems and backup access. It was not a report of an internet-facing database port being exploited. That distinction matters to the architecture we recommend: private database listeners should be accompanied by equally deliberate boundaries around build systems, backup storage and the credentials that connect them.",
+      "sources": [
+        "redis-incident",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "AI makes credential boundaries more urgent"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI-assisted attacks are already an observed risk: Anthropic described an espionage campaign using agentic AI in November 2025. Redis’s disclosure does not attribute this incident to AI. Looking ahead, we expect credential-driven incidents to become more common as automation makes it cheaper to repeat reconnaissance and connect small permissions into larger workflows. That is our assessment of the broader trend, not a finding about this attacker.",
+      "sources": [
+        "ai-threat",
+        "redis-incident"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The Hacker News discussion raises useful questions about task-scoped credentials, limits on data retrieval, outbound access and self-hosting. Those suggestions are a design agenda, not additional incident evidence. A support tool that needs one customer’s record should not inherit authority to retrieve an entire database or its backups. Put that restriction in authorization policy, rather than relying on a human procedure or an agent’s prompt.",
+      "sources": [
+        "hn-discussion",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Put the API at the public boundary"
+    },
+    {
+      "type": "paragraph",
+      "text": "For an enterprise service, the public entry point should expose business operations over HTTPS. Keep database protocol endpoints, replication, administration and backup access off the public internet. Let the application translate an authorized business operation into private database work. The caller receives an API identity with a narrow purpose; it never needs the data store’s password.",
+      "sources": [
+        "object-authorization",
+        "secrets",
+        "lavik-security",
+        "lavik-deployment"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare already offers strong building blocks for this boundary: API schema validation, JWT validation, mutual TLS, rate limiting and WAF rules. Use them to reject malformed or unauthorized traffic before it reaches the application, with blocking policies configured for the checks you require. Restrict the API origin to its approved ingress path so callers cannot bypass the edge. Feature availability and configuration depend on the selected Cloudflare service and plan.",
+      "sources": [
+        "cloudflare-security",
+        "cloudflare-api"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A valid JWT proves claims about the caller; it does not by itself authorize every requested object. The API must still check tenant, record, action and response fields on each operation. Cloudflare’s edge controls and application authorization serve different parts of the same boundary. Neither should become a generic tunnel that forwards arbitrary database commands from the internet.",
+      "sources": [
+        "cloudflare-security",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A concrete example: an AI support agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider an agent answering a customer’s order-status question. Give it a short-lived application token tied to that customer and that task. The API verifies the caller, derives the tenant from trusted identity context, checks ownership of the requested order, and returns only the fields needed for the answer. Apply request and retrieval budgets at this layer, and record which identity accessed which object. This is a proposed application design, not a built-in Lavik agent feature.",
+      "sources": [
+        "hn-discussion",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The API service holds the private Lavik connection. The agent has neither the database password nor a network route to the database listener. A stolen task token can still abuse its allowed API operations, so keep its scope, lifetime and response budget small. The goal is to make the permitted operation explicit and contain the authority exposed by one credential.",
+      "sources": [
+        "object-authorization",
+        "secrets",
+        "lavik-security"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "With Lavik, you control the deployment and the secrets"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lavik is fully open source and supports self-hosting. Its project code is Apache-2.0 licensed, with third-party components retaining their own licenses. You can run the Redis-compatible data store on infrastructure you control, in a private VPC or behind an on-premises firewall. Database passwords and TLS private keys can stay in your own secret-management environment; backup encryption keys can remain in your own key-management system. An external API security provider does not need those database secrets.",
+      "sources": [
+        "lavik-readme",
+        "lavik-license",
+        "lavik-security",
+        "lavik-deployment",
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Configure private bind addresses, firewall rules, authentication and TLS deliberately. Lavik’s documented password model uses a single default user rather than Redis’s ACL model; tenant- and operation-level authorization belongs in the application API. Grant direct database protocol access only to trusted services and operators. The private deployment is a configuration and operating choice, not a security guarantee supplied by open-source licensing.",
+      "sources": [
+        "lavik-security",
+        "object-authorization",
+        "secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Include backups and CI in the same design"
+    },
+    {
+      "type": "paragraph",
+      "text": "Extend that control beyond the running database. Separate backup read, backup write, restore and key-management privileges according to the capabilities of your storage and key systems. Encrypt backups and restrict the decrypt authority separately. Give CI jobs only the credentials their build or deployment task needs, rather than routine access to production data or backup decryption. Keep production secrets out of source repositories, agent conversations and build artifacts.",
+      "sources": [
+        "secrets"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Control outbound connectivity as well as inbound access, and monitor unexpected reads and data transfers. A private listener cannot contain an application that already has excessive read authority. Self-hosting gives your team control over these boundaries together with responsibility for patching, credential rotation, restore testing and monitoring. The same operating discipline should apply whether the database is Lavik, Redis or another system.",
+      "sources": [
+        "secrets",
+        "object-authorization"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Make the boundary reviewable"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start with one application request and one backup restore. Identify the caller, the credential, the reachable endpoints and the data each step can return. Verify that public clients cannot reach database or management listeners, and that API callers never receive database credentials. Lavik’s public source and self-hosted deployment let you inspect and implement that boundary on your own infrastructure. In the AI era, we believe this kind of explicit control should become the normal way to expose a data-backed service.",
+      "sources": [
+        "lavik-readme",
+        "lavik-security",
+        "lavik-deployment",
+        "secrets",
+        "object-authorization"
+      ]
+    }
+  ]
+}
