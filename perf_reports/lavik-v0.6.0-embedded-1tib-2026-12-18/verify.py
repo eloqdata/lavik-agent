@@ -79,6 +79,12 @@ def main():
             if result[k]:
                 source = raw if k in ("worker_cpu", "request_cpu") else ws
                 check(result[k], statistics.median(float(w[k]) for w in source[1:]), f"{tag}/{k}")
+        measured = ws[1:]
+        ops = sum(int(w["ops"]) for w in measured)
+        cpu_seconds = sum(float(w["cpu"]) * float(w["seconds"]) for w in measured)
+        check(result["ops_per_cpu_second"], ops / cpu_seconds, f"{tag}/ops_per_cpu_second")
+        check(result["cpu_seconds_per_million_ops"], cpu_seconds * 1e6 / ops,
+              f"{tag}/cpu_seconds_per_million_ops")
         ms = [m for m in memory if m["unit"] == prefix + tag + ".service"]
         check(result["memory_sample_count"], len(ms), tag)
         peak = max(int(m["mem_peak"]) + (int(m["huge_mib"]) << 20) for m in ms)

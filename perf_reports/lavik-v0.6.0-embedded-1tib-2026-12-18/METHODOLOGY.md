@@ -4,7 +4,10 @@
 
 ## 结果与核对方法
 
-- summary.csv 涵盖三种负载，write 为 100% 随机单键覆盖写，windows.csv 包含全部预热及实测窗口。rep=0 是 90 秒预热，1 到 3 是计时窗口，每次各测 60 秒并计入排空时间。每项按测量窗口分别取中位数。读与写的分项中位数之和不一定恰好等于吞吐中位数。
+- summary.csv 涵盖三种负载，write 为 100% 随机单键覆盖写，windows.csv 包含全部预热及实测窗口。rep=0 是 90 秒预热，1 到 3 是计时窗口，每次各测 60 秒并计入排空时间。总吞吐、分项吞吐、P99 与 CPU 占用分别取三个计时窗口的中位数。读与写的分项中位数之和不一定恰好等于吞吐中位数。
+- 每 vCPU 吞吐（ops_per_cpu_second）为三轮总操作数除以三轮进程 CPU 总秒数。每百万次操作消耗的 CPU 秒数（cpu_seconds_per_million_ops）为其倒数乘以 1,000,000。总操作数为 rep=1、2、3 的 ops 之和，CPU 总秒数为各轮 cpu × seconds 之和。包含请求线程、工作线程和后台线程，不含预热。混合负载的读和更新都计入操作数。
+- RocksDB 纯读时阵列读取次数取自 raw/peers/readrocks.csv 与 raw/peers/readdirect.csv，按三轮 reads 之和除以 ops 之和计算，reads 为 md0 完成的读请求数。相同线程数的短测取自 raw/peers/scanrocks.csv 与 raw/peers/scandirect.csv 中 threads=128、rep=1 至 3 的 cpu 中位数。短测用于选参，缓存状态可能不同于长测。
+- raw/write/peers/leveldb-l0-waits.log 摘自 LevelDB 纯写运行结束后轮转的 LOG.old，保留所有第 0 层文件过多导致等待的日志行及时间戳，移除了线程号。记录条数不能用来估算等待总时长。
 - 纯读和混合的竞品结果来自同一台虚拟机前一轮的 1 TiB 长测。纯写的五款引擎均为新增实测。保留 RocksDB 两种读模式，图中列出两种模式。均匀随机生成，所有 SET 覆盖既有键，GET 校验值。Lavik 使用经过前期测试的库。不同访问接口、存储路径及持久性配置见本目录的 README。
 - 纯读和混合负载中，Lavik 两组均开启 shutdown_checkpoint 并使用 max_flush_write_bytes=2048。异步组 14 个 worker，另有 2 个物理核运行请求线程。同步组 12 个 worker，另有 4 个物理核运行请求线程。每个 worker 独占一个物理核，worker 核的 SMT 兄弟线程离线。原始日志中的设备内核计数为零代表 SPDK 模式下未采集。CPU 为进程总 CPU 秒数除以窗口时长，包含 SMT。
 - 混合测试关闭后由独立进程恢复默认单次写入上限，校验 DBSIZE 和 4096 个抽样值。对异步组含预热期仅写过一次且键编号是 512 倍数的 77,080 条记录，重开后逐字节核对新值，全部匹配。正常关闭重开通过，未测掉电恢复。
