@@ -4,6 +4,7 @@ Original benchmark outputs are organized by the matching report directory in [el
 
 | Report | Scope |
 |---|---|
+| [v0.7.0 Lavik Pin · 128 B · 2026-12-22](lavik-v0.7.0-pin-128b-2026-12-22) · [中文](lavik-v0.7.0-pin-128b-2026-12-22/README.zh-CN.md) | GET and SET on 16 cores with 10M keys. Kernel TCP and DPDK alongside Redis, Valkey, Dragonfly and Garnet across 12 connection counts. Includes 432 measured windows, charts and verification scripts. |
 | [v0.6.0 Embedded · 1 TiB · 2026-12-18](lavik-v0.6.0-embedded-1tib-2026-12-18) | Lavik sync and async, RocksDB, LevelDB, LMDB and WiredTiger. Random reads, 95/5 reads and updates, random overwrites, CPU, memory, code and raw logs. |
 | [v0.3.2 Azure ZSET · 2026-12-01](lavik-v0.3.2-zset-2vcpu-2026-12-01) | Five engines, three leaderboard layouts, 5M–50M members; Chinese reproduction guide, client sources, RSS, QPS and latency evidence. |
 | [v0.3.1 4-vCPU Hash YCSB · 2026-11-19](lavik-v0.3.1-hash-4vcpu-2026-11-19) | Same L4aos_v5 allocation: Lavik SPDK, Redis, Kvrocks, Dragonfly; 10M/100M, 8×128B, 128 connections, unlimited, 3×60s. Full raw records, actual parameters, fio qualification procedure and resource-release receipt; Dragonfly100M A warmup OOM is explicitly retained. |
