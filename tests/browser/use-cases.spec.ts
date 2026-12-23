@@ -66,7 +66,7 @@ test("use-case overview shows current matched-concurrency evidence and stable ad
     ).toBeVisible();
     await expect(
       page.locator(
-        `.solution-closing a[href='/${locale}/docs/0.2.0/quick-start/']`,
+        `.solution-closing a[href='/${locale}/docs/0.8.0/quick-start/']`,
       ),
     ).toBeVisible();
   }

@@ -1,5 +1,7 @@
 import {
   defaultDocVersion,
+  releases,
+  installationVersion,
   isStableDocVersion,
   docVersions,
   downloadPath,
@@ -30,6 +32,7 @@ export function DownloadPage({
 }) {
   const stable = isStableDocVersion(version);
   if (stable) requireStableDocs(version);
+  const admin = stable && releases[version].separateAdmin;
   const release = stable ? stableReleaseFor(version) : betaRelease;
   const downloadRelease = stable ? stableDownloadsFor(version) : betaDownloads;
   const downloadPackages = stable ? stablePackages(version) : betaPackages;
@@ -93,6 +96,42 @@ export function DownloadPage({
           </a>
         </div>
       </div>
+      {version !== defaultDocVersion && (
+        <Link
+          className="text-link"
+          href={downloadPath(locale, defaultDocVersion)}
+        >
+          {zh ? "当前版本" : "Current release"} · {defaultDocVersion} →
+        </Link>
+      )}
+      {stable && releases[version].install.length === 1 && (
+        <section className="download-requirements">
+          <h2>{zh ? "历史安装渠道" : "Archived installation channels"}</h2>
+          <p>
+            {zh
+              ? "以下指南使用历史版本。当前版请下载下方二进制包。"
+              : "These guides install older releases. For this release use the archives below."}
+          </p>
+          <div className="button-row">
+            {[
+              ["install-packages", "APT"],
+              ["install-docker", "Docker"],
+              ["install-docker-compose", "Compose"],
+            ].map(([page, label]) => {
+              const target = installationVersion(version, page);
+              return (
+                <Link
+                  key={page}
+                  className="text-link"
+                  href={`/${locale}/docs/${target}/${page}/`}
+                >
+                  {label} · {target}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
       {version === "0.1.0" ? (
         <section className="download-requirements">
           <h2>{zh ? "更多安装方式" : "More Ways To Install"}</h2>
@@ -126,14 +165,13 @@ export function DownloadPage({
       <section className="download-requirements" aria-labelledby="requirements">
         <h2 id="requirements">{zh ? "下载之前" : "Before you download"}</h2>
         <p>
-          {zh
-            ? "所有预编译包均要求 Linux 6.1+、可用的 io_uring 和兼容 Ubuntu 24.04 的 glibc；即使选择 SPDK / DPDK，也需要 io_uring。"
-            : "All prebuilt packages require Linux 6.1+, usable io_uring, and Ubuntu 24.04-compatible glibc, including deployments using SPDK / DPDK."}
-        </p>
-        <p>
-          {zh
-            ? "macOS / Windows：这些是 Linux 二进制文件。请在满足上述要求的 Linux 虚拟机或 Docker Linux 环境中评估。"
-            : "On macOS or Windows, use a Linux VM or Docker Linux environment meeting those requirements. These are Linux binaries."}
+          {admin
+            ? zh
+              ? "服务端需要 glibc 2.38+、Linux 6.1+ 和可用的 io_uring，使用 SPDK 或 DPDK 时也一样。管理机请单独下载 Admin。"
+              : "Servers require glibc 2.38+, Linux 6.1+ and usable io_uring, including SPDK or DPDK deployments. Download Admin separately for your management machine."
+            : zh
+              ? "所有预编译包均要求 Linux 6.1+、可用的 io_uring 和兼容 Ubuntu 24.04 的 glibc；即使选择 SPDK / DPDK，也需要 io_uring。"
+              : "All prebuilt packages require Linux 6.1+, usable io_uring, and Ubuntu 24.04-compatible glibc, including deployments using SPDK / DPDK."}
         </p>
         <a
           className="text-link"
@@ -145,7 +183,7 @@ export function DownloadPage({
           ↗
         </a>
       </section>
-      {(["minimal", "standard"] as const).map((variant) => (
+      {[...new Set(downloadPackages.map((p) => p.variant))].map((variant) => (
         <section
           className="download-section"
           key={variant}
@@ -154,27 +192,45 @@ export function DownloadPage({
           <div className="section-heading">
             <div>
               <p className="eyebrow">
-                {variant === "minimal"
+                {variant === "admin"
                   ? zh
-                    ? "从这里开始"
-                    : "START HERE"
-                  : zh
-                    ? "启用 SPDK / DPDK"
-                    : "FOR SPDK / DPDK"}
+                    ? "管理机"
+                    : "MANAGEMENT MACHINE"
+                  : variant === "minimal"
+                    ? zh
+                      ? "从这里开始"
+                      : "START HERE"
+                    : zh
+                      ? "启用 SPDK / DPDK"
+                      : "FOR SPDK / DPDK"}
               </p>
               <h2 id={`variant-${variant}`}>
-                {variant === "minimal" ? "Minimal" : "Standard"}
+                {variant === "admin"
+                  ? "Admin"
+                  : variant === "minimal"
+                    ? "Minimal"
+                    : "Standard"}
               </h2>
             </div>
           </div>
           <p className="section-description">
-            {variant === "minimal"
+            {variant === "admin"
               ? zh
-                ? "内核 TCP / io_uring，使用编译器默认 CPU 目标。适合快速开始，也用于本站的本地 Docker 命令与客户端验证。"
-                : "Kernel TCP / io_uring with compiler-default CPU targets. Use this for the quick start; it is also the package variant used for this site's local Docker command and client checks."
-              : zh
-                ? "包含 DPDK 网络和 SPDK 存储支持。要求 x86-64-v2 或 ARMv8-A + CRC32，以及 NUMA / UUID 运行库。默认使用内核 TCP / io_uring；需单独配置并显式启用 DPDK / SPDK。"
-                : "Includes DPDK networking and SPDK storage. Requires x86-64-v2 or ARMv8-A + CRC32, plus NUMA / UUID runtime libraries. Defaults to kernel TCP / io_uring; provision and explicitly select DPDK / SPDK to use them."}
+                ? "含浏览器管理界面、Node.js 和 lavik-ctl。解压后运行 ./lavik-admin。"
+                : "Includes the browser UI, Node.js and lavik-ctl. Extract the archive and run ./lavik-admin."
+              : variant === "standard" &&
+                  stable &&
+                  releases[version].bundledLibraries
+                ? zh
+                  ? "包含 SPDK 和 DPDK，需要 x86-64-v2 或 ARMv8-A + CRC32。默认使用内核 TCP 和 io_uring。"
+                  : "Includes SPDK and DPDK. Requires x86-64-v2 or ARMv8-A + CRC32. Defaults to kernel TCP and io_uring."
+                : variant === "minimal"
+                  ? zh
+                    ? "内核 TCP / io_uring，使用编译器默认 CPU 目标。适合快速开始，也用于本站的本地 Docker 命令与客户端验证。"
+                    : "Kernel TCP / io_uring with compiler-default CPU targets. Use this for the quick start; it is also the package variant used for this site's local Docker command and client checks."
+                  : zh
+                    ? "包含 DPDK 网络和 SPDK 存储支持。要求 x86-64-v2 或 ARMv8-A + CRC32，以及 NUMA / UUID 运行库。默认使用内核 TCP / io_uring；需单独配置并显式启用 DPDK / SPDK。"
+                    : "Includes DPDK networking and SPDK storage. Requires x86-64-v2 or ARMv8-A + CRC32, plus NUMA / UUID runtime libraries. Defaults to kernel TCP / io_uring; provision and explicitly select DPDK / SPDK to use them."}
           </p>
           <div className="download-grid">
             {downloadPackages
@@ -193,7 +249,12 @@ export function DownloadPage({
                   </p>
                   <a className="button" href={pkg.url}>
                     {zh ? "下载" : "Download"}{" "}
-                    {variant === "minimal" ? "Minimal" : "Standard"} ↓
+                    {variant === "admin"
+                      ? "Admin"
+                      : variant === "minimal"
+                        ? "Minimal"
+                        : "Standard"}{" "}
+                    ↓
                   </a>
                   <p className="download-filename">{pkg.filename}</p>
                   <details>
@@ -211,11 +272,15 @@ export function DownloadPage({
                     <CopyCode locale={locale} code={pkg.commands} />
                     <Link
                       className="text-link"
-                      href={`/${locale}/docs/${version}/quick-start/`}
+                      href={`/${locale}/docs/${version}/${variant === "admin" ? "lavik-admin" : "quick-start"}/`}
                     >
-                      {zh
-                        ? "下一步：启动并连接 Lavik"
-                        : "Next: start and connect to Lavik"}{" "}
+                      {variant === "admin"
+                        ? zh
+                          ? "启动 Admin"
+                          : "Start Admin"
+                        : zh
+                          ? "下一步：启动并连接 Lavik"
+                          : "Next: start and connect to Lavik"}{" "}
                       →
                     </Link>
                   </details>

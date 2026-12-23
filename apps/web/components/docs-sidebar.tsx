@@ -1,5 +1,7 @@
 import {
   docVersions,
+  installationPages,
+  releaseForRoute,
   isStableDocVersion,
   docVersionForRoute,
   defaultDocVersion,
@@ -30,6 +32,7 @@ export function DocsSidebar({
   const zh = locale === "zh-CN";
   const version =
     docVersionForRoute(route) ??
+    releaseForRoute(route) ??
     (route === "releases/0-1-0-beta-1"
       ? "0.1.0-beta.1"
       : route === "releases/0-1-0"
@@ -145,12 +148,17 @@ export function DocsSidebar({
       ],
     },
   ];
+  groups[0].links = groups[0].links.filter(
+    (link) =>
+      !link.href.includes("/install-") ||
+      installationPages(version).includes(link.href.split("/").at(-2)!),
+  );
   const indexed = new Map<string, DocLink>();
   for (const group of groups)
     for (const link of group.links)
       indexed.set(link.href, { ...link, kind: group.title });
   for (const guide of stable
-    ? stableGuides(version as "0.1.0" | "0.2.0")
+    ? stableGuides(version)
     : [...operationsGuides, ...userGuides]) {
     const href = `${root}/${guide.id}/`;
     indexed.set(href, {
@@ -176,10 +184,8 @@ export function DocsSidebar({
       kind: zh ? "指南" : "Guide",
     });
   }
-  for (const command of (stable
-    ? stableCatalog(version as "0.1.0" | "0.2.0")
-    : manualCatalog()
-  ).commands) {
+  for (const command of (stable ? stableCatalog(version) : manualCatalog())
+    .commands) {
     const href = `${root}/commands/${command.name.toLowerCase()}/`;
     indexed.set(href, {
       title: command.name,
@@ -204,28 +210,48 @@ export function DocsSidebar({
         <DocVersionSelect
           locale={locale}
           version={version}
-          options={docVersions
-            .map((target) => ({
+          options={docVersions.map((target) => {
+            const base = `/${locale}/docs/${target}/`;
+            let suffix = route.startsWith("docs/")
+              ? route.split("/").slice(2).join("/")
+              : "";
+            const stableTarget = isStableDocVersion(target);
+            if (stableTarget && suffix === "migrate-redis-cluster")
+              suffix = "migrate-redis";
+            if (suffix.startsWith("commands/")) {
+              const catalog = stableTarget
+                ? stableCatalog(target)
+                : manualCatalog();
+              if (
+                !catalog.commands.some(
+                  (c) => "commands/" + c.name.toLowerCase() === suffix,
+                )
+              )
+                return {
+                  version: target,
+                  href: base + "commands/",
+                  fallback: zh
+                    ? "该版无此命令，转到命令索引"
+                    : "Command unavailable, opens command index",
+                };
+            }
+            if (
+              (suffix.startsWith("install-") &&
+                !installationPages(target).includes(suffix)) ||
+              (!stableTarget && suffix === "lavik-admin")
+            )
+              return {
+                version: target,
+                href: base,
+                fallback: zh
+                  ? "该版无此指南，转到文档首页"
+                  : "Guide unavailable, opens documentation home",
+              };
+            return {
               version: target,
-              href:
-                `/${locale}/docs/${target}/${route.startsWith("docs/") ? route.split("/").slice(2).join("/") : ""}`.replace(
-                  /\/$/,
-                  "",
-                ) + "/",
-            }))
-            .map((option) => ({
-              ...option,
-              href:
-                option.version === "0.1.0-beta.1"
-                  ? option.href.replace(
-                      /\/(lavik-admin|commands\/lavik\.replicaof)\/$/,
-                      "/",
-                    )
-                  : option.href.replace(
-                      /\/migrate-redis-cluster\/$/,
-                      "/migrate-redis/",
-                    ),
-            }))}
+              href: base + (suffix ? suffix + "/" : ""),
+            };
+          })}
         />
         <DocsNavigation
           locale={locale}

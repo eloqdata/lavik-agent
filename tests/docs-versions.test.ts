@@ -72,28 +72,29 @@ test("stable migration has one canonical guide with both source configurations; 
 });
 
 test("stable docs/download are defaults; historical release and benchmark locks remain beta", () => {
-  assert.equal(defaultDocVersion, "0.2.0");
-  assert.deepEqual(docVersions, ["0.2.0", "0.1.0", "0.1.0-beta.1"]);
-  assert.equal(docVersionForRoute("docs"), "0.2.0");
+  assert.equal(defaultDocVersion, "0.8.0");
+  assert.deepEqual(docVersions, ["0.8.0", "0.2.0", "0.1.0", "0.1.0-beta.1"]);
+  assert.equal(docVersionForRoute("docs"), "0.8.0");
   assert.equal(
     docVersionForRoute("docs/0.1.0-beta.1/commands/get"),
     "0.1.0-beta.1",
   );
   assert.equal(docVersionForRoute("docs/unknown"), undefined);
-  assert.equal(downloadPath("en", "0.2.0"), "/en/download/");
+  assert.equal(downloadPath("en", "0.2.0"), "/en/download/0.2.0/");
+  assert.equal(downloadPath("en", "0.8.0"), "/en/download/");
   assert.equal(
     downloadPath("en", "0.1.0-beta.1"),
     "/en/download/0.1.0-beta.1/",
   );
   assert.equal(
     stableRelease.commit,
-    "2908f86f2770e9c6e8acc6585b3bedb4b44d1cd5",
+    "3a94af755a4f91a11e1647e2b0583eb51332dff1",
   );
   assert.equal(release.release, "0.1.0-beta.1");
-  assert.equal(stablePackages().length, 4);
+  assert.equal(stablePackages().length, 6);
   assert.ok(
     stablePackages().every(
-      (pkg) => pkg.url.includes("/v0.2.0/") && !pkg.url.includes("beta"),
+      (pkg) => pkg.url.includes("/v0.8.0/") && !pkg.url.includes("beta"),
     ),
   );
   assert.ok(
@@ -102,7 +103,8 @@ test("stable docs/download are defaults; historical release and benchmark locks 
 });
 test("both command inventories and corresponding routes are preserved independently", () => {
   assert.equal(manualCases().length, 217);
-  assert.equal(stableCases().length, 218);
+  assert.equal(stableCases("0.2.0").length, 218);
+  assert.equal(stableCases().length, 222);
   assert.ok(stableCases().some((c) => c.name === "LAVIK.REPLICAOF"));
   assert.ok(
     manualRoutes().every((route) => route.startsWith("docs/0.1.0-beta.1/")),
@@ -172,16 +174,18 @@ test("a stable receipt cannot claim a fabricated reply as passed", (t) => {
     ...args: unknown[]
   ) => {
     const result = Reflect.apply(original, fs, [file, ...args]);
-    if (String(file).endsWith("evidence/docs/0.2.0/commands.json")) {
+    if (String(file).endsWith("content/docs/0.8.0/examples.json")) {
       const report = JSON.parse(String(result));
-      report.commands
-        .find((c: { name: string }) => c.name === "GET")
-        .steps.at(-1).actual = "fabricated";
+      report.commands.find(
+        (c: { name: string }) => c.name === "GET",
+      ).transcript = "fabricated";
       return JSON.stringify(report);
     }
     return result;
   }) as typeof fs.readFileSync);
   assert.ok(
-    stableDocumentationErrors().some((error) => error.includes("GET: step")),
+    stableDocumentationErrors().some((error) =>
+      error.includes("Displayed examples differ"),
+    ),
   );
 });

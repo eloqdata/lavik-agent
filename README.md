@@ -41,7 +41,23 @@ npm run content:check
 
 Preparation downloads the exact release archive, checks its pinned SHA-256, and builds a disposable Linux image. Execution verifies package version, binary version, source commit, startup, every displayed client command and output, and a graceful shutdown/restart. Evidence is saved under `evidence/verification`.
 
-The documentation family is **0.1.0**. Its precise upstream release is **v0.1.0-beta.1**, commit `3955b98d43b312324aa8d52775df52cfb111c0d0`. Do not silently substitute `main` or `nightly`. The homepage and benchmark page use the September 18 SPDK report for that beta release, with peer controls reused from an earlier sweep. The journal's September 6 analysis retains its explicitly historical io_uring results and sources.
+Stable documentation and downloads follow [the public version registry](packages/docs/versions.ts).
+The current verified release is **v0.8.0**. The 0.2.0 benchmark reports and the
+archived beta recipes above keep their original test versions. The APT, Docker
+and Compose installation guides remain pinned to 0.2.0.
+
+The read-only release monitor runs daily and on demand. Run
+`node --import tsx scripts/check-release.ts` with authenticated GitHub CLI to
+compare the published tag, commit and asset digests with GitHub. A newer
+release creates a separate notification. It never switches the site version.
+
+For v0.8.0, the [native verification workflow](.github/workflows/verify-docs-080.yml)
+stores complete reports in GitHub Actions. The [verified run](https://github.com/eloqdata/lavik-agent/actions/runs/51320952213)
+covered both server variants using kernel TCP and io_uring and the Admin login
+page on both architectures. It covered commands and clients on x86_64 and
+managed operations, monitoring and migration on ARM64.
+See [the import and review workflow](docs/manual-workflow.md#stable-release-artifacts)
+for how to reproduce the site examples and verify pinned sources.
 
 Tests use a disposable file on container temporary storage. They establish functional behavior for the recorded environment, not NVMe throughput, power-loss durability, replication availability, or an application SLA. The harness needs io_uring, which Docker's default seccomp profile blocks. It runs repository-owned code with that profile disabled, but with no network, host filesystem mounts, devices, capabilities, or secrets, as an unprivileged user, and with resource/time limits. **It is not an arbitrary-code sandbox.** New recipes are reviewed code changes.
 
@@ -129,7 +145,7 @@ The release lock, source hashes, claim registry, article revisions, independent 
 
 ## Local command and client manual
 
-The versioned command reference covers all 217 registered Lavik 0.1.0 command names.
+The 0.8.0 command reference covers 222 registered names. The archived beta reference covers 217. Registration does not imply support for every Redis option.
 The client matrix tests 15 libraries through 18 connection profiles in local Docker.
 See [the reproducible local manual workflow](docs/manual-workflow.md) for the
 ChatGPT-only Codex writer/reviewer, verification commands, evidence gate and publication.

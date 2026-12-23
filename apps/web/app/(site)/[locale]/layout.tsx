@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../../../packages/docs/versions";
 import { websiteStructuredData } from "../../../../../packages/seo/site";
 import { StructuredData } from "../../../components/structured-data";
 import { Analytics } from "../../../components/analytics";
@@ -24,8 +25,7 @@ export const metadata: Metadata = {
     default: "Lavik — Redis-compatible storage on NVMe SSD",
     template: "%s · Lavik",
   },
-  description:
-    "An open-source Redis-compatible key-value store built around NVMe SSD storage. Explore the benchmarks and evaluate Lavik 0.2.0.",
+  description: `An open-source Redis-compatible key-value store built around NVMe SSD storage. Explore the benchmarks and evaluate Lavik ${defaultDocVersion}.`,
   icons: { icon: "/icon.svg" },
 };
 export default async function Layout({

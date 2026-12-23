@@ -157,6 +157,28 @@ deployment identity is reported separately by `/discovery-manifest.json`.
 The website contains the English and Chinese editions under `/en/docs/0.1.0/`
 and `/zh-CN/docs/0.1.0/`. CI performs the live verification after deployment.
 
-For another release, add a separate version directory, release lock, source
-inventory, examples, receipts and review. Do not overwrite 0.1.0 evidence
-with results from `main` or a newer binary.
+## Stable release artifacts
+
+The 0.8.0 site builds from reviewed examples in
+`content/docs/0.8.0/examples.json`. The original 0.1.0 and 0.2.0 evidence
+stays with those versions.
+
+1. Run `python3 scripts/verify-doc-sources.py 0.8.0` to check the upstream
+   commit, source checksums and registered command names. CI runs this on a
+   clean checkout. Only the paths, SHA-256 values and commit belong in
+   `source-inventory.json`. The script uses `.cache/doc-sources/` for local reuse.
+2. Run the **Verify Lavik 0.8.0 archives and documentation** workflow on the
+   revision containing the test programs. Its two native jobs produce
+   `verified-docs` after the archive, command, client, operations, monitoring
+   and migration checks pass.
+3. With authenticated GitHub CLI and unzip installed, run
+   `node --import tsx scripts/import-verification-080.ts RUN_ID`. Add
+   `--check` to compare the current examples and proof without replacing them.
+   The importer checks the workflow identity and artifact digest, reconstructs
+   the test definitions from `cases.py`, verifies the complete results and
+   writes only the displayed examples and `evidence/docs/0.8.0/verification.json`.
+   The full receipts stay in Actions and the ignored local cache.
+4. Review the changes before publication. The independent release review
+   repeats the import in check mode. Each approved build checks the input and
+   example digests locally. If the artifact expired before review, rerun the
+   native workflow and import the new run before requesting a new review.

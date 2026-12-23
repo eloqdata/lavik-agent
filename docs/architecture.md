@@ -5,10 +5,36 @@
 - English and Simplified Chinese have equal launch priority.
 - Automatic publishing within configured rules starts immediately.
 - Lavik is a new project with no customers. Use cases describe evaluation scenarios.
-- The documentation family is 0.1.0; the pinned artifact is 0.1.0-beta.1.
+- The public version registry selects the default manual and available installation channels. The original beta recipes remain bound to their own release.
 - Accuracy precedes usefulness, clarity, cadence and reach.
 - Writers reason from evidence, execute examples, inspect outcomes and revise.
 - Derived claims are allowed with explicit premises and reproducible arithmetic.
+
+## Release discovery and verification
+
+The web application and campaign builder use the small registry in
+`packages/docs/versions.ts`. Server-side readers load release metadata,
+bilingual guides, catalogs and public examples by version. The public
+manual manifest binds each entry to its own upstream revision, review and
+route count. Articles and measured workloads retain separate source locks.
+Only verified versions have internal manuals. Other stable releases link
+to their upstream notes.
+
+The scheduled release check reads GitHub, verifies the published tag and
+asset digests on every run and reports new tags without modifying content.
+For 0.8.0, CI verifies the upstream file inventory and command registry against
+the pinned commit. A local cache holds source files by digest. The native
+workflow uploads raw reports to GitHub Actions. Import and independent review
+verify that artifact against the release, test programs and expected replies
+before publishing the examples used by the manual. The reviewed manifest binds
+the input, artifact and example digests. Ordinary builds can check the release
+and render the manual after the artifact expires. Archived manuals retain
+their original evidence formats.
+
+Installation
+analytics records the first visit to a registered installation guide in a
+visit, subject to the visitor's tracking preference. These events measure
+guide visits, not completed installations.
 
 ## Implemented first increment
 

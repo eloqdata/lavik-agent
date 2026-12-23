@@ -1,3 +1,7 @@
+import {
+  defaultDocVersion,
+  releaseRoute,
+} from "../../../packages/docs/versions";
 import Link from "next/link";
 import type { Article, Locale } from "../../../packages/content/schema";
 import { articlePath } from "../../../packages/content/repository";
@@ -224,8 +228,11 @@ export function BlogIndex({
         </header>
         {!topic && (
           <p className="blog-current-release">
-            <Link href={`/${locale}/blog/lavik-0-2-0-released/`}>
-              {zh ? "Lavik 0.2.0 已发布" : "Lavik 0.2.0 is here"} →
+            <Link href={`/${locale}/${releaseRoute(defaultDocVersion)}/`}>
+              {zh
+                ? `Lavik ${defaultDocVersion} 已发布`
+                : `Lavik ${defaultDocVersion} is here`}{" "}
+              →
             </Link>
             {" · "}
             <Link href={`/${locale}/benchmarks/`}>

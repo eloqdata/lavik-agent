@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import type { Locale } from "../../../packages/content/schema";
 import { AnalyticsPreference } from "./analytics";
@@ -55,14 +56,14 @@ export function ProjectPage({
       <div className="prose">
         <p>
           {zh
-            ? "Lavik 是 EloqData 的 Apache 2.0 开源 Redis 兼容键值存储。它将紧凑的键索引保存在 DRAM 中，将值存储在 NVMe SSD 上，让应用保留更多数据，而不必为每个值支付 DRAM 的价格。当前发布版本为 0.2.0。"
-            : "Lavik is an Apache 2.0 open-source, Redis-compatible key-value store from EloqData. It keeps a compact key index in DRAM and stores values on NVMe SSD, so applications can retain more data without paying DRAM prices for every value. The current release is 0.2.0."}
+            ? `Lavik 是 EloqData 的 Apache 2.0 开源 Redis 兼容键值存储。它将紧凑的键索引保存在 DRAM 中，将值存储在 NVMe SSD 上，让应用保留更多数据，而不必为每个值支付 DRAM 的价格。当前发布版本为 ${defaultDocVersion}。`
+            : `Lavik is an Apache 2.0 open-source, Redis-compatible key-value store from EloqData. It keeps a compact key index in DRAM and stores values on NVMe SSD, so applications can retain more data without paying DRAM prices for every value. The current release is ${defaultDocVersion}.`}
         </p>
         <h2>{zh ? "性能与容量成本" : "Performance and capacity cost"}</h2>
         <p>
           {zh
-            ? "在已发布的 SPDK GET/SET 基准测试中，Lavik 的峰值吞吐量高于 Redis 和 Valkey。按 DRAM/NVMe SSD 每 GiB 单价比 20:1 计算，同样大小的值数据的介质容量成本降低 95%。索引内存、运行时内存、副本、服务器和运维成本另计；具体工作负载需要单独验证延迟和可用性目标。"
-            : "In the published SPDK GET/SET benchmark, Lavik exceeded Redis and Valkey peak throughput. At a 20:1 DRAM/NVMe SSD price per GiB, the storage-capacity cost for the same value payload is 95% lower. Index and runtime memory, replicas, servers, and operations are additional; each workload needs its own latency and availability evaluation."}
+            ? "在已发布的 SPDK GET/SET 基准测试中，Lavik 0.2.0 的峰值吞吐量高于 Redis 和 Valkey。按 DRAM/NVMe SSD 每 GiB 单价比 20:1 计算，同样大小的值数据的介质容量成本降低 95%。索引内存、运行时内存、副本、服务器和运维成本另计；具体工作负载需要单独验证延迟和可用性目标。"
+            : "In the published SPDK GET/SET benchmark, Lavik 0.2.0 exceeded Redis and Valkey peak throughput. At a 20:1 DRAM/NVMe SSD price per GiB, the storage-capacity cost for the same value payload is 95% lower. Index and runtime memory, replicas, servers, and operations are additional; each workload needs its own latency and availability evaluation."}
         </p>
         <p>
           <Link href={`/${locale}/benchmarks/`}>
@@ -76,22 +77,22 @@ export function ProjectPage({
         <h2>{zh ? "从你的应用开始评估" : "Evaluate your application"}</h2>
         <p>
           {zh
-            ? "Lavik 支持 RESP2 和 RESP3。选择你的安装方式，检查实际使用的命令和客户端，然后按照迁移指南验证数据、错误处理和运行行为。0.2.0 手册提供命令参考、客户端示例、RedisShake 迁移步骤，以及复制与监控指南。"
-            : "Lavik supports RESP2 and RESP3. Choose an installation method, check the commands and clients your application uses, then follow the migration guides to validate data, error handling, and operational behavior. The 0.2.0 manual includes command references, client examples, RedisShake migration steps, replication and monitoring guides."}
+            ? `Lavik 支持 RESP2 和 RESP3。选择你的安装方式，检查实际使用的命令和客户端，然后按照迁移指南验证数据、错误处理和运行行为。${defaultDocVersion} 手册提供命令参考、客户端示例、RedisShake 迁移步骤，以及复制与监控指南。`
+            : `Lavik supports RESP2 and RESP3. Choose an installation method, check the commands and clients your application uses, then follow the migration guides to validate data, error handling, and operational behavior. The ${defaultDocVersion} manual includes command references, client examples, RedisShake migration steps, replication and monitoring guides.`}
         </p>
         <ul>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/`}>
+            <Link href={`/${locale}/docs/${defaultDocVersion}/`}>
               {zh ? "安装与用户手册" : "Installation and user manual"}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/compatibility/`}>
+            <Link href={`/${locale}/docs/${defaultDocVersion}/compatibility/`}>
               {zh ? "兼容性概览" : "Compatibility overview"}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/migrate-redis/`}>
+            <Link href={`/${locale}/docs/${defaultDocVersion}/migrate-redis/`}>
               {zh ? "从 Redis 迁移" : "Migrate from Redis"}
             </Link>
           </li>

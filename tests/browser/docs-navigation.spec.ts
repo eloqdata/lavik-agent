@@ -61,7 +61,7 @@ test("user documentation exposes complete guides without internal audit sections
   const manifest = await (await request.get("/manual-manifest.json")).json();
   expect(manifest.userGuides).toEqual(
     ["en", "zh-CN"].flatMap((locale) =>
-      ["0.2.0", "0.1.0"].flatMap((version) =>
+      ["0.8.0", "0.2.0", "0.1.0"].flatMap((version) =>
         (
           JSON.parse(
             fs.readFileSync(`content/docs/${version}/guides.json`, "utf8"),

@@ -1,3 +1,4 @@
+import { installationVersion } from "../docs/versions";
 export type CampaignPage = {
   id: string;
   locale: string;
@@ -19,19 +20,19 @@ export function siteCampaigns(version: string): CampaignPage[] {
     ],
     [
       "install-packages",
-      `docs/${version}/install-packages/`,
+      `docs/${installationVersion(version, "install-packages")}/install-packages/`,
       "Install from Packages",
       "使用软件包安装",
     ],
     [
       "install-docker",
-      `docs/${version}/install-docker/`,
+      `docs/${installationVersion(version, "install-docker")}/install-docker/`,
       "Install with Docker",
       "使用 Docker 安装",
     ],
     [
       "install-docker-compose",
-      `docs/${version}/install-docker-compose/`,
+      `docs/${installationVersion(version, "install-docker-compose")}/install-docker-compose/`,
       "Install with Docker Compose",
       "使用 Docker Compose 安装",
     ],

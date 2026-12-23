@@ -15,7 +15,7 @@ export function DocVersionSelect({
 }: {
   locale: Locale;
   version: DocVersion;
-  options: { version: DocVersion; href: string }[];
+  options: { version: DocVersion; href: string; fallback?: string }[];
 }) {
   const id = useId();
   const router = useRouter();
@@ -30,7 +30,10 @@ export function DocVersionSelect({
           const option = options.find(
             (item) => item.version === event.target.value,
           );
-          if (option) router.push(option.href + window.location.hash);
+          if (option)
+            router.push(
+              option.href + (option.fallback ? "" : window.location.hash),
+            );
         }}
       >
         {options.map((option) => (
@@ -47,6 +50,7 @@ export function DocVersionSelect({
                 : zh
                   ? "（历史稳定版）"
                   : " (Archived Stable)"}
+            {option.fallback && " · " + option.fallback}
           </option>
         ))}
       </select>

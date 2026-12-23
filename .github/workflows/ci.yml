@@ -45,6 +45,7 @@ jobs:
           sudo systemctl restart docker
           docker run --rm ubuntu:24.04@sha256:b3cc40b72b93588182b5410f723c7aaf142363311c2aa993d8a453ddcbb3ae15 \
             getent hosts archive.ubuntu.com security.ubuntu.com
+      - run: python3 scripts/verify-doc-sources.py 0.8.0
       - run: npm run verify:prepare
       # CI validates its own platform without changing reviewed publication receipts.
       - run: npm run verify:examples -- --output-dir .cache/ci-verification

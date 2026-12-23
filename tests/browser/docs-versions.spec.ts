@@ -42,7 +42,7 @@ test("Docs default to stable and version switching preserves page and language",
   for (const locale of ["en", "zh-CN"]) {
     await page.goto(`/${locale}/docs/`);
     await expect(page.locator(".doc-version-select select")).toHaveValue(
-      "0.2.0",
+      "0.8.0",
     );
     await page.goto(`/${locale}/docs/0.1.0/commands/get/`);
     await expect(page.locator("article .article-meta")).toHaveText("v0.1.0");
@@ -72,19 +72,22 @@ test("Docs default to stable and version switching preserves page and language",
   await page.goto("/en/docs/0.1.0/commands/lavik.replicaof/");
   await expect(page.locator("h1")).toHaveText("LAVIK.REPLICAOF");
   await page.locator(".doc-version-select select").selectOption("0.1.0-beta.1");
-  await expect(page).toHaveURL(/\/en\/docs\/0\.1\.0-beta\.1\/$/);
+  await expect(page).toHaveURL(/\/en\/docs\/0\.1\.0-beta\.1\/commands\/$/);
 });
-test("Download defaults to four stable archives and switches to intact beta assets", async ({
+test("Download defaults to six stable archives and switches to intact beta assets", async ({
   page,
 }) => {
   for (const locale of ["en", "zh-CN"]) {
     await page.goto(`/${locale}/download/`);
     await expect(page.locator(".doc-version-select select")).toHaveValue(
-      "0.2.0",
+      "0.8.0",
     );
-    await expect(page.locator(".download-card")).toHaveCount(4);
+    await expect(page.locator(".download-card")).toHaveCount(6);
     for (const link of await page.locator(".download-card a.button").all())
-      await expect(link).toHaveAttribute("href", /\/v0\.2\.0\/lavik-v0\.2\.0-/);
+      await expect(link).toHaveAttribute(
+        "href",
+        /\/v0\.8\.0\/lavik-(admin-)?v0\.8\.0-/,
+      );
     await page
       .locator(".doc-version-select select")
       .selectOption("0.1.0-beta.1");
@@ -136,7 +139,7 @@ test("stable guides expose release-specific startup, packages and release notes"
     await page.goto(`/${locale}/releases/`);
     await expect(page.locator(".article-list-item").first()).toHaveAttribute(
       "href",
-      `/${locale}/releases/0-2-0/`,
+      `/${locale}/releases/0-8-0/`,
     );
     await page.goto(`/${locale}/releases/0-1-0/`);
     await expect(page.locator("h1")).toHaveText("Lavik 0.1.0");
@@ -147,5 +150,20 @@ test("stable guides expose release-specific startup, packages and release notes"
     ).toBe(200);
     const feed = await (await request.get(`/${locale}/feed.xml`)).text();
     expect(feed).toContain(`https://lavik.dev/${locale}/releases/0-1-0/`);
+  }
+});
+
+test("release-specific commands fall back to the older index", async ({
+  page,
+}) => {
+  for (const locale of ["en", "zh-CN"]) {
+    await page.goto(`/${locale}/docs/0.8.0/commands/lavik.pin/`);
+    await expect(page.locator("h1")).toHaveText("LAVIK.PIN");
+    const select = page.locator(".doc-version-select select");
+    await expect(select.locator('option[value="0.2.0"]')).toContainText(
+      /Command unavailable|该版无此命令/,
+    );
+    await select.selectOption("0.2.0");
+    await expect(page).toHaveURL(`/${locale}/docs/0.2.0/commands/`);
   }
 });

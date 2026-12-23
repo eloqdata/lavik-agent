@@ -1,5 +1,6 @@
 import {
   defaultDocVersion,
+  releases,
   downloadPath,
   type StableDocVersion,
 } from "../../../packages/docs/versions";
@@ -169,17 +170,49 @@ export function StableGuidePage({
                 <QuickStartInstaller
                   locale={locale}
                   version={version}
-                  dependencies={quickStartDependencies}
-                  packages={stablePackages(version).map((pkg) => ({
-                    ...pkg,
-                    directory: pkg.filename.slice(0, -7),
-                    commands: `${pkg.commands} &&\ncd ${pkg.filename.slice(0, -7)} &&\n./lavik --version`,
-                  }))}
+                  dependencies={
+                    releases[version].bundledLibraries
+                      ? {
+                          ...quickStartDependencies,
+                          standard: quickStartDependencies.minimal,
+                        }
+                      : quickStartDependencies
+                  }
+                  packages={stablePackages(version)
+                    .filter((pkg) => pkg.role === "server")
+                    .map((pkg) => ({
+                      ...pkg,
+                      directory: pkg.filename.slice(0, -7),
+                      commands: `${pkg.commands} &&\ncd ${pkg.filename.slice(0, -7)} &&\n./lavik --version`,
+                    }))}
                 />
               )}
             </section>
           ))}
         </div>
+        {releases[version].nativeVerification && (
+          <details>
+            <summary>
+              {zh ? "版本来源" : "Release sources"} ·{" "}
+              {release.commit.slice(0, 8)}
+            </summary>
+            <ul>
+              {guide.sources.map((path) => (
+                <li key={path}>
+                  <a
+                    href={
+                      path === "commits"
+                        ? `https://github.com/eloqdata/lavik/compare/${releases[version].base}...${release.commit}`
+                        : `https://github.com/eloqdata/lavik/blob/${release.commit}/${path}`
+                    }
+                  >
+                    {path}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </article>
     </main>
   );

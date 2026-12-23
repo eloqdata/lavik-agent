@@ -1,4 +1,8 @@
-import { isStableDocVersion } from "../../../packages/docs/versions";
+import {
+  isStableDocVersion,
+  installationPages,
+  releases,
+} from "../../../packages/docs/versions";
 import {
   defaultDocVersion,
   type DocVersion,
@@ -68,7 +72,18 @@ export function DocsHome({
         ? "运行三个 Meta 节点及 Data 主从节点，体验复制、故障转移与恢复。"
         : "Run three Meta voters and a Data primary–follower pair with replication, failover and recovery.",
     },
-  ];
+  ].filter((card) =>
+    installationPages(version).includes(card.href.split("/").at(-2)!),
+  );
+  if (stable && releases[version].separateAdmin)
+    cards.push({
+      title: zh ? "启动 Lavik Admin" : "Start Lavik Admin",
+      href: `${root}/lavik-admin/`,
+      label: "02",
+      text: zh
+        ? "在管理机上使用独立的 Admin 包。"
+        : "Run the separate Admin archive on your management machine.",
+    });
   return (
     <main
       id="main"
@@ -115,13 +130,15 @@ export function DocsHome({
         <section aria-labelledby="start">
           <h2 id="start">{zh ? "从这里开始" : "Start here"}</h2>
           <div className="docs-start-grid">
-            {cards.map((card) => (
+            {cards.map((card, i) => (
               <Link
                 className="docs-start-card"
                 key={card.href}
                 href={card.href}
               >
-                <span className="eyebrow">{card.label}</span>
+                <span className="eyebrow">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h3>{card.title} →</h3>
                 <p>{card.text}</p>
               </Link>
@@ -138,12 +155,7 @@ export function DocsHome({
                 {zh ? "命令参考" : "COMMAND REFERENCE"}
               </span>
               <strong>
-                {
-                  (stable
-                    ? stableCases(version as "0.1.0" | "0.2.0")
-                    : manualCases()
-                  ).length
-                }
+                {(stable ? stableCases(version) : manualCases()).length}
               </strong>
               <h3>{zh ? "已收录命令" : "documented commands"} →</h3>
               <p>
@@ -237,7 +249,7 @@ export function DocsHome({
           </h2>
           <div className="docs-guide-list">
             {(stable
-              ? stableGuides(version as "0.1.0" | "0.2.0").filter((g) =>
+              ? stableGuides(version).filter((g) =>
                   g.id.startsWith("lavik-ctl"),
                 )
               : operationsGuides

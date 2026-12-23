@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../docs/versions";
 import type { Locale } from "../content/schema";
 import type { ProductId } from "./catalog";
 export const bilingual = (en: string, zh: string): Record<Locale, string> => ({
@@ -52,9 +53,8 @@ export const comparisonCopy: Record<ProductId, ComparisonCopy> = {
         "先迁移内存成本最突出的数据集：大容量缓存、增长中的画像或在线特征。值数据越大，可从 DRAM 转向 SSD 的容量成本越多。",
     },
     retain: {
-      en: "Run Lavik 0.2.0, point a test instance of your existing client at it, then use RedisShake for a full copy and incremental catch-up. Compare counts and sampled values before moving traffic; keep the source available through cutover.",
-      "zh-CN":
-        "启动 Lavik 0.2.0，接入现有客户端的测试实例，再使用 RedisShake 完成全量复制与增量追赶。切流前核对键数和抽样值，并在切换期间保留源端。",
+      en: `Run Lavik ${defaultDocVersion}, point a test instance of your existing client at it, then use RedisShake for a full copy and incremental catch-up. Compare counts and sampled values before moving traffic; keep the source available through cutover.`,
+      "zh-CN": `启动 Lavik ${defaultDocVersion}，接入现有客户端的测试实例，再使用 RedisShake 完成全量复制与增量追赶。切流前核对键数和抽样值，并在切换期间保留源端。`,
     },
     question: {
       en: "Where does the 20× capacity-cost saving come from?",
@@ -108,9 +108,8 @@ export const comparisonCopy: Record<ProductId, ComparisonCopy> = {
       "zh-CN": "可以继续使用 Redis 或 Valkey 客户端吗？",
     },
     answer: {
-      en: "Lavik supports RESP2 and RESP3. Use the 0.2.0 command reference and tested client-library profiles to map the operations your application uses, including scripts, transactions and expiry.",
-      "zh-CN":
-        "Lavik 支持 RESP2 与 RESP3。使用 0.2.0 命令参考和客户端兼容指南，确认应用所需的脚本、事务、过期及其他操作。",
+      en: `Lavik supports RESP2 and RESP3. Use the ${defaultDocVersion} command reference and tested client-library profiles to map the operations your application uses, including scripts, transactions and expiry.`,
+      "zh-CN": `Lavik 支持 RESP2 与 RESP3。使用 ${defaultDocVersion} 命令参考和客户端兼容指南，确认应用所需的脚本、事务、过期及其他操作。`,
     },
     sources: ["stable-memory", "stable-overview", "stable-storage-design"],
   },
@@ -360,11 +359,11 @@ export function comparisonFaq(id: ProductId, locale: Locale) {
         ? "迁移时需要更换客户端协议吗？"
         : "Do I need a new client protocol?",
       answer: zh
-        ? "不需要。Lavik 支持 RESP2 与 RESP3；请用 0.2.0 命令参考和客户端兼容指南确认应用需要的操作，再按 RedisShake 迁移指南完成 Redis 源端的数据复制与切流。" +
+        ? `不需要。Lavik 支持 RESP2 与 RESP3；请用 ${defaultDocVersion} 命令参考和客户端兼容指南确认应用需要的操作，再按 RedisShake 迁移指南完成 Redis 源端的数据复制与切流。` +
           (id === "redis"
             ? ""
             : " 对于其他产品，先确认 RedisShake 支持源端的 RDB 格式与复制流。")
-        : "No. Lavik supports RESP2 and RESP3. Check your application’s operations against the 0.2.0 command reference and client-library guide, then follow the RedisShake migration guide for Redis-source transfer and cutover." +
+        : `No. Lavik supports RESP2 and RESP3. Check your application’s operations against the ${defaultDocVersion} command reference and client-library guide, then follow the RedisShake migration guide for Redis-source transfer and cutover.` +
           (id === "redis"
             ? ""
             : " For other products, first confirm that RedisShake supports the source RDB format and replication stream."),
@@ -372,8 +371,8 @@ export function comparisonFaq(id: ProductId, locale: Locale) {
     {
       question: zh ? "如何开始试用？" : "How do I start?",
       answer: zh
-        ? "安装 Lavik 0.2.0 二进制发布包，连接客户端，加载一个代表性数据集。快速入门、运维及监控文档覆盖从首次启动到日常管理的步骤。"
-        : "Install the Lavik 0.2.0 binary package, connect your client, and load a representative dataset. The quick start, operations and monitoring guides take you from first launch to daily management.",
+        ? `安装 Lavik ${defaultDocVersion} 二进制发布包，连接客户端，加载一个代表性数据集。快速入门、运维及监控文档覆盖从首次启动到日常管理的步骤。`
+        : `Install the Lavik ${defaultDocVersion} binary package, connect your client, and load a representative dataset. The quick start, operations and monitoring guides take you from first launch to daily management.`,
     },
   ];
 }

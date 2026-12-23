@@ -1,4 +1,5 @@
 "use client";
+import { isInstallationPath } from "../../../packages/docs/versions";
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
@@ -93,12 +94,7 @@ export function Analytics({ campaignIds }: { campaignIds: string[] }) {
     save();
     if (resolved.started) send("visit");
     send("pageview");
-    if (
-      /\/docs\/0\.1\.0\/(quick-start|install-packages|install-docker|install-docker-compose)\/$/.test(
-        pathname,
-      )
-    )
-      send("install", true);
+    if (isInstallationPath(pathname)) send("install", true);
     const timer = window.setInterval(() => {
       if (
         !allowed() ||

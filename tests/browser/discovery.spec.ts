@@ -80,6 +80,34 @@ test("production tracker preserves campaign attribution, counts versioned instal
     );
     expect(events.find((e) => e.event === "install")?.source).toBe("medium");
     expect(events.filter((e) => e.event === "visit")).toHaveLength(2);
+    let count = 1;
+    for (const locale of ["en", "zh-CN"]) {
+      for (const version of ["0.1.0", "0.2.0", "0.8.0"]) {
+        await page.evaluate(() => sessionStorage.clear());
+        const path = `/${locale}/docs/${version}/quick-start/`;
+        await page.goto("https://lavik.dev" + path);
+        await expect
+          .poll(() => events.filter((e) => e.event === "install").length)
+          .toBe(++count);
+        await page.reload();
+        await page.waitForLoadState("networkidle");
+        expect(events.filter((e) => e.event === "install")).toHaveLength(count);
+      }
+    }
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto("https://lavik.dev/en/docs/0.8.0/");
+    // Next installs its pushState handler during hydration. Wait for the
+    // tracker to see the real page before simulating an unavailable guide.
+    await expect
+      .poll(() => events.at(-1)?.path)
+      .toBe("/en/docs/0.8.0/");
+    await page.evaluate(() =>
+      history.pushState(null, "", "/en/docs/0.8.0/install-docker/"),
+    );
+    await expect
+      .poll(() => events.at(-1)?.path)
+      .toBe("/en/docs/0.8.0/install-docker/");
+    expect(events.filter((e) => e.event === "install")).toHaveLength(count);
     await page.goto("https://lavik.dev/en/privacy/");
     await page
       .getByRole("button", { name: "Disable analytics / 退出统计" })
@@ -93,6 +121,8 @@ test("production tracker preserves campaign attribution, counts versioned instal
       await page.evaluate(() => sessionStorage.getItem("lavik.visit.v1")),
     ).toBeNull();
     expect(events).toHaveLength(before);
+    await page.goto("https://lavik.dev/zh-CN/docs/0.8.0/quick-start/");
+    await page.waitForLoadState("networkidle");
     await page.goto("https://lavik.dev/en/download/");
     await page.waitForLoadState("networkidle");
     expect(events).toHaveLength(before);

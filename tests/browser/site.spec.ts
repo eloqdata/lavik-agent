@@ -80,7 +80,7 @@ test("both languages, homepage benchmark interaction, and real verification outp
         );
         await expect(page.locator(".dual-actions a").first()).toHaveAttribute(
           "href",
-          `/${locale}/docs/0.2.0/quick-start/`,
+          `/${locale}/docs/0.8.0/quick-start/`,
         );
         await expect(page.locator(".prototype-switcher")).toHaveCount(0);
         await page.locator(".dual-method summary").click();
@@ -101,7 +101,7 @@ test("both languages, homepage benchmark interaction, and real verification outp
     path: ".cache/screenshots/home-en.png",
     fullPage: true,
   });
-  await page.goto("/en/docs/0.2.0/quick-start/");
+  await page.goto("/en/docs/0.8.0/quick-start/");
   await expect(
     page.locator(
       ".recipe .verification, .source-list, .quick-start-verification",
@@ -113,7 +113,7 @@ test("both languages, homepage benchmark interaction, and real verification outp
   await page
     .getByRole("link", { name: "Switch to Simplified Chinese" })
     .click();
-  await expect(page).toHaveURL(/\/zh-CN\/docs\/0.2.0\/quick-start\//);
+  await expect(page).toHaveURL(/\/zh-CN\/docs\/0.8.0\/quick-start\//);
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page.locator("h1")).toContainText("使用二进制安装");
   expect(errors).toEqual([]);
@@ -143,7 +143,7 @@ test("all public pages and internal links resolve", async ({ request }) => {
         "use-cases/",
         "download/",
         "community/",
-        "docs/0.2.0/",
+        "docs/0.8.0/",
       ].map((section) => `/${locale}/${section}`),
     ),
   ];
@@ -164,7 +164,7 @@ test("English and Chinese pages fit a mobile viewport", async ({ page }) => {
   for (const locale of ["en", "zh-CN"])
     for (const route of [
       "",
-      "docs/0.2.0/quick-start/",
+      "docs/0.8.0/quick-start/",
       "benchmarks/",
       "cost/",
     ]) {
@@ -259,7 +259,7 @@ test("homepage capacity scenario responds to input and links to current migratio
     await expect(page.locator(".home-agent-result")).toContainText("200×");
     await expect(page.locator(".home-tail-details a")).toHaveAttribute(
       "href",
-      `/${locale}/docs/0.2.0/migrate-redis/`,
+      `/${locale}/docs/0.8.0/migrate-redis/`,
     );
     await expect(page.locator(".home-scale-stats")).toContainText("1.024");
     await expect(page.locator(".home-sizing-note")).toContainText(
@@ -269,7 +269,7 @@ test("homepage capacity scenario responds to input and links to current migratio
     );
     await expect(page.locator(".home-final-cta a").first()).toHaveAttribute(
       "href",
-      `/${locale}/docs/0.2.0/quick-start/`,
+      `/${locale}/docs/0.8.0/quick-start/`,
     );
     for (const section of [".dual-actions", ".home-final-actions"]) {
       const star = page.locator(`${section} .github-link`);
@@ -288,7 +288,7 @@ test("header has no release badge across page types and languages", async ({
   for (const locale of ["en", "zh-CN"])
     for (const route of [
       "",
-      "docs/0.2.0/",
+      "docs/0.8.0/",
       "docs/0.1.0-beta.1/",
       "download/",
       "benchmarks/",

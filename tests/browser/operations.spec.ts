@@ -82,7 +82,7 @@ test("docs navigation, search and manifest include the operator guides", async (
   const manifest = await (await request.get("/manual-manifest.json")).json();
   expect(manifest.operatorGuides).toEqual(
     ["en", "zh-CN"].flatMap((locale) =>
-      ["0.2.0", "0.1.0"].flatMap((version) =>
+      ["0.8.0", "0.2.0", "0.1.0"].flatMap((version) =>
         operationsGuides.map(
           (guide) => `/${locale}/docs/${version}/${guide.id}/`,
         ),

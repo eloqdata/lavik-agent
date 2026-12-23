@@ -2,6 +2,10 @@ import {
   docVersionForRoute,
   isStableDocVersion,
   defaultDocVersion,
+  docVersions,
+  releaseRoute,
+  releaseForRoute,
+  stableDocVersions,
 } from "../../../../packages/docs/versions";
 import {
   benchmarkReports,
@@ -42,13 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "community/",
       "about/",
       "privacy/",
-      "docs/0.1.0/",
-      "docs/0.2.0/",
-      "download/0.1.0/",
-      "releases/0-2-0/",
-      "docs/0.1.0-beta.1/",
-      "download/0.1.0-beta.1/",
-      "releases/0-1-0/",
+      ...docVersions.flatMap((v) => [
+        `docs/${v}/`,
+        ...(v === defaultDocVersion ? [] : [`download/${v}/`]),
+      ]),
+      ...stableDocVersions.map((v) => releaseRoute(v) + "/"),
     ].map((route) => `/${locale}/${route}`),
   );
   const entries: MetadataRoute.Sitemap = [
@@ -93,6 +95,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       locale = parts[0],
       route = parts.slice(1).join("/");
     const docVersion = docVersionForRoute(route);
+    const note = releaseForRoute(route);
+    const archive = route.slice(9);
     const stableDocs = !!docVersion && isStableDocVersion(docVersion);
     const source = route.startsWith("benchmarks")
       ? "packages/benchmarks/catalog.ts"
@@ -100,27 +104,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? route.includes("/commands")
           ? `content/docs/${docVersion}/catalog.json`
           : route.includes("/clients")
-            ? `evidence/docs/${docVersion}/clients.json`
+            ? docVersion === "0.8.0"
+              ? "content/docs/0.8.0/examples.json"
+              : `evidence/docs/${docVersion}/clients.json`
             : `content/docs/${docVersion}/guides.json`
         : route === "download"
           ? `content/docs/${defaultDocVersion}/downloads.json`
-          : route === "releases/0-1-0" || route === "releases/0-2-0"
-            ? `content/docs/${route === "releases/0-1-0" ? "0.1.0" : "0.2.0"}/release-notes.json`
-            : route.startsWith("compare")
-              ? "packages/comparisons/content.ts"
-              : route.startsWith("docs/0.1.0/commands")
-                ? "content/manual/0.1.0/catalog.json"
-                : route.startsWith("docs/0.1.0/clients")
-                  ? "verification/manual/clients/catalog.json"
-                  : route.startsWith("use-cases")
-                    ? "packages/use-cases/content.ts"
-                    : operationsRoutes().includes(route)
-                      ? "content/operations/0.1.0/guides.json"
-                      : route.startsWith("docs/")
-                        ? "packages/docs/guides.json"
-                        : route === ""
-                          ? "apps/web/app/(site)/[locale]/page.tsx"
-                          : "apps/web/app/(site)/[locale]/[...slug]/page.tsx";
+          : route.startsWith("download/") && isStableDocVersion(archive)
+            ? `content/docs/${archive}/downloads.json`
+            : note
+              ? `content/docs/${note}/release-notes.json`
+              : route.startsWith("compare")
+                ? "packages/comparisons/content.ts"
+                : route.startsWith("docs/0.1.0/commands")
+                  ? "content/manual/0.1.0/catalog.json"
+                  : route.startsWith("docs/0.1.0/clients")
+                    ? "verification/manual/clients/catalog.json"
+                    : route.startsWith("use-cases")
+                      ? "packages/use-cases/content.ts"
+                      : operationsRoutes().includes(route)
+                        ? "content/operations/0.1.0/guides.json"
+                        : route.startsWith("docs/")
+                          ? "packages/docs/guides.json"
+                          : route === ""
+                            ? "apps/web/app/(site)/[locale]/page.tsx"
+                            : "apps/web/app/(site)/[locale]/[...slug]/page.tsx";
     return {
       ...entry,
       ...(entry.lastModified

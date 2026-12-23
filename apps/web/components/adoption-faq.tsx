@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import type { Locale } from "../../../packages/content/schema";
 import { faqFor } from "../../../packages/editorial/faq";
@@ -5,7 +6,7 @@ export function AdoptionFaq({ locale }: { locale: Locale }) {
   const zh = locale === "zh-CN";
   return (
     <main id="main" className="container wide-page">
-      <p className="eyebrow">LAVIK 0.2.0 / FAQ</p>
+      <p className="eyebrow">LAVIK {defaultDocVersion} / FAQ</p>
       <h1>
         {zh
           ? "开始使用 Lavik：常见问题"

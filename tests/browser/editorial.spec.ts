@@ -23,8 +23,14 @@ test("current adoption pages consistently use stable release guidance in both la
     ];
     for (const route of routes) {
       await page.goto(`/${locale}/${route ? route + "/" : ""}`);
+      if (route.startsWith("use-cases/"))
+        await expect(page.locator("#main")).toContainText(
+          /(示例测试版本|Examples tested on) · Lavik 0\.1\.0-beta\.1/,
+        );
       await expect(page.locator("#main")).not.toContainText(
-        /0\.1\.0-beta\.1|Download the beta|downloadable beta/,
+        route.startsWith("use-cases/")
+          ? /Download the beta|downloadable beta/
+          : /0\.1\.0-beta\.1|Download the beta|downloadable beta/,
       );
       expect(
         await page.locator('#main a[href*="docs/0.1.0-beta.1"]').count(),
@@ -68,5 +74,5 @@ test("current homepage cost bars use equal DRAM prices and stable structured dat
   const graphs = json.flatMap((t) => JSON.parse(t)["@graph"] ?? []);
   expect(
     graphs.find((x: any) => x["@type"] === "SoftwareSourceCode").version,
-  ).toBe("0.2.0");
+  ).toBe("0.8.0");
 });

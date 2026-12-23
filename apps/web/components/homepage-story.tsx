@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import { GitHubStar } from "./github-star";
 import type { Locale } from "../../../packages/content/schema";
@@ -13,7 +14,7 @@ import "./homepage-story.css";
 export function HomepageStory({ locale }: { locale: Locale }) {
   const zh = locale === "zh-CN";
   const t = (en: string, cn: string) => (zh ? cn : en);
-  const docs = `/${locale}/docs/0.2.0`;
+  const docs = `/${locale}/docs/${defaultDocVersion}`;
   const aggregate = capacityLabel(
     sizing.redisNodes * sizing.redisValueGiBPerNode * 2 ** 30,
   );
@@ -384,15 +385,17 @@ export function HomepageStory({ locale }: { locale: Locale }) {
           </p>
           <p>
             {t(
-              "Lavik 0.2.0 is available now. The code, benchmark procedures and architecture documents are public. Build with it, inspect how it works, and help us make it better.",
-              "Lavik 0.2.0 已发布。代码、基准测试步骤与架构文档全部公开。欢迎用它构建应用，深入了解实现，并参与改进。",
+              `Lavik ${defaultDocVersion} is available now. The code, benchmark procedures and architecture documents are public. Build with it, inspect how it works, and help us make it better.`,
+              `Lavik ${defaultDocVersion} 已发布。代码、基准测试步骤与架构文档全部公开。欢迎用它构建应用，深入了解实现，并参与改进。`,
             )}
           </p>
           <div className="home-link-row">
             <a href="https://github.com/eloqdata/lavik">
               {t("Explore the source", "查看源码")} ↗
             </a>
-            <a href="https://github.com/eloqdata/lavik/blob/v0.2.0/LICENSE">
+            <a
+              href={`https://github.com/eloqdata/lavik/blob/v${defaultDocVersion}/LICENSE`}
+            >
               {t("Read the license", "阅读许可证")} ↗
             </a>
             <Link href={`/${locale}/community/`}>
@@ -434,8 +437,8 @@ export function HomepageStory({ locale }: { locale: Locale }) {
             <h3>{t("Run your first node", "运行第一个节点")}</h3>
             <p>
               {t(
-                "Choose a binary, an APT package, Docker, or Docker Compose. Start with the versioned installation guide.",
-                "选择二进制、APT 软件包、Docker 或 Docker Compose，从版本化安装指南开始。",
+                "Start with the Linux server archive. The APT, Docker and Compose guides cover 0.2.0.",
+                "从 Linux 服务端归档开始。APT、Docker 与 Compose 指南适用于 0.2.0。",
               )}
             </p>
             <Link href={`/${locale}/download/`}>

@@ -21,7 +21,7 @@ export const dynamic = "force-static";
 export function GET() {
   const publication = requireReviewedManual();
   const stable = requireStableDocs();
-  const old = requireStableDocs("0.1.0");
+
   return Response.json({
     version: defaultDocVersion,
     defaultVersion: defaultDocVersion,
@@ -29,19 +29,24 @@ export function GET() {
     sourceCommit: stableRelease.commit,
     bundleHash: stable.bundleHash,
     reviewScope: "independent-release-review",
-    reviewPolicy:
-      "0.2.0 documentation independently reviewed; historical approvals and execution evidence retained.",
+    reviewPolicy: `Lavik ${defaultDocVersion} documentation independently reviewed. Historical approvals and execution evidence retained.`,
     versions: {
       ...Object.fromEntries(
         stableDocVersions.map((version) => {
           const release = stableReleaseFor(version),
-            record = version === "0.1.0" ? old : stable;
+            record = requireStableDocs(version);
           return [
             version,
             {
               release: release.release,
               sourceCommit: release.commit,
               bundleHash: record.bundleHash,
+              reviewSha256:
+                "reviewSha256" in record ? record.reviewSha256 : undefined,
+              reviewScope:
+                "reviewSha256" in record
+                  ? "independent-release-review"
+                  : "historical-owner-authorization",
               routes: stableManualRoutes(version).length * 2,
             },
           ];
