@@ -5,7 +5,8 @@ import { gunzipSync } from "node:zlib";
 
 import { aptReviewedFiles } from "../apt/repository";
 
-const directory = "evidence/docs/0.2.0";
+import type { StableDocVersion } from "./versions";
+type ReviewedVersion = Exclude<StableDocVersion, "0.1.0">;
 export function containerBundleErrors() {
   try {
     const file =
@@ -67,7 +68,10 @@ export function containerBundleErrors() {
     return [`Container source bundle: ${String(error)}`];
   }
 }
-export const documentationReviewFiles = () => {
+export const documentationReviewFiles = (
+  version: ReviewedVersion = "0.2.0",
+) => {
+  const directory = `evidence/docs/${version}`;
   const walk = (dir: string): string[] =>
     fs
       .readdirSync(dir, { withFileTypes: true })
@@ -78,14 +82,18 @@ export const documentationReviewFiles = () => {
   return [
     ...new Set([
       ...[
-        "content/docs/0.2.0",
+        `content/docs/${version}`,
         directory,
-        "verification/docs/0.2.0",
-        "packaging/docker/0.2.0",
-        "apps/web/public/installation-assets/0.2.0",
+        `verification/docs/${version}`,
+        ...(version === "0.2.0"
+          ? [
+              "packaging/docker/0.2.0",
+              "apps/web/public/installation-assets/0.2.0",
+            ]
+          : []),
       ].flatMap(walk),
       ...["manual", "install", "operations", "monitoring", "migration"].map(
-        (name) => `scripts/verify-020-${name}.py`,
+        (name) => `scripts/verify-${version.replaceAll(".", "")}-${name}.py`,
       ),
       "apps/web/app/(entry)/manual-manifest.json/route.ts",
       "apps/web/components/adoption-faq.tsx",
@@ -97,6 +105,8 @@ export const documentationReviewFiles = () => {
       "packages/editorial/faq.ts",
       "packages/use-cases/content.ts",
       "packages/docs/stable.ts",
+      "packages/docs/examples.ts",
+      "packages/docs/verification.ts",
       "packages/docs/versions.ts",
       "packages/docs/gate.ts",
       "packages/docs/publication.ts",
@@ -119,7 +129,22 @@ export const documentationReviewFiles = () => {
       "tests/browser/release-020.spec.ts",
       "scripts/review-release-020.ts",
       "scripts/review-release-020-packaging.ts",
-      ...aptReviewedFiles(),
+      ...(version === "0.2.0"
+        ? aptReviewedFiles()
+        : [
+            "scripts/review-release-080.ts",
+            "scripts/import-verification-080.ts",
+            "scripts/verify-doc-sources.py",
+            ".github/workflows/verify-docs-080.yml",
+            ".github/workflows/ci.yml",
+            "tests/release-080.test.ts",
+            "verification/recipes.json",
+            "verification/operations/Dockerfile",
+            "apps/web/components/quick-start-installer.tsx",
+            "verification/manual/run.py",
+            "verification/manual/client-run.py",
+            ...walk("verification/manual/clients"),
+          ]),
       ".github/workflows/release-artifacts.yml",
       "scripts/review-release-020-manifest.ts",
       "packages/local/codex.ts",
@@ -138,9 +163,9 @@ export const documentationReviewFiles = () => {
     )
     .sort();
 };
-export const documentationFileHashes = () =>
+export const documentationFileHashes = (version: ReviewedVersion = "0.2.0") =>
   Object.fromEntries(
-    documentationReviewFiles().map((file) => [
+    documentationReviewFiles(version).map((file) => [
       file,
       hash(fs.readFileSync(file)),
     ]),
@@ -153,7 +178,8 @@ export const documentationBundleHash = (files: Record<string, string>) =>
       ),
     ),
   );
-export function documentationPublication() {
+export function documentationPublication(version: ReviewedVersion = "0.2.0") {
+  const directory = `evidence/docs/${version}`;
   return readJson(`${directory}/publication.json`) as {
     schemaVersion: number;
     reviewedFiles: Record<string, string>;
@@ -167,9 +193,12 @@ export function documentationPublication() {
     };
   };
 }
-export function documentationPublicationErrors() {
+export function documentationPublicationErrors(
+  version: ReviewedVersion = "0.2.0",
+) {
+  const directory = `evidence/docs/${version}`;
   try {
-    const record = documentationPublication(),
+    const record = documentationPublication(version),
       raw = readText(`${directory}/review.json`),
       review = JSON.parse(raw);
     if (
@@ -182,16 +211,18 @@ export function documentationPublicationErrors() {
         (f: { severity: string }) => f.severity === "blocking",
       )
     )
-      return ["0.2.0 documentation has no passing independent review"];
+      return [`${version} documentation has no passing independent review`];
     if (
       record.reviewSha256 !== hash(raw) ||
       record.reviewer.outputSha256 !== hash(raw) ||
       record.bundleHash !== documentationBundleHash(record.reviewedFiles) ||
-      !isDeepStrictEqual(record.reviewedFiles, documentationFileHashes())
+      !isDeepStrictEqual(record.reviewedFiles, documentationFileHashes(version))
     )
-      return ["0.2.0 documentation changed after independent review"];
+      return [`${version} documentation changed after independent review`];
     return [];
   } catch (error) {
-    return [`0.2.0 documentation publication unavailable: ${String(error)}`];
+    return [
+      `${version} documentation publication unavailable: ${String(error)}`,
+    ];
   }
 }

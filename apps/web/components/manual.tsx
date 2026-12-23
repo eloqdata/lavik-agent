@@ -1,4 +1,8 @@
 import {
+  displayExamples,
+  renderArgument,
+} from "../../../packages/docs/examples";
+import {
   isStableDocVersion,
   defaultDocVersion,
 } from "../../../packages/docs/versions";
@@ -6,9 +10,8 @@ import { type DocVersion } from "../../../packages/docs/versions";
 import {
   stableReleaseFor,
   stableCatalog,
-  stableCases,
-  stableCommandReport,
-  stableClientReport,
+  stableManualTitle,
+  stableExamples,
 } from "../../../packages/docs/stable";
 import { requireStableDocs } from "../../../packages/docs/gate";
 import Link from "next/link";
@@ -24,7 +27,6 @@ import {
   manualCases,
   manualClients,
   manualTitle,
-  type VerifiedStep,
 } from "../../../packages/manual/repository";
 import { CommandSearch } from "./command-search";
 import { requireReviewedManual } from "../../../packages/manual/gate";
@@ -44,47 +46,6 @@ export function ManualLinks({ locale }: { locale: Locale }) {
   );
 }
 
-function renderArgument(value: string | { ref: string }) {
-  if (typeof value !== "string") return `<captured:${value.ref}>`;
-  return /^[a-zA-Z0-9_.:*+><=-]+$/.test(value) ? value : JSON.stringify(value);
-}
-
-function exampleTranscript(steps: VerifiedStep[]) {
-  return steps
-    .flatMap((step) => {
-      const connection = step.connection ?? "default";
-      if (step.iterations) {
-        const first = step.iterations[0],
-          last = step.iterations.at(-1)!;
-        return [
-          `# ${connection}: SCAN cursor loop (${step.iterations.length} requests)`,
-          `> ${first.argv.map(renderArgument).join(" ")}`,
-          JSON.stringify(first.actual),
-          `# Continue with each returned cursor until it is "0".`,
-          ...(step.iterations.length > 2
-            ? [
-                `# ${step.iterations.length - 2} intermediate replies in the downloadable receipt.`,
-              ]
-            : []),
-          `> ${last.argv.map(renderArgument).join(" ")}`,
-          JSON.stringify(last.actual),
-          `# Combined keys: ${JSON.stringify(step.actual)}`,
-        ];
-      }
-      return [
-        `# connection: ${connection}`,
-        step.read
-          ? "# receive pushed message"
-          : `> ${step.argv!.map(renderArgument).join(" ")}`,
-        JSON.stringify(step.actual),
-        ...(step.capture
-          ? [`# Capture these exact bytes as ${step.capture}.`]
-          : []),
-      ];
-    })
-    .join("\n");
-}
-
 export function ManualPage({
   route,
   locale,
@@ -101,33 +62,26 @@ export function ManualPage({
     : requireReviewedManual();
   const normalizedRoute = route.replace(`docs/${version}`, "docs/0.1.0");
   const zh = locale === "zh-CN",
-    title =
-      normalizedRoute.endsWith("/commands/lavik.replicaof") && stable
-        ? "LAVIK.REPLICAOF"
-        : manualTitle(normalizedRoute, locale);
+    title = stable
+      ? stableManualTitle(route, locale, version)
+      : manualTitle(normalizedRoute, locale);
   if (!title) notFound();
-  const catalog = stable
-      ? stableCatalog(version as "0.1.0" | "0.2.0")
-      : manualCatalog(),
-    cases = stable ? stableCases(version as "0.1.0" | "0.2.0") : manualCases(),
+  const catalog = stable ? stableCatalog(version) : manualCatalog(),
     clients = manualClients();
-  const commands = stable
-      ? stableCommandReport(version as "0.1.0" | "0.2.0")
-      : commandReport(),
-    clientResults = stable
-      ? stableClientReport(version as "0.1.0" | "0.2.0")
-      : clientReport();
+  const examples = stable
+    ? stableExamples(version)
+    : displayExamples(manualCases(), commandReport(), clientReport(), true);
+  const cases = examples.commands;
   const commandName = normalizedRoute.startsWith("docs/0.1.0/commands/")
     ? route.split("/").at(-1)!.toUpperCase()
     : undefined;
   const command = catalog.commands.find((c) => c.name === commandName);
   const definition = cases.find((c) => c.name === commandName);
-  const result = commands.commands.find((c) => c.name === commandName);
   const client = normalizedRoute.startsWith("docs/0.1.0/clients/")
     ? clients.find((c) => c.id === route.split("/").at(-1))
     : undefined;
-  const tested = clientResults.clients.find((c) => c.id === client?.id);
-  const shutdownProbe = clientResults.shutdownProbes.find(
+  const tested = examples.clients.find((c) => c.id === client?.id);
+  const shutdownProbe = examples.shutdownProbes.find(
     (p) => p.id === client?.id,
   );
   const root = `/${locale}/docs/${version}`;
@@ -224,7 +178,7 @@ export function ManualPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {commands.unsupported.map((c) => (
+                  {examples.unsupported.map((c) => (
                     <tr key={c.argv[0]}>
                       <td>
                         <code>{c.argv.join(" ")}</code>
@@ -243,7 +197,7 @@ export function ManualPage({
           </>
         ) : null}
 
-        {command && definition && result ? (
+        {command && definition ? (
           <>
             <p className="document-summary">{command.summary[locale]}</p>
             <p className="manual-muted">
@@ -272,9 +226,9 @@ export function ManualPage({
                 : "Requests below run in order against an empty database. Each connection authenticates with the fixture password first. Quoted values are strings; null is a nil reply; arrays preserve RESP order."}
             </p>
             <pre>
-              <code>{exampleTranscript(result.steps)}</code>
+              <code>{definition.transcript}</code>
             </pre>
-            {result.steps.some((s) => s.capture) ? (
+            {definition.capture ? (
               <p>
                 {zh
                   ? "captured 标记代表前一请求返回的原始字节，不是要直接输入的字符串。二进制回复用 Base64 展示；可执行测试会原样传递字节。"
@@ -336,7 +290,7 @@ export function ManualPage({
                       </td>
                       <td>
                         <span className="manual-badge">
-                          {clientResults.clients.find((r) => r.id === c.id)
+                          {examples.clients.find((r) => r.id === c.id)
                             ?.status === "passed"
                             ? zh
                               ? "通过"
@@ -364,7 +318,7 @@ export function ManualPage({
                   : "Each client page lists the operations actually executed. Tests that use a client's raw-command API are labeled. Libraries and features absent from this matrix have not been certified here."}
               </p>
               <p>
-                {clientResults.shutdownProbes.some(
+                {examples.shutdownProbes.some(
                   (probe) => probe.outcome === "timeout",
                 )
                   ? zh

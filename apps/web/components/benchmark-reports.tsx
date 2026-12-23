@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import { Children, isValidElement, type ReactNode } from "react";
 import Markdown, { defaultUrlTransform } from "react-markdown";
@@ -284,7 +285,10 @@ export function BenchmarkReportPage({
                 : "Data, charts and commands come from the published report linked on this page. The report is pinned to a source commit so its versions, measurement conditions and reproduction procedure can be inspected."}
             </p>
             <Link href={"/" + locale + "/download/"}>
-              {zh ? "下载 Lavik 0.2.0" : "Download Lavik 0.2.0"} →
+              {zh
+                ? `下载 Lavik ${defaultDocVersion}`
+                : `Download Lavik ${defaultDocVersion}`}{" "}
+              →
             </Link>
           </footer>
         </div>

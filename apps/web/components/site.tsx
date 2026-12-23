@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import { LanguageSwitch } from "./language-switch";
 import { GitHubStar } from "./github-star";
@@ -30,7 +31,9 @@ export function Header({ locale }: { locale: Locale }) {
         </Link>
         <nav aria-label={zh ? "主导航" : "Main navigation"}>
           <Link href={`/${locale}/download/`}>{zh ? "下载" : "Download"}</Link>
-          <Link href={`/${locale}/docs/0.2.0/`}>{zh ? "文档" : "Docs"}</Link>
+          <Link href={`/${locale}/docs/${defaultDocVersion}/`}>
+            {zh ? "文档" : "Docs"}
+          </Link>
           <BenchmarksMenu locale={locale} />
           <CompareMenu locale={locale} />
           <UseCasesMenu

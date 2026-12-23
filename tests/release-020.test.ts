@@ -13,9 +13,9 @@ import { pageMetadata } from "../packages/seo/site.ts";
 import { publicationErrors } from "../packages/content/gate.ts";
 import { documentationPublicationErrors } from "../packages/docs/publication.ts";
 
-test("0.2.0 is current while historical posts and docs remain intact outside the reviewed featured revision", () => {
-  assert.equal(defaultDocVersion, "0.2.0");
-  assert.deepEqual(docVersions, ["0.2.0", "0.1.0", "0.1.0-beta.1"]);
+test("0.2.0 remains available and historical posts and docs remain intact outside the reviewed featured revision", () => {
+  assert.equal(defaultDocVersion, "0.8.0");
+  assert.deepEqual(docVersions, ["0.8.0", "0.2.0", "0.1.0", "0.1.0-beta.1"]);
   const baseline = JSON.parse(
     fs.readFileSync("evidence/docs/0.2.0/historical-content.json", "utf8"),
   );
@@ -80,7 +80,7 @@ test("the 0.2.0 release blog is a regular bilingual post with pinned evidence", 
       assert.equal(hash(fs.readFileSync(source.file)), source.sha256);
     assert.equal(
       pageMetadata(locale, "docs").alternates?.canonical,
-      `https://lavik.dev/${locale}/docs/0.2.0/`,
+      `https://lavik.dev/${locale}/docs/0.8.0/`,
     );
   }
   assert.deepEqual(documentationPublicationErrors(), []);

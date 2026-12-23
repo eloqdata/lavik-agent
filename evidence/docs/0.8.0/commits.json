@@ -1,0 +1,47 @@
+{
+  "base": "f6c2db4b13f65896734168205890c47458aa90bb",
+  "head": "3a94af755a4f91a11e1647e2b0583eb51332dff1",
+  "total": 8,
+  "commits": [
+    {
+      "sha": "d074c3e4cc8fe9ccd3bb81b3b0b95a0c85e866a8",
+      "message": "Allow glibc 2.38 hosts in Lavik Admin deployment checks (#601)\n\nThe v0.7.0 server and CLI binaries require GLIBC_2.38 across both package variants and architectures. Align the SSH preflight with that floor and document the runtime dependencies.",
+      "url": "https://github.com/eloqdata/lavik/commit/d074c3e4cc8fe9ccd3bb81b3b0b95a0c85e866a8"
+    },
+    {
+      "sha": "6f4d3039fa5a517bc843d3ca01cd3aa7ecaadb85",
+      "message": "Build a pinned static libxml2 for object listing and release packages (#602)",
+      "url": "https://github.com/eloqdata/lavik/commit/6f4d3039fa5a517bc843d3ca01cd3aa7ecaadb85"
+    },
+    {
+      "sha": "642f1a21ea81a0de33c6ea4c407d37303f46d049",
+      "message": "Bundle static NUMA, UUID and Azure DPDK drivers in standard packages (#603)\n\n* Bundle static NUMA, UUID and Azure DPDK drivers in standard packages\n\n* Use Bycorf #66 for static bypass dependencies and package notices\n\n* Pin Bycorf #67 to include the Ubuntu and Azure setup guide",
+      "url": "https://github.com/eloqdata/lavik/commit/642f1a21ea81a0de33c6ea4c407d37303f46d049"
+    },
+    {
+      "sha": "934553cd774965bd5b27ba5e37066fd7b4e2f6c4",
+      "message": "Clarify Lavik source builds and link pinned Bycorf prerequisites (#604)",
+      "url": "https://github.com/eloqdata/lavik/commit/934553cd774965bd5b27ba5e37066fd7b4e2f6c4"
+    },
+    {
+      "sha": "5aa75148e07736160fd8971f116ed8cfd45d1273",
+      "message": "Publish Lavik Admin separately from the Linux server archives (#605)\n\nBuild one Admin archive per architecture with Node and the minimal lavik-ctl. Keep the server asset names stable and verify all six downloads and checksums before publication.\n\nUse the demo image's Node runtime with a checksummed server download. Retain the tag and volume selection of existing demos.",
+      "url": "https://github.com/eloqdata/lavik/commit/5aa75148e07736160fd8971f116ed8cfd45d1273"
+    },
+    {
+      "sha": "d48ef58b2530491f4b077bc3af0d8d72bf3d3397",
+      "message": "Bump Lavik and Admin to 0.8.0 (#606)",
+      "url": "https://github.com/eloqdata/lavik/commit/d48ef58b2530491f4b077bc3af0d8d72bf3d3397"
+    },
+    {
+      "sha": "d9eeb1716e0d8f88449c6cbe8838e99cc4bda174",
+      "message": "Defer the Go toolchain check to builds and tests that use Go (#607)\n\nLet embedded applications, lavik and lavik-ctl configure without Go. Check the pinned toolchain when compiling the Raft archive or client fixtures and when running the Go test. Keep the launcher override available to packaging.\n\nAllow Ubuntu users to skip Go with --without-go and exclude unrelated targets from the default build when embedding Lavik.",
+      "url": "https://github.com/eloqdata/lavik/commit/d9eeb1716e0d8f88449c6cbe8838e99cc4bda174"
+    },
+    {
+      "sha": "3a94af755a4f91a11e1647e2b0583eb51332dff1",
+      "message": "Keep DPDK and SPDK out of lavik-meta in standard builds (#608)\n\nUse the kernel Bycorf target for the Meta executable and compile the control transport against its worker layout. Reuse the same runtime for both binaries in minimal builds. Mixed contract tests compile the Meta sources against the Data runtime to avoid combining incompatible worker layouts.",
+      "url": "https://github.com/eloqdata/lavik/commit/3a94af755a4f91a11e1647e2b0583eb51332dff1"
+    }
+  ]
+}

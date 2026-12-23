@@ -1,30 +1,57 @@
+import { displayExamples, type DisplayExamples } from "./examples";
 import { z } from "zod";
 import { readJson } from "../content/repository";
 import {
   catalogSchema,
   caseSchema,
   manualClients,
+  manualTitle,
   type CommandReport,
   type ClientReport,
 } from "../manual/repository";
 import {
   defaultDocVersion,
   stableDocVersions,
+  releases,
+  isStableDocVersion,
   type StableDocVersion,
 } from "./versions";
-import currentRelease from "../../content/docs/0.2.0/release.json";
-import currentDownloads from "../../content/docs/0.2.0/downloads.json";
 
-export const stableRelease = currentRelease;
-export const stableDownloads = currentDownloads;
+const artifact = z.object({
+  filename: z.string(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  url: z.string().url(),
+});
+const releaseSchema = z.object({
+  version: z.string(),
+  release: z.string(),
+  tag: z.string(),
+  commit: z.string(),
+  date: z.string(),
+  artifacts: z.object({ aarch64: artifact, x86_64: artifact }),
+});
+const downloadsSchema = z.object({
+  tag_name: z.string(),
+  published_at: z.string(),
+  prerelease: z.boolean(),
+  draft: z.boolean().optional(),
+  assets: z.array(
+    z.object({
+      name: z.string(),
+      digest: z.string(),
+      size: z.number(),
+      browser_download_url: z.string().url(),
+    }),
+  ),
+});
 export const stableReleaseFor = (
   version: StableDocVersion = defaultDocVersion,
-): typeof currentRelease =>
-  readJson(`content/docs/${version}/release.json`) as typeof currentRelease;
+) => releaseSchema.parse(readJson(`content/docs/${version}/release.json`));
 export const stableDownloadsFor = (
   version: StableDocVersion = defaultDocVersion,
-): typeof currentDownloads =>
-  readJson(`content/docs/${version}/downloads.json`) as typeof currentDownloads;
+) => downloadsSchema.parse(readJson(`content/docs/${version}/downloads.json`));
+export const stableRelease = stableReleaseFor();
+export const stableDownloads = stableDownloadsFor();
 const text = z
   .object({ en: z.string().min(1), "zh-CN": z.string().min(1) })
   .strict();
@@ -35,7 +62,16 @@ const block = z.discriminatedUnion("type", [
   z
     .object({
       type: z.literal("code"),
-      file: z.string().regex(/^verification\/docs\/0\.[12]\.0\/[a-z0-9./-]+$/),
+      file: z.string().refine((value) => {
+        const [root, section, version, ...file] = value.split("/");
+        return (
+          root === "verification" &&
+          section === "docs" &&
+          isStableDocVersion(version) &&
+          file.length > 0 &&
+          file.every((part) => /^[a-z0-9][a-z0-9.-]*$/.test(part))
+        );
+      }),
     })
     .strict(),
   z
@@ -65,34 +101,57 @@ const guide = z
       .min(1),
   })
   .strict();
+function checkedGuide(version: StableDocVersion) {
+  return guide.refine(
+    (g) =>
+      g.sections.every((section) =>
+        section.blocks.every(
+          (block) =>
+            block.type !== "code" ||
+            block.file.startsWith(`verification/docs/${version}/`),
+        ),
+      ),
+    "Snippet version mismatch",
+  );
+}
 export type StableGuide = z.infer<typeof guide>;
 export function stableGuides(version: StableDocVersion = defaultDocVersion) {
-  return z.array(guide).parse(readJson(`content/docs/${version}/guides.json`));
+  return z
+    .array(checkedGuide(version))
+    .parse(readJson(`content/docs/${version}/guides.json`));
 }
 export function stableReleaseNotes(
   version: StableDocVersion = defaultDocVersion,
 ) {
-  return guide.parse(readJson(`content/docs/${version}/release-notes.json`));
+  return checkedGuide(version).parse(
+    readJson(`content/docs/${version}/release-notes.json`),
+  );
 }
 export function stableCatalog(version: StableDocVersion = defaultDocVersion) {
   return catalogSchema
     .extend({ commands: z.array(catalogSchema.shape.commands.element).min(1) })
     .parse(readJson(`content/docs/${version}/catalog.json`));
 }
-export function stableCases(version: StableDocVersion = defaultDocVersion) {
+/** Historical manuals still carry their original case definitions and full reports. */
+export function archivedCases(version: Exclude<StableDocVersion, "0.8.0">) {
   return z
     .array(caseSchema)
     .parse(readJson(`content/docs/${version}/cases.json`));
 }
-export function stableCommandReport(
+export function stableExamples(
   version: StableDocVersion = defaultDocVersion,
-) {
-  return readJson(`evidence/docs/${version}/commands.json`) as CommandReport;
+): DisplayExamples {
+  if (version === "0.8.0")
+    return readJson(`content/docs/${version}/examples.json`) as DisplayExamples;
+  return displayExamples(
+    archivedCases(version),
+    readJson(`evidence/docs/${version}/commands.json`) as CommandReport,
+    readJson(`evidence/docs/${version}/clients.json`) as ClientReport,
+    true,
+  );
 }
-export function stableClientReport(
-  version: StableDocVersion = defaultDocVersion,
-) {
-  return readJson(`evidence/docs/${version}/clients.json`) as ClientReport;
+export function stableCases(version: StableDocVersion = defaultDocVersion) {
+  return stableExamples(version).commands;
 }
 export const stableGuideRoutes = (version?: StableDocVersion): string[] =>
   (version ? [version] : stableDocVersions).flatMap((v) =>
@@ -106,9 +165,12 @@ export function stablePackages(version: StableDocVersion = defaultDocVersion) {
     stableDownloads.prerelease
   )
     throw new Error(`Expected the stable ${stableRelease.tag} release`);
-  return (["minimal", "standard"] as const).flatMap((variant) =>
+  const variants = releases[version].separateAdmin
+    ? (["minimal", "standard", "admin"] as const)
+    : (["minimal", "standard"] as const);
+  return variants.flatMap((variant) =>
     (["x86_64", "aarch64"] as const).map((arch) => {
-      const filename = `lavik-${stableRelease.tag}-linux-${arch}${variant === "minimal" ? "-minimal" : ""}.tar.gz`;
+      const filename = `lavik-${variant === "admin" ? "admin-" : ""}${stableRelease.tag}-linux-${arch}${variant === "minimal" ? "-minimal" : ""}.tar.gz`;
       const asset = stableDownloads.assets.find((a) => a.name === filename);
       const checksum = stableDownloads.assets.find(
         (a) => a.name === `${filename}.sha256`,
@@ -124,6 +186,7 @@ export function stablePackages(version: StableDocVersion = defaultDocVersion) {
         throw new Error(`Invalid stable asset: ${filename}`);
       return {
         arch,
+        role: variant === "admin" ? "admin" : "server",
         variant,
         filename,
         url,
@@ -143,3 +206,19 @@ export const stableManualRoutes = (version?: StableDocVersion): string[] =>
     ...stableCases(v).map((c) => `docs/${v}/commands/${c.name.toLowerCase()}`),
     ...manualClients().map((c) => `docs/${v}/clients/${c.id}`),
   ]);
+
+/** Resolve command detail pages only from the selected release catalog. */
+export function stableManualTitle(
+  route: string,
+  locale: "en" | "zh-CN",
+  version: StableDocVersion,
+) {
+  const root = `docs/${version}/`;
+  if (!route.startsWith(root)) return;
+  const suffix = route.slice(root.length);
+  if (suffix.startsWith("commands/"))
+    return stableCatalog(version).commands.find(
+      (c) => "commands/" + c.name.toLowerCase() === suffix,
+    )?.name;
+  return manualTitle("docs/0.1.0/" + suffix, locale);
+}

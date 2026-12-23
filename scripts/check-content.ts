@@ -1,4 +1,5 @@
 import { benchmarkPublicationErrors } from "../packages/benchmarks/gate.ts";
+import { stableDocVersions } from "../packages/docs/versions.ts";
 import { stableDocumentationErrors } from "../packages/docs/gate.ts";
 import {
   articles,
@@ -12,7 +13,12 @@ import { manualPublicationErrors } from "../packages/manual/gate.ts";
 
 const failures: string[] = [];
 failures.push(...benchmarkPublicationErrors());
-failures.push(...manualPublicationErrors(), ...stableDocumentationErrors());
+failures.push(
+  ...manualPublicationErrors(),
+  ...stableDocVersions.flatMap((version) =>
+    stableDocumentationErrors({ version }),
+  ),
+);
 const pages = articles();
 const routes = new Set<string>();
 for (const source of sources) sourceText(source.id);

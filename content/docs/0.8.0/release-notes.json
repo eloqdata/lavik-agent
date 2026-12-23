@@ -1,0 +1,90 @@
+{
+  "id": "lavik-0-8-0",
+  "title": {
+    "en": "Lavik 0.8.0 release notes",
+    "zh-CN": "Lavik 0.8.0 版本说明"
+  },
+  "summary": {
+    "en": "Released December 22, 2026. Admin ships separately, server libraries are bundled and the Linux deployment check accepts glibc 2.38.",
+    "zh-CN": "2026 年 12 月 22 日发布。Admin 独立打包，服务端内置更多依赖，Linux 部署检查接受 glibc 2.38。"
+  },
+  "sources": [
+    "commits",
+    "docs/operations/building-and-packaging.md",
+    "admin/RELEASE-README.md",
+    "src/redis/command_table.cpp",
+    "tests/string_pin_e2e.py"
+  ],
+  "sections": [
+    {
+      "id": "changes",
+      "title": {
+        "en": "Changes since 0.7.0",
+        "zh-CN": "相较 0.7.0 的变更"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": {
+            "en": "The eight commits since v0.7.0 separate Admin from the Linux server archives. Both server variants bundle static libxml2. Standard also links NUMA and UUID statically and includes Azure DPDK drivers. lavik-meta excludes DPDK and SPDK. The build instructions pin Bycorf prerequisites and defer Go checks to targets that use Go.",
+            "zh-CN": "自 v0.7.0 起的 8 个提交将 Admin 从 Linux 服务端归档中独立出来。两种服务端包都静态链接 libxml2。Standard 还静态链接 NUMA 与 UUID，并包含 Azure DPDK 驱动。lavik-meta 不包含 DPDK 与 SPDK。构建文档固定了 Bycorf 依赖，只有使用 Go 的目标才检查 Go 工具链。"
+          }
+        },
+        {
+          "type": "link",
+          "text": {
+            "en": "Review all eight commits",
+            "zh-CN": "查看全部 8 个提交"
+          },
+          "href": "https://github.com/eloqdata/lavik/compare/v0.7.0...v0.8.0"
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "title": {
+        "en": "Moving from the 0.2.0 manual",
+        "zh-CN": "从 0.2.0 手册过渡"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": {
+            "en": "Update automation that expects ./lavik-admin beside ./lavik. Download Admin for the management machine and server archives for the target CPUs. Keep 0.2.0 APT, Docker and Compose instructions with their matching release. The published 0.2.0 benchmarks do not measure this build.",
+            "zh-CN": "若自动化流程假设 ./lavik-admin 与 ./lavik 位于同一目录，请调整流程。为管理机单独下载 Admin，为目标 CPU 选择服务端归档。APT、Docker 与 Compose 的 0.2.0 指南仅适用于对应旧版。已发布的 0.2.0 基准数据未测量此版本。"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": {
+            "en": "The 222 registered commands include Lavik extensions and rejection cases. LATENCY supports TRACE GET, SHOW and RESET. LAVIK.PIN, LAVIK.UNPIN and LAVIK.ISPINNED manage local String pins. The examples use an authenticated standalone server, RESP2 and explicit HELLO negotiation. Test your client’s authentication, options and routing in the target deployment before moving traffic.",
+            "zh-CN": "222 个注册命令包含 Lavik 扩展及拒绝用例。LATENCY 支持 TRACE GET、SHOW 和 RESET。LAVIK.PIN、LAVIK.UNPIN 和 LAVIK.ISPINNED 管理字符串在本节点的固定状态。示例在启用认证的独立实例上使用 RESP2 并显式测试 HELLO 协商。切流前应在目标部署中验证实际客户端的认证、参数与路由。"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": {
+            "en": "Keep a restorable copy of the original data and Meta and Admin state. Rehearse on fresh paths. Check client behavior, key counts, expiry, sampled values and restart before switching traffic. Quiesce writes during final validation. After writes reach the new deployment, reconcile them before returning to the old one. The examples do not establish mixed-version rolling upgrade or on-disk downgrade compatibility.",
+            "zh-CN": "保留可恢复的原始数据、Meta 和 Admin 状态，使用新目录演练。切流前核对客户端行为、键数、过期时间、抽样值与重启结果。最终校验时暂停写入。新部署接受写入后，回切前须先同步这些变更。示例未验证混合版本滚动升级或磁盘格式降级兼容性。"
+          }
+        },
+        {
+          "type": "link",
+          "text": {
+            "en": "Check compatibility",
+            "zh-CN": "核对兼容性"
+          },
+          "href": "/{locale}/docs/0.8.0/compatibility/"
+        },
+        {
+          "type": "link",
+          "text": {
+            "en": "Start a test instance",
+            "zh-CN": "启动测试实例"
+          },
+          "href": "/{locale}/docs/0.8.0/quick-start/"
+        }
+      ]
+    }
+  ]
+}

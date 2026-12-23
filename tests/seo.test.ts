@@ -7,10 +7,10 @@ import {
 } from "../packages/seo/site.ts";
 test("docs aliases and language alternatives identify the same canonical editions", () => {
   const m = pageMetadata("en", "docs");
-  assert.equal(m.alternates?.canonical, "https://lavik.dev/en/docs/0.2.0/");
+  assert.equal(m.alternates?.canonical, "https://lavik.dev/en/docs/0.8.0/");
   assert.equal(
     m.alternates?.languages?.["zh-CN"],
-    "https://lavik.dev/zh-CN/docs/0.2.0/",
+    "https://lavik.dev/zh-CN/docs/0.8.0/",
   );
 });
 test("previous metadata gaps have useful localized descriptions and complete previews", () => {
@@ -42,7 +42,7 @@ test("article markup matches visible metadata without inventing publication date
 
 test("documentation metadata identifies only its selected release", () => {
   for (const locale of ["en", "zh-CN"] as const)
-    for (const version of ["0.2.0", "0.1.0", "0.1.0-beta.1"]) {
+    for (const version of ["0.8.0", "0.2.0", "0.1.0", "0.1.0-beta.1"]) {
       const info = pageInfo(locale, `docs/${version}`);
       assert.ok(info.title.includes(`Lavik ${version}`), info.title);
       assert.ok(

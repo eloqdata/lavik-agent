@@ -1,0 +1,1778 @@
+{
+  "commands": [
+    {
+      "name": "ADDREPLICAOF",
+      "group": "server",
+      "scope": "rejection-only",
+      "transcript": "# connection: default\n> ADDREPLICAOF NO ONE\n{\"error\":\"ERR ADDREPLICAOF does not accept NO ONE\"}"
+    },
+    {
+      "name": "APPEND",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> APPEND greeting world\n10"
+    },
+    {
+      "name": "AUTH",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> AUTH manual-test-only\n\"OK\""
+    },
+    {
+      "name": "BGSAVE",
+      "group": "server",
+      "scope": "background-start",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> BGSAVE\n\"Background saving started\""
+    },
+    {
+      "name": "BITCOUNT",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> BITCOUNT bits\n1"
+    },
+    {
+      "name": "BITFIELD",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> BITFIELD bits INCRBY u4 0 1 GET u4 0\n[5,5]"
+    },
+    {
+      "name": "BITFIELD_RO",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> BITFIELD_RO bits GET u4 0\n[4]"
+    },
+    {
+      "name": "BITOP",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET left A\n\"OK\"\n# connection: default\n> SET right B\n\"OK\"\n# connection: default\n> BITOP OR union left right\n1\n# connection: default\n> GET union\n\"C\""
+    },
+    {
+      "name": "BITPOS",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> BITPOS bits 1\n1"
+    },
+    {
+      "name": "BLMOVE",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> BLMOVE queue destination LEFT RIGHT 0.1\n\"a\"\n# connection: default\n> BLMOVE missing-list destination LEFT RIGHT 0.1\nnull"
+    },
+    {
+      "name": "BLMPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> BLMPOP 0.1 1 queue LEFT COUNT 2\n[\"queue\",[\"a\",\"b\"]]\n# connection: default\n> BLMPOP 0.1 1 missing-list LEFT COUNT 2\nnull"
+    },
+    {
+      "name": "BLPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> BLPOP queue 0.1\n[\"queue\",\"a\"]\n# connection: default\n> BLPOP missing-list 0.1\nnull"
+    },
+    {
+      "name": "BRPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> BRPOP queue 0.1\n[\"queue\",\"c\"]\n# connection: default\n> BRPOP missing-list 0.1\nnull"
+    },
+    {
+      "name": "BRPOPLPUSH",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> BRPOPLPUSH queue destination 0.1\n\"c\"\n# connection: default\n> BRPOPLPUSH missing-list destination 0.1\nnull"
+    },
+    {
+      "name": "BZMPOP",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> BZMPOP 0.1 1 scores MIN COUNT 2\n[\"scores\",[[\"a\",\"1\"],[\"b\",\"2\"]]]\n# connection: default\n> BZMPOP 0.1 1 missing-zset MIN COUNT 2\nnull"
+    },
+    {
+      "name": "BZPOPMAX",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> BZPOPMAX scores 0.1\n[\"scores\",\"b\",\"2\"]\n# connection: default\n> BZPOPMAX missing-zset 0.1\nnull"
+    },
+    {
+      "name": "BZPOPMIN",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> BZPOPMIN scores 0.1\n[\"scores\",\"a\",\"1\"]\n# connection: default\n> BZPOPMIN missing-zset 0.1\nnull"
+    },
+    {
+      "name": "CLIENT",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> CLIENT SETNAME manual\n\"OK\"\n# connection: default\n> CLIENT GETNAME\n\"manual\"\n# connection: default\n> CLIENT ID\n20\n# connection: default\n> CLIENT SETINFO LIB-NAME lavik-manual\n\"OK\"\n# connection: default\n> CLIENT TRACKING ON\n{\"error\":\"ERR unknown subcommand or wrong number of arguments for 'CLIENT'\"}"
+    },
+    {
+      "name": "CLUSTER",
+      "group": "server",
+      "scope": "standalone-control",
+      "transcript": "# connection: default\n> CLUSTER KEYSLOT foo\n12182"
+    },
+    {
+      "name": "COMMAND",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> COMMAND COUNT\n222\n# connection: default\n> COMMAND INFO get\n{\"error\":\"ERR unknown subcommand or wrong number of arguments for 'command'\"}\n# connection: default\n> COMMAND GETKEYS MGET one two\n[\"one\",\"two\"]"
+    },
+    {
+      "name": "CONFIG",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> CONFIG GET maxclients\n[\"maxclients\",\"10000\"]\n# connection: default\n> CONFIG SET maxclients 9999\n\"OK\"\n# connection: default\n> CONFIG GET maxclients\n[\"maxclients\",\"9999\"]\n# connection: default\n> CONFIG SET maxclients 10000\n\"OK\"\n# connection: default\n> CONFIG RESETSTAT\n\"OK\""
+    },
+    {
+      "name": "COPY",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> COPY sample copied\n1"
+    },
+    {
+      "name": "DBSIZE",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> DBSIZE\n1"
+    },
+    {
+      "name": "DECR",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET counter 10\n\"OK\"\n# connection: default\n> DECR counter\n9\n# connection: default\n> GET counter\n\"9\""
+    },
+    {
+      "name": "DECRBY",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET counter 10\n\"OK\"\n# connection: default\n> DECRBY counter 3\n7\n# connection: default\n> GET counter\n\"7\""
+    },
+    {
+      "name": "DEFRAG",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> DEFRAG STATUS\n\"paused=0 max_active_per_device=8 block_sleep_ms=0 record_sleep_us=0 active_total=0 pending_total=0\"\n# connection: default\n> DEFRAG PAUSE\n\"OK\"\n# connection: default\n> DEFRAG STATUS\n\"paused=1 max_active_per_device=8 block_sleep_ms=0 record_sleep_us=0 active_total=0 pending_total=0\"\n# connection: default\n> DEFRAG RESUME\n\"OK\""
+    },
+    {
+      "name": "DEL",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> DEL sample\n1"
+    },
+    {
+      "name": "DISCARD",
+      "group": "transactions",
+      "scope": "example",
+      "transcript": "# connection: default\n> MULTI\n\"OK\"\n# connection: default\n> SET sample value\n\"QUEUED\"\n# connection: default\n> DISCARD\n\"OK\"\n# connection: default\n> GET sample\nnull"
+    },
+    {
+      "name": "DUMP",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> DUMP sample\n{\"base64\":\"AAV2YWx1ZQsA6Cl8Szw1cuc=\",\"bytes\":17}\n# Capture these exact bytes as payload.\n# connection: default\n> RESTORE restored 0 <captured:payload>\n\"OK\"\n# connection: default\n> GET restored\n\"value\"",
+      "capture": true
+    },
+    {
+      "name": "ECHO",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> ECHO hello\n\"hello\""
+    },
+    {
+      "name": "EVAL",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EVAL \"return redis.call('GET', KEYS[1])\" 1 sample\n\"value\""
+    },
+    {
+      "name": "EVALSHA",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> SCRIPT LOAD \"return redis.call('GET', KEYS[1])\"\n\"d3c21d0c2b9ca22f82737626a27bcaf5d288f99f\"\n# connection: default\n> EVALSHA d3c21d0c2b9ca22f82737626a27bcaf5d288f99f 1 sample\n\"value\""
+    },
+    {
+      "name": "EVALSHA_RO",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> SCRIPT LOAD \"return redis.call('GET', KEYS[1])\"\n\"d3c21d0c2b9ca22f82737626a27bcaf5d288f99f\"\n# connection: default\n> EVALSHA_RO d3c21d0c2b9ca22f82737626a27bcaf5d288f99f 1 sample\n\"value\""
+    },
+    {
+      "name": "EVAL_RO",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EVAL_RO \"return redis.call('GET', KEYS[1])\" 1 sample\n\"value\""
+    },
+    {
+      "name": "EXEC",
+      "group": "transactions",
+      "scope": "example",
+      "transcript": "# connection: default\n> MULTI\n\"OK\"\n# connection: default\n> SET sample value\n\"QUEUED\"\n# connection: default\n> GET sample\n\"QUEUED\"\n# connection: default\n> EXEC\n[\"OK\",\"value\"]"
+    },
+    {
+      "name": "EXISTS",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EXISTS sample missing\n1"
+    },
+    {
+      "name": "EXPIRE",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EXPIRE sample 60\n1\n# connection: default\n> PTTL sample\n60000"
+    },
+    {
+      "name": "EXPIREAT",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EXPIREAT sample 4102444800\n1\n# connection: default\n> EXPIRETIME sample\n4102444800"
+    },
+    {
+      "name": "EXPIRETIME",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> EXPIRETIME sample\n-1\n# connection: default\n> EXPIRETIME missing\n-2"
+    },
+    {
+      "name": "FCALL",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> FUNCTION FLUSH\n\"OK\"\n# connection: default\n> FUNCTION LOAD \"#!lua name=manual\\nredis.register_function{function_name='read_value', callback=function(keys,args) return redis.call('GET',keys[1]) end, flags={'no-writes'}}\"\n\"manual\"\n# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> fcall read_value 1 sample\n\"value\""
+    },
+    {
+      "name": "FCALL_RO",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> FUNCTION FLUSH\n\"OK\"\n# connection: default\n> FUNCTION LOAD \"#!lua name=manual\\nredis.register_function{function_name='read_value', callback=function(keys,args) return redis.call('GET',keys[1]) end, flags={'no-writes'}}\"\n\"manual\"\n# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> fcall_ro read_value 1 sample\n\"value\""
+    },
+    {
+      "name": "FLUSHALL",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> FLUSHALL\n\"OK\"\n# connection: default\n> DBSIZE\n0"
+    },
+    {
+      "name": "FLUSHDB",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> FLUSHDB\n\"OK\"\n# connection: default\n> DBSIZE\n0"
+    },
+    {
+      "name": "FUNCTION",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> FUNCTION FLUSH\n\"OK\"\n# connection: default\n> FUNCTION LOAD \"#!lua name=manual\\nredis.register_function{function_name='read_value', callback=function(keys,args) return redis.call('GET',keys[1]) end, flags={'no-writes'}}\"\n\"manual\"\n# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> FUNCTION LIST\n[[\"library_name\",\"manual\",\"engine\",\"LUA\",\"functions\",[[\"name\",\"read_value\",\"description\",null,\"flags\",[\"no-writes\"]]]]]\n# connection: default\n> FUNCTION DUMP\n{\"base64\":\"9UCdIyFsdWEgbmFtZT1tYW51YWwKcmVkaXMucmVnaXN0ZXJfZnVuY3Rpb257ZnVuY3Rpb25fbmFtZT0ncmVhZF92YWx1ZScsIGNhbGxiYWNrPWZ1bmN0aW9uKGtleXMsYXJncykgcmV0dXJuIHJlZGlzLmNhbGwoJ0dFVCcsa2V5c1sxXSkgZW5kLCBmbGFncz17J25vLXdyaXRlcyd9fQsAJws2BkRcHfQ=\",\"bytes\":170}\n# Capture these exact bytes as libraries.\n# connection: default\n> FUNCTION FLUSH\n\"OK\"\n# connection: default\n> FUNCTION RESTORE <captured:libraries>\n\"OK\"\n# connection: default\n> FCALL read_value 1 sample\n\"value\"\n# connection: default\n> FUNCTION DELETE manual\n\"OK\"",
+      "capture": true
+    },
+    {
+      "name": "GEOADD",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEOADD places 15.087269 37.502669 Catania\n1"
+    },
+    {
+      "name": "GEODIST",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEODIST places Palermo Palermo km\n\"0.0000\""
+    },
+    {
+      "name": "GEOHASH",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEOHASH places Palermo\n[\"sqc8b49rny0\"]"
+    },
+    {
+      "name": "GEOPOS",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEOPOS places Palermo\n[[\"13.36138933897018433\",\"38.11555639549629859\"]]"
+    },
+    {
+      "name": "GEORADIUS",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEORADIUS places 13.361389 38.115556 1 km\n[\"Palermo\"]"
+    },
+    {
+      "name": "GEORADIUSBYMEMBER",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEORADIUSBYMEMBER places Palermo 1 km\n[\"Palermo\"]"
+    },
+    {
+      "name": "GEORADIUSBYMEMBER_RO",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEORADIUSBYMEMBER_RO places Palermo 1 km\n[\"Palermo\"]"
+    },
+    {
+      "name": "GEORADIUS_RO",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEORADIUS_RO places 13.361389 38.115556 1 km\n[\"Palermo\"]"
+    },
+    {
+      "name": "GEOSEARCH",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEOSEARCH places FROMMEMBER Palermo BYRADIUS 1 km\n[\"Palermo\"]"
+    },
+    {
+      "name": "GEOSEARCHSTORE",
+      "group": "geospatial",
+      "scope": "example",
+      "transcript": "# connection: default\n> GEOADD places 13.361389 38.115556 Palermo\n1\n# connection: default\n> GEOSEARCHSTORE result places FROMMEMBER Palermo BYRADIUS 1 km\n1"
+    },
+    {
+      "name": "GET",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> GET greeting\n\"hello\""
+    },
+    {
+      "name": "GETBIT",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> GETBIT bits 1\n1"
+    },
+    {
+      "name": "GETDEL",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> GETDEL greeting\n\"hello\"\n# connection: default\n> GET greeting\nnull"
+    },
+    {
+      "name": "GETEX",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> GETEX greeting EX 60\n\"hello\"\n# connection: default\n> PTTL greeting\n60000"
+    },
+    {
+      "name": "GETRANGE",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> GETRANGE greeting 1 3\n\"ell\""
+    },
+    {
+      "name": "GETSET",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> GETSET greeting world\n\"hello\""
+    },
+    {
+      "name": "HDEL",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HDEL user name\n1"
+    },
+    {
+      "name": "HELLO",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> HELLO 3\n{\"server\":\"lavik\",\"version\":\"0.8.0\",\"proto\":3,\"id\":64,\"mode\":\"standalone\",\"role\":\"master\",\"modules\":[]}\n# connection: default\n> PING\n\"PONG\"\n# connection: default\n> HELLO 2\n[\"server\",\"lavik\",\"version\",\"0.8.0\",\"proto\",2,\"id\",64,\"mode\",\"standalone\",\"role\",\"master\",\"modules\",[]]"
+    },
+    {
+      "name": "HEXISTS",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HEXISTS user name\n1"
+    },
+    {
+      "name": "HGET",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HGET user name\n\"Ada\""
+    },
+    {
+      "name": "HGETALL",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HGETALL user\n[\"name\",\"Ada\"]"
+    },
+    {
+      "name": "HINCRBY",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HINCRBY user visits 2\n2"
+    },
+    {
+      "name": "HINCRBYFLOAT",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HINCRBYFLOAT user score 0.5\n\"0.5\""
+    },
+    {
+      "name": "HKEYS",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HKEYS user\n[\"name\"]"
+    },
+    {
+      "name": "HLEN",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HLEN user\n1"
+    },
+    {
+      "name": "HMGET",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HMGET user name missing\n[\"Ada\",null]"
+    },
+    {
+      "name": "HMSET",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HMSET user name Bob\n\"OK\""
+    },
+    {
+      "name": "HRANDFIELD",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HRANDFIELD user\n\"name\""
+    },
+    {
+      "name": "HSCAN",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HSCAN user 0\n[\"0\",[\"name\",\"Ada\"]]"
+    },
+    {
+      "name": "HSET",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HSET user name Bob city Paris\n1"
+    },
+    {
+      "name": "HSETNX",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HSETNX user city Paris\n1"
+    },
+    {
+      "name": "HSTRLEN",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HSTRLEN user name\n3"
+    },
+    {
+      "name": "HVALS",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> HVALS user\n[\"Ada\"]"
+    },
+    {
+      "name": "INCR",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET counter 10\n\"OK\"\n# connection: default\n> INCR counter\n11\n# connection: default\n> GET counter\n\"11\""
+    },
+    {
+      "name": "INCRBY",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET counter 10\n\"OK\"\n# connection: default\n> INCRBY counter 3\n13\n# connection: default\n> GET counter\n\"13\""
+    },
+    {
+      "name": "INCRBYFLOAT",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET counter 10\n\"OK\"\n# connection: default\n> INCRBYFLOAT counter 0.5\n\"10.5\"\n# connection: default\n> GET counter\n\"10.5\""
+    },
+    {
+      "name": "INFO",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> INFO server\n\"# Server\\r\\nlavik_version:0.8.0\\r\\nredis_mode:standalone\\r\\nprocess_id:11\\r\\nrun_id:50cb368ae97b3851b316bade9cda197e79ee3f71\\r\\ntcp_port:6379\\r\\nworker_threads:2\\r\\nuptime_in_seconds:1\\r\\n\\r\\n\"\n# connection: default\n> INFO replication\n\"# Replication\\r\\nrole:master\\r\\nlavik_replication_observation_available:1\\r\\nlavik_replication_native_following:0\\r\\nlavik_replication_population_ready:1\\r\\nlavik_replication_catalog_ready:1\\r\\nlavik_replication_loading:0\\r\\nlavik_replication_waiting:0\\r\\nlavik_replication_wait_reason:none\\r\\nlavik_replication_full_promotion_complete:unavailable\\r\\nlavik_replication_loading_no_progress_seconds:0\\r\\nlavik_replication_failure_reason:\\r\\nlavik_replication_progress_flows:0\\r\\nlavik_replication_last_full_available:0\\r\\nlavik_replication_state:master\\r\\nlavik_replication_failed_stopped:0\\r\\nlavik_replication_role_epoch:0\\r\\nlavik_replication_group_id:05b6849eb4dc96abf8273d5de3ba676133b0e9f8\\r\\nlavik_replication_boot_id:23be6c5c71e123b5d95976d54a614e40212ef4a0\\r\\nlavik_replica_incarnation:23f1cfdb49bcd29a6b33609866ae6e5591f070e9\\r\\nlavik_function_catalog_generation:9\\r\\nlavik_function_catalog_crc64:0\\r\\nmaster_replid:8a108633f991c0c34cdbf90f9e09f98a7c1da4e1\\r\\nmaster_replid2:0000000000000000000000000000000000000000\\r\\nredis_export_active:0\\r\\nredis_export_session_id:0\\r\\nredis_export_group_id:\\r\\nredis_export_node_id:\\r\\nredis_export_boot_id:\\r\\nredis_export_term:0\\r\\nredis_export_generation:0\\r\\nredis_export_disk_capacity:0\\r\\nredis_export_history_id:\\r\\nredis_export_phase:inactive\\r\\nredis_export_offset:1\\r\\nredis_export_source_next_lsns:\\r\\nredis_export_sent_next_lsns:\\r\\nmaster_repl_offset:0\\r\\nsecond_repl_offset:-1\\r\\nlavik_full_sync_sessions:0\\r\\nconnected_slaves:0\\r\\n\\r\\n\""
+    },
+    {
+      "name": "KEYS",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> KEYS sam*\n[\"sample\"]"
+    },
+    {
+      "name": "LASTSAVE",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> SAVE\n\"OK\"\n# connection: default\n> LASTSAVE\n1798025334"
+    },
+    {
+      "name": "LATENCY",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> LATENCY TRACE RESET\n\"OK\"\n# connection: default\n> LATENCY TRACE GET 1\n[]\n# connection: default\n> LATENCY TRACE SHOW 0\n{\"error\":\"ERR invalid trace count or ID\"}\n# connection: default\n> LATENCY LATEST\n{\"error\":\"ERR use LATENCY TRACE GET [count], SHOW id, or RESET\"}"
+    },
+    {
+      "name": "LAVIK.HREPLACE",
+      "group": "hashes",
+      "scope": "example",
+      "transcript": "# connection: default\n> HSET user name Ada\n1\n# connection: default\n> LAVIK.HREPLACE user city Paris\n\"OK\"\n# connection: default\n> HGETALL user\n[\"city\",\"Paris\"]\n# connection: default\n> LAVIK.HREPLACE missing field value\nnull\n# connection: default\n> SET text value\n\"OK\"\n# connection: default\n> LAVIK.HREPLACE text field value\n{\"error\":\"WRONGTYPE Operation against a key holding the wrong kind of value\"}\n# connection: default\n> PEXPIREAT user 4102444800000\n1\n# connection: default\n> LAVIK.HREPLACE user city Rome\n\"OK\"\n# connection: default\n> PEXPIRETIME user\n4102444800000"
+    },
+    {
+      "name": "LAVIK.ISPINNED",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> LAVIK.ISPINNED sample\n0\n# connection: default\n> SET sample warm-value\n\"OK\"\n# connection: default\n> LAVIK.PIN sample\n1\n# connection: default\n> LAVIK.ISPINNED sample\n1\n# connection: default\n> DEL sample\n1\n# connection: default\n> LAVIK.ISPINNED sample\n0\n# connection: default\n> LAVIK.ISPINNED sample extra\n{\"error\":\"ERR wrong number of arguments for 'lavik.ispinned' command\"}"
+    },
+    {
+      "name": "LAVIK.PIN",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> LAVIK.PIN absent\n0\n# connection: default\n> HSET hash f v\n1\n# connection: default\n> LAVIK.PIN hash\n{\"error\":\"WRONGTYPE Operation against a key holding the wrong kind of value\"}\n# connection: default\n> SET sample warm-value\n\"OK\"\n# connection: default\n> LAVIK.PIN sample\n1\n# connection: default\n> LAVIK.PIN sample\n0"
+    },
+    {
+      "name": "LAVIK.REPLICAOF",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> LAVIK.REPLICAOF NO ONE\n\"OK\""
+    },
+    {
+      "name": "LAVIK.UNPIN",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample warm-value\n\"OK\"\n# connection: default\n> LAVIK.PIN sample\n1\n# connection: default\n> LAVIK.UNPIN sample\n1\n# connection: default\n> LAVIK.UNPIN sample\n0\n# connection: default\n> GET sample\n\"warm-value\"\n# connection: default\n> LAVIK.UNPIN\n{\"error\":\"ERR wrong number of arguments for 'lavik.unpin' command\"}"
+    },
+    {
+      "name": "LCS",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> MSET first hello second cello\n\"OK\"\n# connection: default\n> LCS first second\n\"ello\""
+    },
+    {
+      "name": "LINDEX",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LINDEX queue 1\n\"b\""
+    },
+    {
+      "name": "LINSERT",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LINSERT queue BEFORE b z\n4"
+    },
+    {
+      "name": "LLEN",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LLEN queue\n3"
+    },
+    {
+      "name": "LMOVE",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LMOVE queue destination LEFT RIGHT\n\"a\""
+    },
+    {
+      "name": "LMPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LMPOP 1 queue LEFT COUNT 2\n[\"queue\",[\"a\",\"b\"]]"
+    },
+    {
+      "name": "LPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LPOP queue\n\"a\""
+    },
+    {
+      "name": "LPOS",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LPOS queue b\n1"
+    },
+    {
+      "name": "LPUSH",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LPUSH queue z\n4"
+    },
+    {
+      "name": "LPUSHX",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LPUSHX queue z\n4"
+    },
+    {
+      "name": "LRANGE",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LRANGE queue 0 -1\n[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "name": "LREM",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LREM queue 1 b\n1"
+    },
+    {
+      "name": "LSET",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LSET queue 1 z\n\"OK\""
+    },
+    {
+      "name": "LTRIM",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> LTRIM queue 0 1\n\"OK\""
+    },
+    {
+      "name": "MGET",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> MSET one 1 two 2\n\"OK\"\n# connection: default\n> MGET one missing two\n[\"1\",null,\"2\"]"
+    },
+    {
+      "name": "MONITOR",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: monitor\n> MONITOR\n\"OK\"\n# connection: default\n> SET observed value\n\"OK\"\n# connection: monitor\n# receive pushed message\n\"1798025334.784054 [0 127.0.0.1:37592] \\\"SET\\\" \\\"observed\\\" \\\"value\\\"\""
+    },
+    {
+      "name": "MSET",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> MSET one 1 two 2\n\"OK\"\n# connection: default\n> MGET one two\n[\"1\",\"2\"]"
+    },
+    {
+      "name": "MSETNX",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> MSETNX one 1 two 2\n1\n# connection: default\n> MSETNX two changed three 3\n0\n# connection: default\n> MGET one two three\n[\"1\",\"2\",null]"
+    },
+    {
+      "name": "MULTI",
+      "group": "transactions",
+      "scope": "example",
+      "transcript": "# connection: default\n> MULTI\n\"OK\"\n# connection: default\n> SET sample value\n\"QUEUED\"\n# connection: default\n> GET sample\n\"QUEUED\"\n# connection: default\n> EXEC\n[\"OK\",\"value\"]"
+    },
+    {
+      "name": "PERSIST",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value EX 60\n\"OK\"\n# connection: default\n> PERSIST sample\n1\n# connection: default\n> TTL sample\n-1"
+    },
+    {
+      "name": "PEXPIRE",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> PEXPIRE sample 60000\n1\n# connection: default\n> PTTL sample\n60000"
+    },
+    {
+      "name": "PEXPIREAT",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> PEXPIREAT sample 4102444800000\n1\n# connection: default\n> EXPIRETIME sample\n4102444800"
+    },
+    {
+      "name": "PEXPIRETIME",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> PEXPIRETIME sample\n-1\n# connection: default\n> PEXPIRETIME missing\n-2"
+    },
+    {
+      "name": "PING",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> PING\n\"PONG\""
+    },
+    {
+      "name": "PSETEX",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> PSETEX greeting 60000 world\n\"OK\"\n# connection: default\n> PTTL greeting\n60000"
+    },
+    {
+      "name": "PSUBSCRIBE",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> PSUBSCRIBE news.*\n[\"psubscribe\",\"news.*\",1]\n# connection: default\n> PUBLISH news.one hello\n1\n# connection: subscriber\n# receive pushed message\n[\"pmessage\",\"news.*\",\"news.one\",\"hello\"]\n# connection: subscriber\n> PUNSUBSCRIBE news.*\n[\"punsubscribe\",\"news.*\",0]"
+    },
+    {
+      "name": "PTTL",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> PTTL sample\n-1\n# connection: default\n> PTTL missing\n-2"
+    },
+    {
+      "name": "PUBLISH",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> SUBSCRIBE updates\n[\"subscribe\",\"updates\",1]\n# connection: default\n> PUBSUB NUMSUB updates\n[\"updates\",1]\n# connection: default\n> PUBLISH updates hello\n1\n# connection: subscriber\n# receive pushed message\n[\"message\",\"updates\",\"hello\"]\n# connection: subscriber\n> UNSUBSCRIBE updates\n[\"unsubscribe\",\"updates\",0]"
+    },
+    {
+      "name": "PUBSUB",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> SUBSCRIBE updates\n[\"subscribe\",\"updates\",1]\n# connection: default\n> PUBSUB NUMSUB updates\n[\"updates\",1]\n# connection: default\n> PUBLISH updates hello\n1\n# connection: subscriber\n# receive pushed message\n[\"message\",\"updates\",\"hello\"]\n# connection: subscriber\n> UNSUBSCRIBE updates\n[\"unsubscribe\",\"updates\",0]"
+    },
+    {
+      "name": "PUNSUBSCRIBE",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> PSUBSCRIBE news.*\n[\"psubscribe\",\"news.*\",1]\n# connection: default\n> PUBLISH news.one hello\n1\n# connection: subscriber\n# receive pushed message\n[\"pmessage\",\"news.*\",\"news.one\",\"hello\"]\n# connection: subscriber\n> PUNSUBSCRIBE news.*\n[\"punsubscribe\",\"news.*\",0]"
+    },
+    {
+      "name": "QUIT",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> QUIT\n\"OK\""
+    },
+    {
+      "name": "RANDOMKEY",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> RANDOMKEY\n\"sample\""
+    },
+    {
+      "name": "READONLY",
+      "group": "server",
+      "scope": "standalone-control",
+      "transcript": "# connection: default\n> READONLY\n\"OK\""
+    },
+    {
+      "name": "READWRITE",
+      "group": "server",
+      "scope": "standalone-control",
+      "transcript": "# connection: default\n> READWRITE\n\"OK\""
+    },
+    {
+      "name": "RENAME",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> RENAME sample renamed\n\"OK\""
+    },
+    {
+      "name": "RENAMENX",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> RENAMENX sample renamed\n1"
+    },
+    {
+      "name": "REPLICAOF",
+      "group": "server",
+      "scope": "standalone-control",
+      "transcript": "# connection: default\n> REPLICAOF NO ONE\n\"OK\"\n# connection: default\n> ROLE\n[\"master\",0,[]]"
+    },
+    {
+      "name": "RESET",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> RESET\n\"RESET\""
+    },
+    {
+      "name": "RESTORE",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> DUMP sample\n{\"base64\":\"AAV2YWx1ZQsA6Cl8Szw1cuc=\",\"bytes\":17}\n# Capture these exact bytes as payload.\n# connection: default\n> RESTORE restored 0 <captured:payload>\n\"OK\"\n# connection: default\n> GET restored\n\"value\"",
+      "capture": true
+    },
+    {
+      "name": "ROLE",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> ROLE\n[\"master\",0,[]]"
+    },
+    {
+      "name": "RPOP",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> RPOP queue\n\"c\""
+    },
+    {
+      "name": "RPOPLPUSH",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> RPOPLPUSH queue destination\n\"c\""
+    },
+    {
+      "name": "RPUSH",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> RPUSH queue z\n4"
+    },
+    {
+      "name": "RPUSHX",
+      "group": "lists",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH queue a b c\n3\n# connection: default\n> RPUSHX queue z\n4"
+    },
+    {
+      "name": "SADD",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SADD team b\n1"
+    },
+    {
+      "name": "SAVE",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> SAVE\n\"OK\"\n# connection: default\n> LASTSAVE\n1798025335"
+    },
+    {
+      "name": "SCAN",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# default: SCAN cursor loop (64 requests)\n> SCAN 0 MATCH sam* COUNT 1000\n[\"288230376151711744\",[]]\n# Continue with each returned cursor until it is \"0\".\n# 62 intermediate replies omitted.\n> SCAN 18158513697557839872 MATCH sam* COUNT 1000\n[\"0\",[]]\n# Combined keys: [\"sample\"]"
+    },
+    {
+      "name": "SCARD",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SCARD team\n1"
+    },
+    {
+      "name": "SCRIPT",
+      "group": "scripting",
+      "scope": "example",
+      "transcript": "# connection: default\n> SCRIPT LOAD \"return redis.call('GET', KEYS[1])\"\n\"d3c21d0c2b9ca22f82737626a27bcaf5d288f99f\"\n# connection: default\n> SCRIPT EXISTS d3c21d0c2b9ca22f82737626a27bcaf5d288f99f\n[1]\n# connection: default\n> SCRIPT FLUSH\n\"OK\"\n# connection: default\n> SCRIPT EXISTS d3c21d0c2b9ca22f82737626a27bcaf5d288f99f\n[0]"
+    },
+    {
+      "name": "SDIFF",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SDIFF team other\n[\"a\"]"
+    },
+    {
+      "name": "SDIFFSTORE",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SDIFFSTORE result team other\n1"
+    },
+    {
+      "name": "SELECT",
+      "group": "connection",
+      "scope": "example",
+      "transcript": "# connection: default\n> SELECT 0\n\"OK\""
+    },
+    {
+      "name": "SET",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> SET greeting world NX\nnull\n# connection: default\n> SET fresh world NX EX 60\n\"OK\"\n# connection: default\n> GET fresh\n\"world\"\n# connection: default\n> SET fresh changed XX GET\n\"world\"\n# connection: default\n> GET fresh\n\"changed\""
+    },
+    {
+      "name": "SETBIT",
+      "group": "bitmaps",
+      "scope": "example",
+      "transcript": "# connection: default\n> SETBIT bits 1 1\n0\n# connection: default\n> SETBIT bits 1 0\n1"
+    },
+    {
+      "name": "SETEX",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> SETEX greeting 60 world\n\"OK\"\n# connection: default\n> PTTL greeting\n60000"
+    },
+    {
+      "name": "SETNX",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> SETNX greeting world\n0\n# connection: default\n> SETNX fresh world\n1\n# connection: default\n> GET fresh\n\"world\""
+    },
+    {
+      "name": "SETRANGE",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> SETRANGE greeting 0 H\n5"
+    },
+    {
+      "name": "SINTER",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SINTER team other\n[]"
+    },
+    {
+      "name": "SINTERCARD",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SINTERCARD 2 team other\n0"
+    },
+    {
+      "name": "SINTERSTORE",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SINTERSTORE result team other\n0"
+    },
+    {
+      "name": "SISMEMBER",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SISMEMBER team a\n1"
+    },
+    {
+      "name": "SLAVEOF",
+      "group": "server",
+      "scope": "standalone-control",
+      "transcript": "# connection: default\n> SLAVEOF NO ONE\n\"OK\"\n# connection: default\n> ROLE\n[\"master\",0,[]]"
+    },
+    {
+      "name": "SLOWLOG",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> SLOWLOG RESET\n\"OK\"\n# connection: default\n> SLOWLOG LEN\n0\n# connection: default\n> SLOWLOG GET 1\n[]"
+    },
+    {
+      "name": "SMEMBERS",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SMEMBERS team\n[\"a\"]"
+    },
+    {
+      "name": "SMISMEMBER",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SMISMEMBER team a b\n[1,0]"
+    },
+    {
+      "name": "SMOVE",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SMOVE team other a\n1"
+    },
+    {
+      "name": "SORT",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH numbers 3 1 2\n3\n# connection: default\n> sort numbers\n[\"1\",\"2\",\"3\"]"
+    },
+    {
+      "name": "SORT_RO",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> RPUSH numbers 3 1 2\n3\n# connection: default\n> sort_ro numbers\n[\"1\",\"2\",\"3\"]"
+    },
+    {
+      "name": "SPOP",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SPOP team\n\"a\""
+    },
+    {
+      "name": "SRANDMEMBER",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SRANDMEMBER team\n\"a\""
+    },
+    {
+      "name": "SREM",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SREM team a\n1"
+    },
+    {
+      "name": "SSCAN",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SSCAN team 0\n[\"0\",[\"a\"]]"
+    },
+    {
+      "name": "STRLEN",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> STRLEN greeting\n5"
+    },
+    {
+      "name": "SUBSCRIBE",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> SUBSCRIBE updates\n[\"subscribe\",\"updates\",1]\n# connection: default\n> PUBSUB NUMSUB updates\n[\"updates\",1]\n# connection: default\n> PUBLISH updates hello\n1\n# connection: subscriber\n# receive pushed message\n[\"message\",\"updates\",\"hello\"]\n# connection: subscriber\n> UNSUBSCRIBE updates\n[\"unsubscribe\",\"updates\",0]"
+    },
+    {
+      "name": "SUBSTR",
+      "group": "strings",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET greeting hello\n\"OK\"\n# connection: default\n> SUBSTR greeting 1 3\n\"ell\""
+    },
+    {
+      "name": "SUNION",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SUNION team other\n[\"a\"]"
+    },
+    {
+      "name": "SUNIONSTORE",
+      "group": "sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> SADD team a\n1\n# connection: default\n> SUNIONSTORE result team other\n1"
+    },
+    {
+      "name": "TOMBRAIDER",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> TOMBRAIDER STATUS\n\"mode=interval interval_ms=86400000 block_sleep_ms=10 daily=00:00:00 timezone=local running=0 eligible=1 blocked_reason=none\"\n# connection: default\n> TOMBRAIDER OFF\n\"OK\"\n# connection: default\n> TOMBRAIDER STATUS\n\"mode=off interval_ms=86400000 block_sleep_ms=10 daily=00:00:00 timezone=local running=0 eligible=0 blocked_reason=user_off\"\n# connection: default\n> TOMBRAIDER ON\n\"OK\""
+    },
+    {
+      "name": "TOUCH",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> TOUCH sample missing\n1"
+    },
+    {
+      "name": "TTL",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> TTL sample\n-1\n# connection: default\n> TTL missing\n-2"
+    },
+    {
+      "name": "TYPE",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> TYPE sample\n\"string\""
+    },
+    {
+      "name": "UNLINK",
+      "group": "keys",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> UNLINK sample\n1"
+    },
+    {
+      "name": "UNSUBSCRIBE",
+      "group": "pubsub",
+      "scope": "example",
+      "transcript": "# connection: subscriber\n> SUBSCRIBE updates\n[\"subscribe\",\"updates\",1]\n# connection: default\n> PUBSUB NUMSUB updates\n[\"updates\",1]\n# connection: default\n> PUBLISH updates hello\n1\n# connection: subscriber\n# receive pushed message\n[\"message\",\"updates\",\"hello\"]\n# connection: subscriber\n> UNSUBSCRIBE updates\n[\"unsubscribe\",\"updates\",0]"
+    },
+    {
+      "name": "UNWATCH",
+      "group": "transactions",
+      "scope": "example",
+      "transcript": "# connection: default\n> WATCH sample\n\"OK\"\n# connection: default\n> UNWATCH\n\"OK\"\n# connection: other\n> SET sample other\n\"OK\"\n# connection: default\n> MULTI\n\"OK\"\n# connection: default\n> GET sample\n\"QUEUED\"\n# connection: default\n> EXEC\n[\"other\"]"
+    },
+    {
+      "name": "WAIT",
+      "group": "server",
+      "scope": "example",
+      "transcript": "# connection: default\n> SET sample value\n\"OK\"\n# connection: default\n> WAIT 0 100\n0"
+    },
+    {
+      "name": "WATCH",
+      "group": "transactions",
+      "scope": "example",
+      "transcript": "# connection: default\n> WATCH sample\n\"OK\"\n# connection: other\n> SET sample other\n\"OK\"\n# connection: default\n> MULTI\n\"OK\"\n# connection: default\n> GET sample\n\"QUEUED\"\n# connection: default\n> EXEC\nnull"
+    },
+    {
+      "name": "XACK",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XREADGROUP GROUP workers alice STREAMS events >\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]\n# connection: default\n> XACK events workers 1-0\n1"
+    },
+    {
+      "name": "XADD",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XADD events 2-0 event updated\n\"2-0\""
+    },
+    {
+      "name": "XAUTOCLAIM",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XREADGROUP GROUP workers alice STREAMS events >\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]\n# connection: default\n> XAUTOCLAIM events workers bob 0 0-0\n[\"0-0\",[[\"1-0\",[\"event\",\"created\"]]],[]]"
+    },
+    {
+      "name": "XCLAIM",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XREADGROUP GROUP workers alice STREAMS events >\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]\n# connection: default\n> XCLAIM events workers bob 0 1-0\n[[\"1-0\",[\"event\",\"created\"]]]"
+    },
+    {
+      "name": "XDEL",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XDEL events 1-0\n1"
+    },
+    {
+      "name": "XGROUP",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XGROUP CREATECONSUMER events workers alice\n1\n# connection: default\n> XGROUP DESTROY events workers\n1"
+    },
+    {
+      "name": "XINFO",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XINFO STREAM events\n[\"length\",1,\"radix-tree-keys\",1,\"radix-tree-nodes\",2,\"last-generated-id\",\"1-0\",\"max-deleted-entry-id\",\"0-0\",\"entries-added\",1,\"recorded-first-entry-id\",\"1-0\",\"groups\",0,\"first-entry\",[\"1-0\",[\"event\",\"created\"]],\"last-entry\",[\"1-0\",[\"event\",\"created\"]]]"
+    },
+    {
+      "name": "XLEN",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XLEN events\n1"
+    },
+    {
+      "name": "XPENDING",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XREADGROUP GROUP workers alice STREAMS events >\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]\n# connection: default\n> XPENDING events workers\n[1,\"1-0\",\"1-0\",[[\"alice\",1]]]"
+    },
+    {
+      "name": "XRANGE",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XRANGE events - +\n[[\"1-0\",[\"event\",\"created\"]]]"
+    },
+    {
+      "name": "XREAD",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XREAD STREAMS events 0\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]"
+    },
+    {
+      "name": "XREADGROUP",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XGROUP CREATE events workers 0\n\"OK\"\n# connection: default\n> XREADGROUP GROUP workers alice STREAMS events >\n[[\"events\",[[\"1-0\",[\"event\",\"created\"]]]]]"
+    },
+    {
+      "name": "XREVRANGE",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XREVRANGE events + -\n[[\"1-0\",[\"event\",\"created\"]]]"
+    },
+    {
+      "name": "XSETID",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XSETID events 3-0\n\"OK\""
+    },
+    {
+      "name": "XTRIM",
+      "group": "streams",
+      "scope": "example",
+      "transcript": "# connection: default\n> XADD events 1-0 event created\n\"1-0\"\n# connection: default\n> XTRIM events MAXLEN 0\n1"
+    },
+    {
+      "name": "ZADD",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZADD scores 3 c\n1"
+    },
+    {
+      "name": "ZCARD",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZCARD scores\n2"
+    },
+    {
+      "name": "ZCOUNT",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZCOUNT scores 1 2\n2"
+    },
+    {
+      "name": "ZDIFF",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZDIFF 1 scores\n[\"a\",\"b\"]"
+    },
+    {
+      "name": "ZDIFFSTORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZDIFFSTORE result 1 scores\n2"
+    },
+    {
+      "name": "ZINCRBY",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZINCRBY scores 2 a\n\"3\""
+    },
+    {
+      "name": "ZINTER",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZINTER 1 scores\n[\"a\",\"b\"]"
+    },
+    {
+      "name": "ZINTERCARD",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZINTERCARD 1 scores\n2"
+    },
+    {
+      "name": "ZINTERSTORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZINTERSTORE result 1 scores\n2"
+    },
+    {
+      "name": "ZLEXCOUNT",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 1 b\n2\n# connection: default\n> ZLEXCOUNT scores - +\n2"
+    },
+    {
+      "name": "ZMPOP",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZMPOP 1 scores MIN COUNT 2\n[\"scores\",[[\"a\",\"1\"],[\"b\",\"2\"]]]"
+    },
+    {
+      "name": "ZMSCORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZMSCORE scores a b missing\n[\"1\",\"2\",null]"
+    },
+    {
+      "name": "ZPOPMAX",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZPOPMAX scores\n[\"b\",\"2\"]"
+    },
+    {
+      "name": "ZPOPMIN",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZPOPMIN scores\n[\"a\",\"1\"]"
+    },
+    {
+      "name": "ZRANDMEMBER",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a\n1\n# connection: default\n> ZRANDMEMBER scores\n\"a\""
+    },
+    {
+      "name": "ZRANGE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZRANGE scores 0 -1 WITHSCORES\n[\"a\",\"1\",\"b\",\"2\"]"
+    },
+    {
+      "name": "ZRANGEBYLEX",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 1 b\n2\n# connection: default\n> ZRANGEBYLEX scores - +\n[\"a\",\"b\"]"
+    },
+    {
+      "name": "ZRANGEBYSCORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZRANGEBYSCORE scores 1 2\n[\"a\",\"b\"]"
+    },
+    {
+      "name": "ZRANGESTORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZRANGESTORE result scores 0 -1\n2"
+    },
+    {
+      "name": "ZRANK",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZRANK scores b\n1"
+    },
+    {
+      "name": "ZREM",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREM scores a\n1"
+    },
+    {
+      "name": "ZREMRANGEBYLEX",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 1 b\n2\n# connection: default\n> ZREMRANGEBYLEX scores - +\n2"
+    },
+    {
+      "name": "ZREMRANGEBYRANK",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREMRANGEBYRANK scores 0 0\n1"
+    },
+    {
+      "name": "ZREMRANGEBYSCORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREMRANGEBYSCORE scores 1 1\n1"
+    },
+    {
+      "name": "ZREVRANGE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREVRANGE scores 0 -1\n[\"b\",\"a\"]"
+    },
+    {
+      "name": "ZREVRANGEBYLEX",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 1 b\n2\n# connection: default\n> ZREVRANGEBYLEX scores + -\n[\"b\",\"a\"]"
+    },
+    {
+      "name": "ZREVRANGEBYSCORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREVRANGEBYSCORE scores 2 1\n[\"b\",\"a\"]"
+    },
+    {
+      "name": "ZREVRANK",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZREVRANK scores b\n0"
+    },
+    {
+      "name": "ZSCAN",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZSCAN scores 0\n[\"0\",[\"b\",\"2\",\"a\",\"1\"]]"
+    },
+    {
+      "name": "ZSCORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZSCORE scores a\n\"1\""
+    },
+    {
+      "name": "ZUNION",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZUNION 1 scores\n[\"a\",\"b\"]"
+    },
+    {
+      "name": "ZUNIONSTORE",
+      "group": "sorted-sets",
+      "scope": "example",
+      "transcript": "# connection: default\n> ZADD scores 1 a 2 b\n2\n# connection: default\n> ZUNIONSTORE result 1 scores\n2"
+    }
+  ],
+  "unsupported": [
+    {
+      "argv": [
+        "ACL",
+        "LIST"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'ACL'"
+      }
+    },
+    {
+      "argv": [
+        "MEMORY",
+        "USAGE",
+        "key"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'MEMORY'"
+      }
+    },
+    {
+      "argv": [
+        "OBJECT",
+        "ENCODING",
+        "key"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'OBJECT'"
+      }
+    },
+    {
+      "argv": [
+        "MOVE",
+        "key",
+        "1"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'MOVE'"
+      }
+    },
+    {
+      "argv": [
+        "PFADD",
+        "hll",
+        "a"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'PFADD'"
+      }
+    },
+    {
+      "argv": [
+        "PFCOUNT",
+        "hll"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'PFCOUNT'"
+      }
+    },
+    {
+      "argv": [
+        "PFMERGE",
+        "out",
+        "hll"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'PFMERGE'"
+      }
+    },
+    {
+      "argv": [
+        "JSON.GET",
+        "key"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'JSON.GET'"
+      }
+    },
+    {
+      "argv": [
+        "FT.SEARCH",
+        "index",
+        "*"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'FT.SEARCH'"
+      }
+    },
+    {
+      "argv": [
+        "HEXPIRE",
+        "key",
+        "60",
+        "FIELDS",
+        "1",
+        "field"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'HEXPIRE'"
+      }
+    },
+    {
+      "argv": [
+        "SPUBLISH",
+        "channel",
+        "message"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'SPUBLISH'"
+      }
+    },
+    {
+      "argv": [
+        "SSUBSCRIBE",
+        "channel"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'SSUBSCRIBE'"
+      }
+    },
+    {
+      "argv": [
+        "WAITAOF",
+        "1",
+        "0",
+        "100"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'WAITAOF'"
+      }
+    },
+    {
+      "argv": [
+        "ASKING"
+      ],
+      "actual": {
+        "error": "ERR unknown command 'ASKING'"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "id": "redis-py-resp2",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HSET",
+        "HGETALL",
+        "LRANGE",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "PX/PTTL",
+        "reconnect"
+      ]
+    },
+    {
+      "id": "redis-py-resp3",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HSET",
+        "HGETALL",
+        "LRANGE",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "PX/PTTL",
+        "reconnect"
+      ]
+    },
+    {
+      "id": "valkey-py-resp2",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HSET",
+        "HGETALL",
+        "LRANGE",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "PX/PTTL",
+        "reconnect"
+      ]
+    },
+    {
+      "id": "valkey-py-resp3",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HSET",
+        "HGETALL",
+        "LRANGE",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "PX/PTTL",
+        "reconnect"
+      ]
+    },
+    {
+      "id": "glide-python",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HGET",
+        "Lua EVAL (raw API)"
+      ]
+    },
+    {
+      "id": "node-redis-resp2",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HSET (raw API)",
+        "HGET (raw API)",
+        "LRANGE (raw API)",
+        "MULTI/EXEC",
+        "concurrent requests",
+        "Lua EVAL (raw API)",
+        "PX/PTTL (raw API)"
+      ]
+    },
+    {
+      "id": "node-redis-resp3",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HSET (raw API)",
+        "HGET (raw API)",
+        "LRANGE (raw API)",
+        "MULTI/EXEC",
+        "concurrent requests",
+        "Lua EVAL (raw API)",
+        "PX/PTTL (raw API)"
+      ]
+    },
+    {
+      "id": "ioredis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HSET (raw API)",
+        "HGET (raw API)",
+        "LRANGE (raw API)",
+        "MULTI/EXEC",
+        "concurrent requests",
+        "Lua EVAL (raw API)",
+        "PX/PTTL (raw API)"
+      ]
+    },
+    {
+      "id": "iovalkey",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HSET (raw API)",
+        "HGET (raw API)",
+        "LRANGE (raw API)",
+        "MULTI/EXEC",
+        "concurrent requests",
+        "Lua EVAL (raw API)",
+        "PX/PTTL (raw API)"
+      ]
+    },
+    {
+      "id": "glide-node",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HGET",
+        "Lua EVAL (raw API)"
+      ]
+    },
+    {
+      "id": "go-redis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HGET",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "SET expiry/PTTL"
+      ]
+    },
+    {
+      "id": "valkey-go",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HSET",
+        "HGET",
+        "pipeline SET",
+        "pipeline INCR",
+        "pipeline GET",
+        "Lua EVAL"
+      ]
+    },
+    {
+      "id": "jedis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HGET",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL",
+        "PSETEX/PTTL"
+      ]
+    },
+    {
+      "id": "valkey-java",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HGET",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL"
+      ]
+    },
+    {
+      "id": "lettuce",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "HGET",
+        "MULTI/EXEC count",
+        "MULTI/EXEC value",
+        "Lua EVAL"
+      ]
+    },
+    {
+      "id": "predis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HGET",
+        "MULTI/EXEC",
+        "Lua EVAL"
+      ]
+    },
+    {
+      "id": "phpredis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HGET",
+        "MULTI/EXEC",
+        "Lua EVAL"
+      ]
+    },
+    {
+      "id": "ruby-redis",
+      "status": "passed",
+      "checks": [
+        "authenticated PING",
+        "SET",
+        "Unicode GET",
+        "missing GET",
+        "binary round trip",
+        "HGET",
+        "pipeline",
+        "MULTI/EXEC",
+        "Lua EVAL"
+      ]
+    }
+  ],
+  "shutdownProbes": [
+    {
+      "id": "ioredis",
+      "outcome": "completed"
+    },
+    {
+      "id": "iovalkey",
+      "outcome": "completed"
+    }
+  ]
+}

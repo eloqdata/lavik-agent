@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import type { Locale } from "../../../packages/content/schema";
 import { requireReviewedManual } from "../../../packages/manual/gate";
@@ -60,7 +61,7 @@ export function UseCasesHome({ locale }: { locale: Locale }) {
       data-manual-hash={publication.bundleHash}
     >
       <section className="container solution-hero">
-        <p className="eyebrow">LAVIK 0.2.0 / {zh ? "使用场景" : "USE CASES"}</p>
+        <p className="eyebrow">LAVIK / {zh ? "使用场景" : "USE CASES"}</p>
         <h1>
           {zh ? "让有价值的数据留在线上。" : "Keep more useful data online."}
           <em>
@@ -80,7 +81,7 @@ export function UseCasesHome({ locale }: { locale: Locale }) {
           </a>
           <Link
             className="button secondary"
-            href={`/${locale}/docs/0.2.0/quick-start/`}
+            href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}
           >
             {zh ? "开始使用" : "Start with Lavik"} →
           </Link>
@@ -201,13 +202,13 @@ export function UseCasesHome({ locale }: { locale: Locale }) {
           </h2>
           <p>
             {zh
-              ? "安装 0.2.0、连接现有客户端，再用 RedisShake 演练迁移。"
-              : "Install 0.2.0, connect your existing client, then rehearse migration with RedisShake."}
+              ? `安装 ${defaultDocVersion}、连接现有客户端，再用 RedisShake 演练迁移。`
+              : `Install ${defaultDocVersion}, connect your existing client, then rehearse migration with RedisShake.`}
           </p>
         </div>
         <Link
           className="button primary"
-          href={`/${locale}/docs/0.2.0/quick-start/`}
+          href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}
         >
           {zh ? "开始使用" : "Get started"} →
         </Link>
@@ -267,19 +268,21 @@ export function UseCasePage({
         <div className="button-row">
           <Link
             className="button primary"
-            href={`/${locale}/docs/0.2.0/quick-start/`}
+            href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}
           >
             {zh ? "开始使用 Lavik" : "Try Lavik"} →
           </Link>
           <Link
             className="button secondary"
-            href={`/${locale}/docs/0.2.0/migrate-redis/`}
+            href={`/${locale}/docs/${defaultDocVersion}/migrate-redis/`}
           >
             {zh ? "规划迁移" : "Plan your migration"} →
           </Link>
         </div>
         <div className="solution-tags">
-          <span>Lavik 0.2.0</span>
+          <span>
+            {zh ? "示例测试版本" : "Examples tested on"} · Lavik 0.1.0-beta.1
+          </span>
           <span>Redis / Valkey</span>
           <span>NVMe SSD</span>
         </div>
@@ -359,14 +362,14 @@ export function UseCasePage({
             </div>
             <p>
               {zh
-                ? "先按快速入门启动 Lavik 0.2.0，再用这些示例键尝试场景中的基本操作。命令参考提供选项与返回值说明。"
-                : "Start Lavik 0.2.0 with the quick start, then use these example keys to try the basic operations. Each command links to its options and return values."}
+                ? `以下示例在 0.1.0-beta.1 上验证。请按快速入门启动 Lavik ${defaultDocVersion}，再用这些示例键尝试场景中的基本操作。命令参考提供选项与返回值说明。`
+                : `These examples were tested on 0.1.0-beta.1. Start Lavik ${defaultDocVersion} with the quick start, then use these example keys to try the basic operations. Each command links to its options and return values.`}
             </p>
             <div className="solution-command-links">
               {entry.commands.map((name) => (
                 <Link
                   key={name}
-                  href={`/${locale}/docs/0.2.0/commands/${name.toLowerCase()}/`}
+                  href={`/${locale}/docs/${defaultDocVersion}/commands/${name.toLowerCase()}/`}
                 >
                   {name}
                 </Link>
@@ -381,7 +384,7 @@ export function UseCasePage({
 
             <Link
               className="text-link"
-              href={`/${locale}/docs/0.2.0/quick-start/`}
+              href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}
             >
               {zh ? "启动本地实例" : "Start a local instance"} →
             </Link>
@@ -456,7 +459,7 @@ export function UseCasePage({
                 {zh ? "查看吞吐量与尾延迟" : "See throughput and tail latency"}{" "}
                 →
               </Link>
-              <Link href={`/${locale}/docs/0.2.0/clients/`}>
+              <Link href={`/${locale}/docs/${defaultDocVersion}/clients/`}>
                 {zh ? "已测试的客户端" : "Tested clients"} →
               </Link>
             </div>

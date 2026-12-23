@@ -8,7 +8,9 @@ import { reportSourceUrl } from "../benchmarks/repository";
 import {
   docVersionForRoute,
   defaultDocVersion,
+  releaseForRoute,
   isStableDocVersion,
+  releases,
 } from "../docs/versions";
 import {
   stableRelease,
@@ -40,11 +42,13 @@ import { blogPresentation } from "../blog/presentation";
 
 export const siteOrigin = "https://lavik.dev";
 export const canonicalRoute = (route: string) =>
-  route === "docs"
-    ? `docs/${defaultDocVersion}`
-    : route === "use-cases/datasets-beyond-memory"
-      ? "use-cases/large-application-caches"
-      : route.replace(/^\/+|\/+$/g, "");
+  route === `download/${defaultDocVersion}`
+    ? "download"
+    : route === "docs"
+      ? `docs/${defaultDocVersion}`
+      : route === "use-cases/datasets-beyond-memory"
+        ? "use-cases/large-application-caches"
+        : route.replace(/^\/+|\/+$/g, "");
 const pairs: Record<string, [string, string, string, string]> = {
   "": [
     "Lavik — Faster-than-Redis SPDK throughput. NVMe SSD capacity.",
@@ -55,8 +59,8 @@ const pairs: Record<string, [string, string, string, string]> = {
   "faq/evaluation": [
     "Lavik FAQ: Performance, Cost and Migration",
     "Lavik 常见问题：性能、成本与迁移",
-    "Answers about Lavik 0.2.0, Redis compatibility, NVMe SSD capacity costs, installation and RedisShake migration.",
-    "了解 Lavik 0.2.0、Redis 兼容性、NVMe SSD 容量成本、安装与 RedisShake 迁移。",
+    `Answers about Lavik ${defaultDocVersion}, Redis compatibility, NVMe SSD capacity costs, installation and RedisShake migration.`,
+    `了解 Lavik ${defaultDocVersion}、Redis 兼容性、NVMe SSD 容量成本、安装与 RedisShake 迁移。`,
   ],
   compare: [
     "Compare Lavik: Redis, Valkey and SSD-backed Alternatives",
@@ -97,8 +101,8 @@ const pairs: Record<string, [string, string, string, string]> = {
   download: [
     "Download Lavik",
     "下载 Lavik",
-    "Download Lavik 0.1.0-beta.1 for Linux x86-64 and ARM64: Minimal and Standard packages, SHA-256 checksums, Docker images, and installation guides.",
-    "下载适用于 Linux x86-64 和 ARM64 的 Lavik 0.1.0-beta.1，查看 Minimal/Standard 发布包、SHA-256 校验和、Docker 镜像及安装指南。",
+    "Download Lavik 0.1.0-beta.1 for Linux x86-64 and ARM64: Minimal and Standard packages, SHA-256 checksums, and installation guides.",
+    "下载适用于 Linux x86-64 和 ARM64 的 Lavik 0.1.0-beta.1，查看 Minimal/Standard 发布包、SHA-256 校验和及安装指南。",
   ],
   community: [
     "Lavik Community",
@@ -127,8 +131,8 @@ const pairs: Record<string, [string, string, string, string]> = {
   about: [
     "About Lavik",
     "关于 Lavik",
-    "Lavik is an Apache 2.0 Redis-compatible key-value store from EloqData, using a memory index and NVMe SSD value storage. Start with Lavik 0.2.0.",
-    "Lavik 是 EloqData 的 Apache 2.0 开源 Redis 兼容键值存储，使用内存索引和 NVMe SSD 值存储。开始使用 Lavik 0.2.0。",
+    `Lavik is an Apache 2.0 Redis-compatible key-value store from EloqData, using a memory index and NVMe SSD value storage. Start with Lavik ${defaultDocVersion}.`,
+    `Lavik 是 EloqData 的 Apache 2.0 开源 Redis 兼容键值存储，使用内存索引和 NVMe SSD 值存储。开始使用 Lavik ${defaultDocVersion}。`,
   ],
   privacy: [
     "Website Analytics and Privacy",
@@ -143,12 +147,8 @@ export function pageInfo(locale: Locale, input: string) {
   const docVersion = docVersionForRoute(route);
   const stable = !!docVersion && isStableDocVersion(docVersion);
   const lookupRoute = route.replace(/^docs\/[^/]+/, "docs/0.1.0");
-  const stableNote =
-    route === "releases/0-1-0"
-      ? stableReleaseNotes("0.1.0")
-      : route === "releases/0-2-0"
-        ? stableReleaseNotes("0.2.0")
-        : undefined;
+  const note = releaseForRoute(route);
+  const stableNote = note ? stableReleaseNotes(note) : undefined;
   const downloadVersion = route.startsWith("download/")
     ? route.slice(9)
     : defaultDocVersion;
@@ -158,17 +158,14 @@ export function pageInfo(locale: Locale, input: string) {
       ? undefined
       : articles().find((a) => articlePath(a) === `/${locale}/${route}/`);
   const guide = (
-    stable
-      ? stableGuides(docVersion as "0.1.0" | "0.2.0")
-      : [...operationsGuides, ...userGuides]
+    stable ? stableGuides(docVersion) : [...operationsGuides, ...userGuides]
   ).find((g) => lookupRoute === `docs/0.1.0/${g.id}`);
   const useCase = useCases.find((c) => route === `use-cases/${c.slug}`);
   const topic = blogTopics.find((t) => route === `blog/topic/${t.id}`);
   const command = lookupRoute.startsWith("docs/0.1.0/commands/")
-    ? (stable
-        ? stableCatalog(docVersion as "0.1.0" | "0.2.0")
-        : manualCatalog()
-      ).commands.find((c) => c.name.toLowerCase() === route.split("/").at(-1))
+    ? (stable ? stableCatalog(docVersion) : manualCatalog()).commands.find(
+        (c) => c.name.toLowerCase() === route.split("/").at(-1),
+      )
     : undefined;
   const client = lookupRoute.startsWith("docs/0.1.0/clients/")
     ? manualClients().find((c) => c.id === route.split("/").at(-1))
@@ -264,9 +261,10 @@ export function pageMetadata(locale: Locale, route: string): Metadata {
       },
       types: { "application/rss+xml": `${siteOrigin}/${locale}/feed.xml` },
     },
-    robots: p.emptyTopic
-      ? { index: false, follow: true }
-      : { index: true, follow: true, "max-image-preview": "large" },
+    robots:
+      route === `download/${defaultDocVersion}` || p.emptyTopic
+        ? { index: false, follow: true }
+        : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       type: p.article?.kind === "blog" || p.comparison ? "article" : "website",
       siteName: "Lavik",
@@ -305,6 +303,26 @@ export function pageStructuredData(locale: Locale, route: string) {
     inLanguage: locale,
     isPartOf: { "@id": `${siteOrigin}/#website` },
   };
+  const noteVersion = releaseForRoute(p.route);
+  const version =
+    noteVersion ??
+    docVersionForRoute(p.route) ??
+    (p.route === "download"
+      ? defaultDocVersion
+      : p.route.startsWith("download/")
+        ? p.route.slice(9)
+        : undefined);
+  if (version && isStableDocVersion(version)) {
+    page.about = {
+      "@type": "SoftwareApplication",
+      name: "Lavik",
+      softwareVersion: version,
+    };
+    page.citation = [
+      `https://github.com/eloqdata/lavik/tree/${releases[version].commit}`,
+    ];
+    if (noteVersion) page.datePublished = releases[noteVersion].date;
+  }
   if (p.article?.kind === "blog")
     Object.assign(page, {
       headline: p.title,

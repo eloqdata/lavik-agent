@@ -1,0 +1,42 @@
+name: Check Lavik release drift
+on:
+  schedule:
+    - cron: "27 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: lavik-release-drift
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - id: upstream
+        run: node --import tsx scripts/check-release.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Keep reporting in the summary. Alert once per newer tag. Changes to
+      # pinned bytes on the *same* tag must always fail the integrity check.
+      - id: seen
+        if: steps.upstream.outputs.drift == 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: .cache/observed
+          key: observed-${{ steps.upstream.outputs.tag }}-${{ hashFiles('packages/docs/versions.ts') }}
+          lookup-only: true
+      - if: steps.upstream.outputs.drift == 'true' && steps.seen.outputs.cache-hit != 'true'
+        run: mkdir -p .cache && touch .cache/observed
+      - if: steps.upstream.outputs.drift == 'true' && steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .cache/observed
+          key: observed-${{ steps.upstream.outputs.tag }}-${{ hashFiles('packages/docs/versions.ts') }}
+      - if: steps.upstream.outputs.drift == 'true' && (steps.seen.outputs.cache-hit != 'true' || github.event_name == 'workflow_dispatch')
+        run: exit 1

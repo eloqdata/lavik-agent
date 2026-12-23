@@ -4,6 +4,7 @@ import {
   defaultDocVersion,
   docVersionForRoute,
   isDocVersion,
+  releaseForRoute,
 } from "../../../packages/docs/versions";
 
 // Keep unrelated navigation unchanged; docs/download identify the selected release.
@@ -15,11 +16,12 @@ export function ReleaseBadge() {
     ? route.split("/")[1]
     : undefined;
   const releaseVersion =
-    route === "releases/0-1-0"
+    releaseForRoute(route) ??
+    (route === "releases/0-1-0"
       ? "0.1.0"
       : route === "releases/0-1-0-beta-1"
         ? "0.1.0-beta.1"
-        : undefined;
+        : undefined);
   const version =
     docVersionForRoute(route) ??
     (downloadVersion && isDocVersion(downloadVersion)

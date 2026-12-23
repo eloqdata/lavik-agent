@@ -1,0 +1,83 @@
+name: Verify Lavik 0.8.0 archives and documentation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare native kernel and pinned release
+        run: |
+          sudo sysctl -w kernel.io_uring_disabled=0
+          arch=$(uname -m)
+          cache=.cache/release-0.8.0
+          mkdir -p "$cache/downloads" "$cache/receipts"
+          cd "$cache/downloads"
+          jq -r --arg arch "$arch" '.assets[]|select(.name|contains($arch))|[.name,.digest]|@tsv' ../../../content/docs/0.8.0/downloads.json |
+          while read -r file digest; do
+            curl --retry 3 -fsSLO "https://github.com/eloqdata/lavik/releases/download/v0.8.0/$file"
+            echo "${digest#sha256:}  $file" | sha256sum -c -
+          done
+          cd ../../..
+          cp -r verification/docs/0.8.0/operations "$cache/build"
+          cp "$cache/downloads/lavik-v0.8.0-linux-$arch-minimal.tar.gz" "$cache/build/package.tar.gz"
+          docker build -f verification/operations/Dockerfile --build-arg ARCHIVE_SHA256="$(jq -r --arg arch "$arch" '.artifacts[$arch].sha256' content/docs/0.8.0/release.json)" -t lavik-operations:minimal -t lavik-doc-verifier:0.1.0 "$cache/build"
+      - run: python3 scripts/verify-080-install.py
+      - name: Command transcripts
+        if: always() && runner.arch == 'X64'
+        run: python3 scripts/verify-080-manual.py commands
+      - name: Client transcripts
+        if: always() && runner.arch == 'X64'
+        run: |
+          docker build -t lavik-manual-clients:0.1.0 verification/manual/clients
+          python3 scripts/verify-080-manual.py clients
+      - name: Single
+        if: always() && runner.arch == 'ARM64'
+        run: python3 scripts/verify-080-operations.py single
+      - name: HA
+        if: always() && runner.arch == 'ARM64'
+        run: python3 scripts/verify-080-operations.py ha
+      - name: Streaming migration
+        if: always() && runner.arch == 'ARM64'
+        run: python3 scripts/verify-080-migration.py
+      - name: Monitoring
+        if: always() && runner.arch == 'ARM64'
+        run: python3 scripts/verify-080-monitoring.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: receipts-${{ runner.arch }}
+          path: .cache/release-0.8.0/receipts/*.json
+          if-no-files-found: error
+          include-hidden-files: true
+
+  collect:
+    needs: native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: receipts-*
+          path: .cache/release-0.8.0/receipts
+          merge-multiple: true
+      - run: python3 scripts/verify-080-install.py merge
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-docs
+          if-no-files-found: error
+          include-hidden-files: true
+          path: |
+            .cache/release-0.8.0/receipts/*.json
+            !.cache/release-0.8.0/receipts/install-*.json

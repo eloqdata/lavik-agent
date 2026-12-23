@@ -2,6 +2,11 @@ import {
   stableDocVersions,
   isStableDocVersion,
   defaultDocVersion,
+  docVersions,
+  releaseRoute,
+  releaseForRoute,
+  releases,
+  upstreamOnly,
 } from "../../../../../../packages/docs/versions";
 import { TechnicalArticleBody } from "../../../../components/technical-article";
 import { AdoptionFaq } from "../../../../components/adoption-faq";
@@ -14,6 +19,7 @@ import {
   stableGuides,
   stableReleaseNotes,
   stableManualRoutes,
+  stableManualTitle,
 } from "../../../../../../packages/docs/stable";
 import { StableGuidePage } from "../../../../components/stable-guide";
 import {
@@ -81,14 +87,8 @@ const indexRoutes = [
   "download",
   "community",
   "docs",
-  "docs/0.1.0",
-  "docs/0.2.0",
-  "download/0.1.0",
-  "download/0.2.0",
-  "releases/0-2-0",
-  "docs/0.1.0-beta.1",
-  "download/0.1.0-beta.1",
-  "releases/0-1-0",
+  ...docVersions.flatMap((v) => [`docs/${v}`, `download/${v}`]),
+  ...stableDocVersions.map(releaseRoute),
   "about",
   "privacy",
 ];
@@ -171,18 +171,17 @@ async function PageContent({
         }
       />
     );
-  if (route === "releases/0-1-0" || route === "releases/0-2-0")
+  if (route === "community") return <CommunityPage locale={locale} />;
+  const note = releaseForRoute(route);
+  if (note)
     return (
       <StableGuidePage
         locale={locale}
-        guide={stableReleaseNotes(
-          route === "releases/0-1-0" ? "0.1.0" : "0.2.0",
-        )}
-        version={route === "releases/0-1-0" ? "0.1.0" : "0.2.0"}
+        guide={stableReleaseNotes(note)}
+        version={note}
         releaseNote
       />
     );
-  if (route === "community") return <CommunityPage locale={locale} />;
   const docVersion = docVersionForRoute(route);
   if (docVersion && (route === "docs" || route.split("/").length === 2))
     return <DocsHome locale={locale} version={docVersion} />;
@@ -198,10 +197,7 @@ async function PageContent({
           version={docVersion}
         />
       );
-    if (
-      manualTitle(route.replace(`docs/${docVersion}`, "docs/0.1.0"), locale) ||
-      route === `docs/${docVersion}/commands/lavik.replicaof`
-    )
+    if (stableManualTitle(route, locale, docVersion))
       return <ManualPage route={route} locale={locale} version={docVersion} />;
     notFound();
   }
@@ -292,7 +288,9 @@ async function PageContent({
                     ? `本文记录 ${article.updatedAt} 的工程实践与产品版本。`
                     : `Engineering article from ${article.updatedAt}; examples and measurements describe that release or source snapshot.`}{" "}
                   <Link href={`/${locale}/docs/${defaultDocVersion}/`}>
-                    {zh ? "当前 0.2.0 文档" : "Current 0.2.0 documentation"}
+                    {zh
+                      ? `当前 ${defaultDocVersion} 文档`
+                      : `Current ${defaultDocVersion} documentation`}
                   </Link>
                   {" · "}
                   <Link href={`/${locale}/benchmarks/`}>
@@ -432,20 +430,43 @@ async function PageContent({
       </p>
       <div className="article-list">
         {kind === "release" &&
-          stableDocVersions.map((version) => (
-            <Link
-              href={`/${locale}/releases/${version.replaceAll(".", "-")}/`}
-              className="article-list-item"
-              key={version}
-            >
-              <time>{version === "0.2.0" ? "2026-10-21" : "2026-10-13"}</time>
-              <div>
-                <h2>{stableReleaseNotes(version).title[locale]}</h2>
-                <p>{stableReleaseNotes(version).summary[locale]}</p>
-              </div>
-              <span>↗</span>
-            </Link>
-          ))}
+          [...stableDocVersions, ...Object.keys(upstreamOnly)]
+            .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
+            .map((version) =>
+              isStableDocVersion(version) ? (
+                <Link
+                  href={`/${locale}/releases/${version.replaceAll(".", "-")}/`}
+                  className="article-list-item"
+                  key={version}
+                >
+                  <time>{releases[version].date}</time>
+                  <div>
+                    <h2>{stableReleaseNotes(version).title[locale]}</h2>
+                    <p>{stableReleaseNotes(version).summary[locale]}</p>
+                  </div>
+                  <span>↗</span>
+                </Link>
+              ) : (
+                <a
+                  key={version}
+                  className="article-list-item"
+                  href={`https://github.com/eloqdata/lavik/releases/tag/v${version}`}
+                >
+                  <time>
+                    {upstreamOnly[version as keyof typeof upstreamOnly]}
+                  </time>
+                  <div>
+                    <h2>Lavik {version}</h2>
+                    <p>
+                      {zh
+                        ? "在 GitHub 查看上游发布说明与下载"
+                        : "Upstream release notes and downloads on GitHub"}
+                    </p>
+                  </div>
+                  <span>↗</span>
+                </a>
+              ),
+            )}
         {pages
           .filter((a) => a.kind === kind)
           .sort(
@@ -459,7 +480,7 @@ async function PageContent({
               className="article-list-item"
               key={a.id}
             >
-              <time>{a.updatedAt}</time>
+              <time>{a.kind === "release" ? release.date : a.updatedAt}</time>
               <div>
                 <h2>{a.title}</h2>
                 <p>{a.summary}</p>

@@ -1,3 +1,4 @@
+import { defaultDocVersion } from "../../../packages/docs/versions";
 import Link from "next/link";
 import type { Locale } from "../../../packages/content/schema";
 import {
@@ -26,11 +27,14 @@ function Start({ locale }: { locale: Locale }) {
     <div className="comparison-actions">
       <Link
         className="button primary"
-        href={`/${locale}/docs/0.2.0/quick-start/`}
+        href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}
       >
-        {zh ? "开始使用 Lavik 0.2.0" : "Start with Lavik 0.2.0"} →
+        {zh
+          ? `开始使用 Lavik ${defaultDocVersion}`
+          : `Start with Lavik ${defaultDocVersion}`}{" "}
+        →
       </Link>
-      <Link href={`/${locale}/docs/0.2.0/migrate-redis/`}>
+      <Link href={`/${locale}/docs/${defaultDocVersion}/migrate-redis/`}>
         {zh ? "使用 RedisShake 迁移" : "Migrate with RedisShake"} →
       </Link>
     </div>
@@ -68,7 +72,7 @@ function Approach({ locale }: { locale: Locale }) {
         ))}
       </div>
       <p>
-        <Link href={`/${locale}/docs/0.2.0/storage/`}>
+        <Link href={`/${locale}/docs/${defaultDocVersion}/storage/`}>
           {zh ? "了解存储设计" : "Explore the storage design"} →
         </Link>
       </p>
@@ -368,7 +372,7 @@ export function ComparisonPage({
         </h2>
         <p>{c.design[locale]}</p>
         <p>{c.choose[locale]}</p>
-        <Link href={`/${locale}/docs/0.2.0/storage/`}>
+        <Link href={`/${locale}/docs/${defaultDocVersion}/storage/`}>
           {zh
             ? "Lavik 存储与大对象设计"
             : "Lavik storage and large-object design"}{" "}
@@ -425,17 +429,19 @@ export function ComparisonPage({
         )}
         <ol>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/quick-start/`}>
-              {zh ? "安装并启动 Lavik 0.2.0" : "Install and start Lavik 0.2.0"}
+            <Link href={`/${locale}/docs/${defaultDocVersion}/quick-start/`}>
+              {zh
+                ? `安装并启动 Lavik ${defaultDocVersion}`
+                : `Install and start Lavik ${defaultDocVersion}`}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/clients/`}>
+            <Link href={`/${locale}/docs/${defaultDocVersion}/clients/`}>
               {zh ? "连接你的客户端" : "Connect your client"}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/docs/0.2.0/migrate-redis/`}>
+            <Link href={`/${locale}/docs/${defaultDocVersion}/migrate-redis/`}>
               {zh
                 ? "使用 RedisShake 查看 RedisShake 的源端要求与切流步骤"
                 : "Check RedisShake source requirements and cutover steps"}
