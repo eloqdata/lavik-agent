@@ -1,0 +1,41 @@
+{
+  "utc": "2027-01-01",
+  "region": "Azure East US",
+  "zone": 3,
+  "placement": "Aligned",
+  "server": "Standard_L2aos_v5",
+  "client": "Standard_D16as_v7",
+  "client_threads": 16,
+  "client_affinity": "0-15",
+  "memtier_version": "2.5.1",
+  "server_vcpus": 2,
+  "points": 70,
+  "expected_windows": 210,
+  "measured_windows": 210,
+  "seconds": 60,
+  "duration_ms_range": [
+    60000,
+    60015
+  ],
+  "connection_errors": 0,
+  "lavik": {
+    "version": "v0.9.0",
+    "revision": "ac9975ccc6218369cfae1ea87664f0a3ab704ed4",
+    "archive_sha256": "9055515c0555e7ed44c42a52e23311bc32a6ec4a1b531bd3f38ffcf5622d0c0b",
+    "binary_sha256": "699695ea5c36b4ebbdccd42008e4d41a1a9ece38131a204d7109fde9c5b080fc"
+  },
+  "binary_sha256": {
+    "redis-server": "a0a0b0137ed062ffcf60ca4f6d23b402a1430aa5f87c566e634a108878c9fbd4",
+    "valkey-server": "5918cbf5c162d5d0ff301ad125de096d2bfe8ecfd73e3b46e1616653620601dd",
+    "dragonfly": "cd44dfbcf692a5aa9cca4f537dc9e60a2f642c2931ac834c6d08b147480d9fa0",
+    "lavik": "699695ea5c36b4ebbdccd42008e4d41a1a9ece38131a204d7109fde9c5b080fc"
+  },
+  "dataset_checks": {
+    "refresh/results/small/memory/lavik-v0.9.0-1000000/validation-after.json": 1000000,
+    "refresh/results/small/memory/dragonfly/validation-after.json": 1000000,
+    "refresh/results/small/memory/lavik-v0.9.0-100000000/validation-after.json": 100000000,
+    "refresh/results/small/memory/redis/io2/validation-after.json": 1000000,
+    "refresh/results/small/memory/valkey/io2/validation-after.json": 1000000
+  },
+  "completed": true
+}
